@@ -1,0 +1,293 @@
+---
+// Interactive Background Grid Component
+// Static background with interactive mouse-responsive grid animation
+---
+
+<!-- Interactive Grid Canvas -->
+<canvas id="interactive-grid" class="absolute top-0 left-0 w-full h-full pointer-events-none z-0"></canvas>
+
+<script>
+	// Interactive Grid System - runs on hero section
+	function initInteractiveGrid() {
+		const canvas = document.getElementById('interactive-grid') as HTMLCanvasElement;
+		if (canvas) {
+			const ctx = canvas.getContext('2d');
+			const section = canvas.parentElement;
+
+			if (ctx && section) {
+				let width: number, height: number;
+				let mouseX = -1000, mouseY = -1000; // Start with mouse off-screen
+				let targetMouseX = -1000, targetMouseY = -1000;
+				let isMouseInSection = false; // Track if mouse is actually in the section
+				let lastKnownMouseX = -1000, lastKnownMouseY = -1000; // Store last valid position
+				let currentGlobalMouseX = -1000, currentGlobalMouseY = -1000; // Store current global mouse position
+				let interactionStrength = 0; // Smooth fade in/out strength (0 to 1)
+				const gridSize = 50;
+				const nodes: Array<{
+					x: number,
+					y: number,
+					originalX: number,
+					originalY: number,
+					vx: number,
+					vy: number
+				}> = [];
+				const maxDistance = 200;
+				let animationTime = 0;
+
+				function resizeCanvas() {
+					width = section!.offsetWidth;
+					height = section!.offsetHeight;
+					canvas.width = width;
+					canvas.height = height;
+					initNodes();
+				}
+
+				function initNodes() {
+					nodes.length = 0;
+					const cols = Math.ceil(width / gridSize) + 1;
+					const rows = Math.ceil(height / gridSize) + 1;
+
+					for (let i = 0; i < cols; i++) {
+						for (let j = 0; j < rows; j++) {
+							nodes.push({
+								x: i * gridSize,
+								y: j * gridSize,
+								originalX: i * gridSize,
+								originalY: j * gridSize,
+								vx: 0,
+								vy: 0
+							});
+						}
+					}
+				}
+
+				function updateMousePosition(clientX: number, clientY: number) {
+					const rect = section!.getBoundingClientRect();
+					const newX = clientX - rect.left;
+					const newY = clientY - rect.top;
+					
+					// Check if mouse is actually within the section bounds
+					if (newX >= 0 && newX <= width && newY >= 0 && newY <= height) {
+						isMouseInSection = true;
+						lastKnownMouseX = newX;
+						lastKnownMouseY = newY;
+						targetMouseX = newX;
+						targetMouseY = newY;
+					} else {
+						isMouseInSection = false;
+						// Don't immediately jump to -1000, let it fade out naturally
+					}
+				}
+
+				function updateMouse() {
+					if (isMouseInSection) {
+						// Mouse is in section, lerp to target position and fade in interaction
+						mouseX += (targetMouseX - mouseX) * 0.1;
+						mouseY += (targetMouseY - mouseY) * 0.1;
+						interactionStrength += (1 - interactionStrength) * 0.08; // Fade in
+					} else {
+						// Mouse is outside section, keep position but fade out interaction gradually
+						interactionStrength += (0 - interactionStrength) * 0.04; // Slower fade out
+					}
+				}
+
+				function getGridColors() {
+					const isDark = document.documentElement.classList.contains('dark');
+					return {
+						line: isDark ? 'rgba(91, 143, 249, 0.08)' : 'rgba(91, 143, 249, 0.16)',
+						highlight: isDark ? 'rgba(91, 143, 249, 0.3)' : 'rgba(91, 143, 249, 0.4)',
+						glow: isDark ? 'rgba(91, 143, 249, 0.15)' : 'rgba(91, 143, 249, 0.25)',
+					};
+				}
+
+				function draw() {
+					ctx!.clearRect(0, 0, width, height);
+					const colors = getGridColors();
+					animationTime += 0.01;
+
+					nodes.forEach((node, index) => {
+						const dx = mouseX - node.x;
+						const dy = mouseY - node.y;
+						const distance = Math.sqrt(dx * dx + dy * dy);
+
+						// Apply mouse interaction with smooth fade-out using interactionStrength
+						if (distance < maxDistance && interactionStrength > 0.01) {
+							const force = (maxDistance - distance) / maxDistance;
+							const angle = Math.atan2(dy, dx);
+							// Scale force by interaction strength for smooth fade-out
+							const scaledForce = force * interactionStrength;
+							node.vx -= Math.cos(angle) * scaledForce * 2;
+							node.vy -= Math.sin(angle) * scaledForce * 2;
+						}
+
+						const wave = Math.sin(animationTime + node.originalX * 0.01 + node.originalY * 0.01) * 2;
+
+						node.vx *= 0.85;
+						node.vy *= 0.85;
+						node.x += node.vx + Math.cos(animationTime * 0.5 + index * 0.1) * 0.3;
+						node.y += node.vy + wave;
+
+						// Always pull nodes back to their original positions
+						node.x += (node.originalX - node.x) * 0.05;
+						node.y += (node.originalY - node.y) * 0.05;
+
+						// Show glow effects with smooth fade-out
+						if (distance < maxDistance && interactionStrength > 0.01) {
+							const alpha = (1 - distance / maxDistance) * interactionStrength;
+							const gradient = ctx!.createRadialGradient(node.x, node.y, 0, node.x, node.y, 30);
+							gradient.addColorStop(0, colors.glow.replace(/[\d.]+\)$/, `${alpha * 0.3})`));
+							gradient.addColorStop(1, 'transparent');
+							ctx!.fillStyle = gradient;
+							ctx!.fillRect(node.x - 30, node.y - 30, 60, 60);
+						}
+					});
+
+					ctx!.strokeStyle = colors.line;
+					ctx!.lineWidth = 1;
+
+					for (let i = 0; i < nodes.length; i++) {
+						const node = nodes[i];
+
+						const rightNode = nodes.find(n =>
+							Math.abs(n.originalY - node.originalY) < 1 &&
+							n.originalX === node.originalX + gridSize
+						);
+						if (rightNode) {
+							const dx = mouseX - (node.x + rightNode.x) / 2;
+							const dy = mouseY - (node.y + rightNode.y) / 2;
+							const distance = Math.sqrt(dx * dx + dy * dy);
+
+							if (distance < maxDistance && interactionStrength > 0.01) {
+								const alpha = (1 - distance / maxDistance) * interactionStrength;
+								ctx!.strokeStyle = colors.highlight.replace(/[\d.]+\)$/, `${alpha})`);
+								ctx!.lineWidth = 1 + (1 * interactionStrength); // Smooth line width transition
+							} else {
+								ctx!.strokeStyle = colors.line;
+								ctx!.lineWidth = 1;
+							}
+
+							ctx!.beginPath();
+							ctx!.moveTo(node.x, node.y);
+							ctx!.lineTo(rightNode.x, rightNode.y);
+							ctx!.stroke();
+						}
+
+						const bottomNode = nodes.find(n =>
+							Math.abs(n.originalX - node.originalX) < 1 &&
+							n.originalY === node.originalY + gridSize
+						);
+						if (bottomNode) {
+							const dx = mouseX - (node.x + bottomNode.x) / 2;
+							const dy = mouseY - (node.y + bottomNode.y) / 2;
+							const distance = Math.sqrt(dx * dx + dy * dy);
+
+							if (distance < maxDistance && interactionStrength > 0.01) {
+								const alpha = (1 - distance / maxDistance) * interactionStrength;
+								ctx!.strokeStyle = colors.highlight.replace(/[\d.]+\)$/, `${alpha})`);
+								ctx!.lineWidth = 1 + (1 * interactionStrength); // Smooth line width transition
+							} else {
+								ctx!.strokeStyle = colors.line;
+								ctx!.lineWidth = 1;
+							}
+
+							ctx!.beginPath();
+							ctx!.moveTo(node.x, node.y);
+							ctx!.lineTo(bottomNode.x, bottomNode.y);
+							ctx!.stroke();
+						}
+					}
+				}
+
+				function animate() {
+					updateMouse();
+					draw();
+					requestAnimationFrame(animate);
+				}
+
+				// Global mouse move listener to track mouse position even during scroll
+				function handleGlobalMouseMove(e: MouseEvent) {
+					// Store the current global mouse position
+					currentGlobalMouseX = e.clientX;
+					currentGlobalMouseY = e.clientY;
+					// Always update mouse position, let updateMousePosition decide if it's in bounds
+					updateMousePosition(e.clientX, e.clientY);
+				}
+
+				// Handle scroll events to recalculate mouse position relative to section
+				function handleScroll() {
+					// If we have a valid mouse position, recalculate it relative to the section
+					if (currentGlobalMouseX !== -1000 && currentGlobalMouseY !== -1000) {
+						updateMousePosition(currentGlobalMouseX, currentGlobalMouseY);
+					}
+				}
+
+				// Section-specific mouse events for better performance
+				section.addEventListener('mouseenter', (e: MouseEvent) => {
+					updateMousePosition(e.clientX, e.clientY);
+				});
+
+				section.addEventListener('mouseleave', () => {
+					isMouseInSection = false;
+					// Don't set target immediately, let it fade out in updateMouse()
+				});
+
+				// Global mouse tracking for scroll scenarios - this is key for the scroll issue
+				document.addEventListener('mousemove', handleGlobalMouseMove, { passive: true });
+				
+				// Listen for scroll events to update mouse position relative to section
+				window.addEventListener('scroll', handleScroll, { passive: true });
+				document.addEventListener('scroll', handleScroll, { passive: true });
+
+				// Handle page visibility changes to prevent flickering when tab becomes inactive
+				document.addEventListener('visibilitychange', () => {
+					if (document.hidden) {
+						isMouseInSection = false;
+						// Let the fade out happen naturally in updateMouse()
+					}
+				});
+
+				// Handle window blur/focus to prevent issues when switching tabs
+				window.addEventListener('blur', () => {
+					isMouseInSection = false;
+				});
+
+				window.addEventListener('focus', () => {
+					// Don't automatically set mouse in section, wait for actual mouse movement
+				});
+
+				resizeCanvas();
+				window.addEventListener('resize', resizeCanvas);
+				
+				// Try to get initial mouse position if available
+				document.addEventListener('mousemove', function initMousePos(e: MouseEvent) {
+					currentGlobalMouseX = e.clientX;
+					currentGlobalMouseY = e.clientY;
+					updateMousePosition(e.clientX, e.clientY);
+					document.removeEventListener('mousemove', initMousePos);
+				}, { once: true, passive: true });
+				
+				animate();
+
+				// Cleanup function for when component is destroyed
+				return () => {
+					document.removeEventListener('mousemove', handleGlobalMouseMove);
+					window.removeEventListener('scroll', handleScroll);
+					document.removeEventListener('scroll', handleScroll);
+					window.removeEventListener('blur', () => {});
+					window.removeEventListener('focus', () => {});
+				};
+			}
+		}
+	}
+
+	// Run on initial load and after View Transitions navigation
+	let cleanup: (() => void) | undefined;
+	
+	function initGrid() {
+		if (cleanup) cleanup(); // Clean up previous instance
+		cleanup = initInteractiveGrid();
+	}
+	
+	initGrid();
+	document.addEventListener('astro:page-load', initGrid);
+</script>

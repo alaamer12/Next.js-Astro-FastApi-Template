@@ -1,0 +1,12 @@
+---
+export interface Props {
+  id: string;
+  class?: string;
+}
+
+const { id, class: className } = Astro.props;
+---
+
+<form id={id} class={`space-y-6 ${className || ''}`}>
+  <slot />
+</form>

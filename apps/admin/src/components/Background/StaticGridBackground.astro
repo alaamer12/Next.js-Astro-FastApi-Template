@@ -1,0 +1,26 @@
+---
+// Static Grid Background Component
+// Pure CSS grid pattern - no JavaScript, zero bundle size
+---
+
+<div class="static-grid-background"></div>
+
+<style>
+	.static-grid-background {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		pointer-events: none;
+		z-index: 0;
+		background-image: linear-gradient(color-mix(in srgb, var(--symphony-primary) 14%, transparent) 1px, transparent 1px),
+		linear-gradient(90deg, color-mix(in srgb, var(--symphony-primary) 14%, transparent) 1px, transparent 1px);
+		background-size: 50px 50px;
+	}
+
+	:global(.dark) .static-grid-background {
+		background-image: linear-gradient(color-mix(in srgb, var(--symphony-primary) 6%, transparent) 1px, transparent 1px),
+		linear-gradient(90deg, color-mix(in srgb, var(--symphony-primary) 6%, transparent) 1px, transparent 1px);
+	}
+</style>

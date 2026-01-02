@@ -1,7 +1,6 @@
 import { defineMiddleware } from 'astro:middleware';
 import { isDevMode, getDevUser } from './lib/dev-utils';
 import { getRouteAuthRequirement } from './lib/auth/guards';
-import { authAPI, isAuthError } from './lib/api/client';
 
 export const onRequest = defineMiddleware(async (context, next) => {
   const { url, redirect, locals, cookies } = context;

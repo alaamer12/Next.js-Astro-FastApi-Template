@@ -4,10 +4,8 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "clean": "git clean -xdf .turbo node_modules",
     "format": "prettier --check \"**/*.{ts,tsx}\"",
-    "typecheck": "tsc --noEmit",
-    "sync-env": "node scripts/sync-env.js"
+    "typecheck": "tsc --noEmit"
   },
   "prettier": "@kit/prettier-config",
   "exports": {

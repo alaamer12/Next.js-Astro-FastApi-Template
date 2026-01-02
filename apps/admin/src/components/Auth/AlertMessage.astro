@@ -1,0 +1,25 @@
+---
+import { Alert } from '../../ui';
+
+export interface Props {
+  id: string;
+  type: 'error' | 'success';
+  class?: string;
+}
+
+const { id, type, class: className } = Astro.props;
+
+const alertClasses = {
+  error: 'bg-red-50 border-red-200 text-red-600',
+  success: 'bg-green-50 border-green-200 text-green-600'
+};
+---
+
+<!--<Alert -->
+<!--  id={id} -->
+<!--  class={`hidden p-3 rounded-md border ${alertClasses[type]} ${className || ''}`}-->
+<!--  role="alert"-->
+<!--  aria-live="polite"-->
+<!--&gt;-->
+<!--  <p class="text-sm"></p>-->
+<!--</Alert>-->

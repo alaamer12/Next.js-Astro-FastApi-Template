@@ -1,0 +1,47 @@
+---
+import { Input, Label } from '../../ui';
+
+export interface Props {
+  id: string;
+  name: string;
+  type?: 'text' | 'email' | 'password' | 'number' | 'tel' | 'url';
+  label: string;
+  placeholder?: string;
+  required?: boolean;
+  autocomplete?: string;
+  helpText?: string;
+  class?: string;
+}
+
+const {
+  id,
+  name,
+  type = 'text',
+  label,
+  placeholder,
+  required = false,
+  autocomplete,
+  helpText,
+  class: className
+} = Astro.props;
+---
+
+<div class={className}>
+  <Label for={id} class="block text-sm font-medium text-text-primary mb-1">
+    {label}
+  </Label>
+  <Input
+    id={id}
+    name={name}
+    type={type}
+    placeholder={placeholder}
+    required={required}
+    autocomplete={autocomplete}
+    aria-describedby={helpText ? `${id}-help` : undefined}
+  />
+  {helpText && (
+    <p id={`${id}-help`} class="mt-1 text-xs text-text-tertiary">
+      {helpText}
+    </p>
+  )}
+</div>

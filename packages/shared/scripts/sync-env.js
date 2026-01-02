@@ -56,8 +56,8 @@ NEXT_PUBLIC_PRODUCT_NAME=SNDUK
 NEXT_PUBLIC_SITE_URL=https://your-domain.com
 `;
 
-  writeFileSync(join(webAppPath, '.env.local'), webEnvLocal);
-  writeFileSync(join(webAppPath, '.env.development'), webEnvDev);
+  // writeFileSync(join(webAppPath, '.env.local'), webEnvLocal);
+  // writeFileSync(join(webAppPath, '.env.development'), webEnvDev);
   writeFileSync(join(webAppPath, '.env.test'), webEnvTest);
   writeFileSync(join(webAppPath, '.env.production'), webEnvProd);
   

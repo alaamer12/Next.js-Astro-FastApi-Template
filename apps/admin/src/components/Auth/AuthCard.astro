@@ -1,0 +1,17 @@
+---
+import { Card } from '../../ui';
+
+export interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<Card 
+  variant="elevated" 
+  padding="lg" 
+  class={`bg-bg-primary border border-border-subtle ${className || ''}`}
+>
+  <slot />
+</Card>

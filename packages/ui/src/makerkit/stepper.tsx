@@ -1,10 +1,10 @@
 'use client';
 
-import { Fragment, useCallback } from 'react';
+import React, { Fragment, useCallback } from 'react';
 
 import { cva } from 'class-variance-authority';
 
-import { cn } from '../lib/utils';
+import { cn } from '~/utils';
 import { If } from './if';
 import { Trans } from './trans';
 

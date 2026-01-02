@@ -1,0 +1,34 @@
+---
+import { Container, Link, Heading } from '../../ui';
+
+export interface Props {
+  title: string;
+  subtitle: string;
+  linkText: string;
+  linkHref: string;
+  linkLabel: string;
+}
+
+const { title, subtitle, linkText, linkHref, linkLabel } = Astro.props;
+---
+
+<Container class="min-h-screen flex items-center justify-center px-4 py-12">
+  <div class="max-w-md w-full">
+    <div class="text-center mb-8">
+      <Heading level={1} size="lg">{title}</Heading>
+      <p class="mt-2 text-sm text-text-secondary">
+        {subtitle}
+        <Link 
+          href={linkHref} 
+          variant="none"
+          class="font-medium text-symphony-primary hover:text-symphony-light transition-colors"
+          aria-label={linkLabel}
+        >
+          {linkText}
+        </Link>
+      </p>
+    </div>
+    
+    <slot />
+  </div>
+</Container>

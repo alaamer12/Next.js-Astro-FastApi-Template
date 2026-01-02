@@ -1,0 +1,136 @@
+---
+// Authentication provider component that initializes auth state
+// This should be included in the base layout
+---
+
+<script>
+  import { subscribeToAuth } from '../../lib/auth/client';
+  import { isDevMode } from '../../lib/dev-utils';
+
+  class AuthProvider {
+    private initialized = false;
+
+    constructor() {
+      this.initialize();
+    }
+
+    private async initialize() {
+      if (this.initialized) return;
+
+      // Subscribe to auth state changes
+      subscribeToAuth((state) => {
+        console.log('🔐 AuthProvider - State change:', { 
+          user: state.user?.email || null, 
+          loading: state.loading,
+          error: state.error 
+        });
+        
+        // Update global auth state
+        window.authState = state;
+        
+        // Dispatch custom event for components to listen to
+        window.dispatchEvent(new CustomEvent('authStateChange', {
+          detail: state
+        }));
+
+        // Handle redirects based on auth state
+        this.handleAuthRedirects(state);
+      });
+
+      this.initialized = true;
+    }
+
+    private handleAuthRedirects(state: any) {
+      const currentPath = window.location.pathname;
+      
+      // Don't redirect during initial load or if already redirecting
+      if (state.loading || window.location.search.includes('redirect=')) {
+        return;
+      }
+
+      // Handle authentication-required pages
+      const protectedRoutes = ['/dashboard', '/profile', '/settings'];
+      const isProtectedRoute = protectedRoutes.some(route => 
+        currentPath === route || currentPath.startsWith(route + '/')
+      );
+
+      if (isProtectedRoute && !state.user) {
+        // Store current path for redirect after login
+        sessionStorage.setItem('auth_redirect', currentPath);
+        window.location.href = '/auth/login';
+        return;
+      }
+
+      // Handle email verification requirement
+      if (state.user && !state.user.email_confirmed_at && !isDevMode()) {
+        const publicRoutes = ['/', '/features', '/pricing', '/about', '/contact'];
+        const isPublicRoute = publicRoutes.includes(currentPath) || 
+                             currentPath.startsWith('/auth/');
+
+        if (!isPublicRoute && currentPath !== '/auth/verify-email') {
+          window.location.href = '/auth/verify-email';
+          return;
+        }
+      }
+
+      // Handle auth pages when user is already authenticated
+      const authRoutes = ['/auth/login', '/auth/signup', '/login', '/signup'];
+      const isAuthRoute = authRoutes.includes(currentPath);
+
+      if (isAuthRoute && state.user && state.session) {
+        const redirectPath = sessionStorage.getItem('auth_redirect') || '/dashboard';
+        sessionStorage.removeItem('auth_redirect');
+        window.location.href = redirectPath;
+        return;
+      }
+    }
+  }
+
+  // Initialize auth provider when DOM is loaded
+  document.addEventListener('DOMContentLoaded', () => {
+    new AuthProvider();
+  });
+
+  // Global auth utilities
+  window.getAuthState = () => window.authState || { user: null, session: null, loading: false, error: null };
+  
+  window.isAuthenticated = () => {
+    const state = window.getAuthState();
+    return !!state.user && !!state.session;
+  };
+
+  window.getCurrentUser = () => {
+    const state = window.getAuthState();
+    return state.user;
+  };
+
+  window.waitForAuth = () => {
+    return new Promise((resolve) => {
+      const state = window.getAuthState();
+      if (!state.loading) {
+        resolve(state);
+        return;
+      }
+
+      const unsubscribe = () => {
+        window.removeEventListener('authStateChange', handler);
+      };
+
+      const handler = (event: CustomEvent) => {
+        if (!event.detail.loading) {
+          unsubscribe();
+          resolve(event.detail);
+        }
+      };
+
+      window.addEventListener('authStateChange', handler);
+    });
+  };
+</script>
+
+<style>
+  /* Auth provider has no visual component */
+  :host {
+    display: none;
+  }
+</style>

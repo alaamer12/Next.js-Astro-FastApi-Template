@@ -1,2 +1,5 @@
 [workspace]
-members = ["apps/*", "packages/*", "tooling/*", "packages/features/*"]
+members = ["apps/*",
+"packages/*",
+"tooling/*",
+"packages/features/*"]
