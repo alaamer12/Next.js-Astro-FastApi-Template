@@ -1,0 +1,22 @@
+{
+  "name": "@snduk/style",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Unified styling system with Tailwind CSS v4 theme and global styles",
+  "main": "globals.css",
+  "files": [
+    "globals.css"
+  ],
+  "exports": {
+    "./globals.css": "./globals.css"
+  },
+  "devDependencies": {
+    "tailwindcss": "4.1.14"
+  },
+  "keywords": [
+    "tailwindcss",
+    "css",
+    "theme",
+    "design-system"
+  ]
+}

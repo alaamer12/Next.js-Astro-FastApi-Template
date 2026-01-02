@@ -1,6 +1,6 @@
 {
   "name": "snduk",
-  "version": "0.1.",
+  "version": "0.1.0",
   "private": true,
   "description": "placeholder",
   "type": "module",
@@ -13,7 +13,7 @@
     "node": ">=20.0.0"
   },
   "keywords": [
-    "placeholder",
+    "placeholder"
   ],
   "scripts": {
     "postinstall": "manypkg fix",
@@ -24,7 +24,7 @@
     "typecheck": "turbo typecheck --cache-dir=.turbo",
     "test": "turbo test --cache-dir=.turbo",
     "syncpack:list": "pnpm dlx syncpack list-mismatches",
-    "syncpack:fix": "pnpm dlx syncpack fix-mismatches",
+    "syncpack:fix": "pnpm dlx syncpack fix-mismatches"
   },
   "prettier": "@kit/prettier-config",
   "devDependencies": {

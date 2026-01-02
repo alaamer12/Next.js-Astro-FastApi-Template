@@ -1,0 +1,4 @@
+/* Import unified style system */
+@import "@snduk/style/globals.css";
+
+/* Admin-specific overrides and additions can go here */

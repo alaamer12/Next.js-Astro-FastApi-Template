@@ -44,36 +44,9 @@ const {
         <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
     </noscript>
 
-    <!-- Theme-specific styles -->
+    <!-- Admin-specific styles -->
     <style is:global>
-        /* Theme Colors */
-        :root {
-            /* Light Mode - Warm beige/cream aesthetic */
-            --bg-primary: 232, 229, 217;
-            --bg-secondary: 242, 241, 230;
-            --bg-tertiary: 224, 220, 210;
-            --border-subtle: 217, 212, 200;
-            --border-default: 207, 202, 192;
-            --text-primary: 23, 27, 38;
-            --text-secondary: 78, 84, 95;
-            --text-tertiary: 130, 135, 145;
-            --accent-bg: 254, 243, 199;
-            --accent-text: 146, 64, 14;
-        }
-
-        .dark {
-            --bg-primary: 30, 30, 30;
-            --bg-secondary: 37, 37, 38;
-            --bg-tertiary: 45, 45, 48;
-            --border-subtle: 37, 37, 48;
-            --border-default: 45, 45, 58;
-            --text-primary: 232, 232, 240;
-            --text-secondary: 156, 163, 175;
-            --text-tertiary: 107, 114, 128;
-            --accent-bg: 68, 64, 60;
-            --accent-text: 252, 211, 77;
-        }
-
+        /* Admin-specific overrides */
         :root {
             --symphony-primary: #5B8FF9;
             --symphony-light: #7BA5FA;
@@ -91,18 +64,6 @@ const {
             --gradient-mesh-4-color: rgba(123, 165, 250, 0.08);
         }
 
-        /* Font fallbacks to prevent layout shift */
-        body {
-            background-color: rgb(var(--bg-primary));
-            color: rgb(var(--text-primary));
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-        }
-        
-        /* Apply custom fonts when loaded */
-        .fonts-loaded body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        }
-
         .gradient-symphony {
             background: linear-gradient(135deg, var(--symphony-primary) 0%, var(--symphony-dark) 100%);
         }
@@ -115,36 +76,6 @@ const {
                 radial-gradient(at var(--gradient-mesh-4-pos), var(--gradient-mesh-4-color) 0px, transparent 50%);
         }
 
-        .glass {
-            background: rgba(var(--bg-secondary), 0.7);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(var(--border-default), 0.3);
-        }
-
-        .nav-glass {
-            background: rgba(var(--bg-secondary), 0.6);
-            backdrop-filter: blur(20px) saturate(180%);
-            -webkit-backdrop-filter: blur(20px) saturate(180%);
-            border-bottom: 1px solid rgba(var(--border-subtle), 0.5);
-        }
-
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: rgb(var(--bg-primary));
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: rgb(var(--border-default));
-            border-radius: 4px;
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: rgb(var(--text-tertiary));
-        }
-        
         /* Musical and brand-specific styles */
         .musical-text {
             font-family: 'Georgia', 'Palatino Linotype', 'Book Antiqua', 'Times New Roman', serif;
@@ -175,13 +106,6 @@ const {
         .hero-gradient {
             background: radial-gradient(ellipse 80% 50% at 50% -20%, color-mix(in srgb, var(--symphony-primary) 15%, transparent), transparent),
             radial-gradient(ellipse 60% 40% at 50% 120%, color-mix(in srgb, var(--symphony-primary) 10%, transparent), transparent);
-        }
-
-        /* Font rendering optimization */
-        body {
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            text-rendering: optimizeLegibility;
         }
     </style>
 </Head>
