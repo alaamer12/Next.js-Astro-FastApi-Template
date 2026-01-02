@@ -1,22 +1,35 @@
 {
-  "name": "astro-demo",
+  "name": "@snduk/admin",
+  "version": "0.1.0",
+  "private": true,
   "type": "module",
-  "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "clean": "git clean -xdf .astro .turbo node_modules",
+    "format": "prettier --check \"**/*.{astro,ts,tsx,js,jsx,md,json}\"",
+    "lint": "eslint .",
+    "typecheck": "astro check && tsc --noEmit"
   },
   "dependencies": {
-    "astro": "^5.14.4",
-    "@astrojs/tailwind": "^5.1.2",
-    "@supabase/supabase-js": "^2.39.7",
+    "@astrojs/check": "^0.9.4",
+    "@astrojs/sitemap": "^3.2.1",
     "@snduk/style": "workspace:*",
-    "tailwindcss": "4.1.14",
-    "autoprefixer": "^10.4.17"
+    "@supabase/supabase-js": "2.75.0",
+    "astro": "^5.14.4",
+    "astro-capo": "^0.0.1",
+    "clsx": "^2.1.1",
+    "tippy.js": "^6.3.7"
   },
   "devDependencies": {
-    "@types/node": "^20.11.5"
-  }
+    "@kit/prettier-config": "workspace:*",
+    "@kit/tsconfig": "workspace:*",
+    "@types/node": "^20.17.10",
+    "autoprefixer": "^10.4.21",
+    "prettier": "^3.6.2",
+    "tailwindcss": "^4.1.14",
+    "typescript": "^5.9.3"
+  },
+  "prettier": "@kit/prettier-config"
 }

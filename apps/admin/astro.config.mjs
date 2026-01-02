@@ -1,32 +1,11 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
-import icon from 'astro-icon';
 
 // https://astro.build/config
 export default defineConfig({
     site: 'https://symphony.dev',
-    vite: {
-        // @ts-ignore - Vite plugin type mismatch between Astro and Tailwind
-        plugins: [tailwindcss({
-            // // In Production
-            // optimize: true
-        })],
-        ssr: {
-            noExternal: ['lucide-astro']
-        }
-    },
     integrations: [
-        icon({
-            iconDir: "src/icons",
-            include: {
-                mdi: ["*"],
-                heroicons: ["*"],
-                lucide: ["*"],
-                tabler: ["*"],
-            },
-        }),
         sitemap({
             // Filter out pages that shouldn't be in sitemap
             filter: (page) => {
@@ -56,8 +35,5 @@ export default defineConfig({
     compressHTML: true,
     build: {
         inlineStylesheets: 'auto'
-    },
-    experimental: {
-        svgo: true,
-    },
+    }
 });

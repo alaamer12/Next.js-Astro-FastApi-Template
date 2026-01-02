@@ -1,7 +1,7 @@
 {
   "name": "@kit/auth",
-  "private": true,
   "version": "0.1.0",
+  "private": true,
   "scripts": {
     "clean": "git clean -xdf .turbo node_modules",
     "format": "prettier --check \"**/*.{ts,tsx}\"",
@@ -32,7 +32,7 @@
     "@tanstack/react-query": "5.90.2",
     "@types/react": "19.2.7",
     "lucide-react": "^0.545.0",
-    "next": "15.5.9",
+    "next": "16.1.1",
     "react-hook-form": "^7.65.0",
     "react-i18next": "^16.0.0",
     "sonner": "^2.0.7",

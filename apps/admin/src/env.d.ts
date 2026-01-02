@@ -1,4 +1,19 @@
 /// <reference types="astro/client" />
+
+declare namespace App {
+  interface Locals {
+    user?: {
+      id: string;
+      email: string;
+      role?: string;
+    };
+    session?: {
+      id: string;
+      userId: string;
+      expiresAt: Date;
+    };
+  }
+}
 /// <reference path="./types/auth.ts" />
 
 interface ImportMetaEnv {
