@@ -20,8 +20,8 @@
     "astro": "^5.14.4",
     "astro-capo": "^0.0.1",
     "clsx": "^2.1.1",
-    "tippy.js": "^6.3.7",
-    "ky": "^1.14.2"
+    "ky": "^1.14.2",
+    "tippy.js": "^6.3.7"
   },
   "devDependencies": {
     "@kit/prettier-config": "workspace:*",
@@ -32,7 +32,6 @@
     "tailwindcss": "^4.1.14",
     "typescript": "^5.9.3",
     "vitest": "^4.0.16"
-
   },
   "prettier": "@kit/prettier-config"
 }
