@@ -1,0 +1,55 @@
+---
+import {clsx} from 'clsx';
+import type {HTMLAttributes} from 'astro/types';
+import Input from './Input.astro';
+import Label from './Label.astro';
+
+export interface Props extends Omit<HTMLAttributes<'input'>, 'name' | 'value'> {
+    name: string;
+    id?: string;
+    value: string;
+    checked?: boolean;
+    disabled?: boolean;
+    required?: boolean;
+    variant?: 'default' | 'none';
+    class?: string;
+    'aria-label'?: string;
+    'aria-describedby'?: string;
+}
+
+const {
+    name,
+    id,
+    value,
+    checked = false,
+    disabled = false,
+    required = false,
+    variant = 'default',
+    class: className,
+    ...ariaProps
+} = Astro.props;
+
+const classes = clsx(
+    variant !== 'none' && 'peer h-5 w-5 shrink-0 rounded-full border-2 border-border-default',
+    variant !== 'none' && 'transition-all focus:outline-none focus:ring-2 focus:ring-symphony-primary focus:ring-offset-2',
+    variant !== 'none' && 'checked:border-symphony-primary checked:border-[6px]',
+    variant !== 'none' && 'disabled:cursor-not-allowed disabled:opacity-50',
+    variant !== 'none' && 'cursor-pointer',
+    className
+);
+---
+
+<Label variant="none" class="inline-flex items-center cursor-pointer">
+    <Input
+            type="radio"
+            name={name}
+            id={id}
+            value={value}
+            checked={checked}
+            disabled={disabled}
+            required={required}
+            class={classes}
+            variant="none"
+            {...ariaProps}
+    />
+</Label>

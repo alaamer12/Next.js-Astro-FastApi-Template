@@ -1,0 +1,40 @@
+---
+import {clsx} from 'clsx';
+import type {HTMLAttributes} from 'astro/types';
+
+export interface Props extends Omit<HTMLAttributes<'div'>, 'size'> {
+    id?: string;
+    size?: 'sm' | 'md' | 'lg' | 'xl' | 'full';
+    padding?: boolean;
+    variant?: 'default' | 'none';
+    class?: string;
+}
+
+const {
+    id,
+    size = 'lg',
+    padding = true,
+    variant = 'default',
+    class: className,
+} = Astro.props;
+
+// Size styles
+const sizeStyles = {
+    sm: 'max-w-3xl',
+    md: 'max-w-5xl',
+    lg: 'max-w-7xl',
+    xl: 'max-w-[1400px]',
+    full: 'max-w-full',
+};
+
+const classes = clsx(
+    variant !== 'none' && 'mx-auto',
+    variant !== 'none' && sizeStyles[size],
+    variant !== 'none' && padding && 'px-6',
+    className
+);
+---
+
+<div id={id} class={classes}>
+    <slot/>
+</div>

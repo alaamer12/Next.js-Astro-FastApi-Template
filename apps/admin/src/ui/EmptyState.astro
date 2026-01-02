@@ -1,0 +1,46 @@
+---
+import { clsx } from 'clsx';
+import type { HTMLAttributes } from 'astro/types';
+import Heading from './Heading.astro';
+
+export interface Props extends HTMLAttributes<'div'> {
+  icon?: string;
+  title: string;
+  description?: string;
+  variant?: 'default' | 'none';
+  class?: string;
+}
+
+const {
+  icon,
+  title,
+  description,
+  variant = 'default',
+  class: className,
+} = Astro.props;
+
+const classes = clsx(
+  variant !== 'none' && 'flex flex-col items-center justify-center text-center p-8',
+  className
+);
+---
+
+<div class={classes}>
+  {icon && (
+    <div class="mb-4 p-4 rounded-full bg-bg-tertiary text-text-tertiary">
+      <span class="material-icons text-4xl">{icon}</span>
+    </div>
+  )}
+  
+  <Heading level={3} size="xs" class="mb-2">
+    {title}
+  </Heading>
+  
+  {description && (
+    <p class="text-sm text-text-secondary max-w-md mb-6">
+      {description}
+    </p>
+  )}
+  
+  <slot />
+</div>

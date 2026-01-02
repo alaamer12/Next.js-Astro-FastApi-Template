@@ -1,0 +1,36 @@
+---
+import {clsx} from 'clsx';
+import type {HTMLAttributes} from 'astro/types';
+
+export interface Props extends HTMLAttributes<'div'> {
+    id?: string;
+    variant?: 'info' | 'success' | 'warning' | 'error' | 'none';
+    class?: string;
+    role?: 'alert' | 'status';
+}
+
+const {
+    id,
+    variant = 'info',
+    class: className,
+    role = 'alert',
+} = Astro.props;
+
+const variantStyles = {
+    info: 'bg-blue-500/10 border-blue-500/20 text-blue-600 dark:text-blue-400',
+    success: 'bg-green-500/10 border-green-500/20 text-green-600 dark:text-green-400',
+    warning: 'bg-yellow-500/10 border-yellow-500/20 text-yellow-600 dark:text-yellow-400',
+    error: 'bg-red-500/10 border-red-500/20 text-red-600 dark:text-red-400',
+    none: '',
+};
+
+const classes = clsx(
+    variant !== 'none' && 'relative w-full rounded-lg border p-4',
+    variantStyles[variant],
+    className
+);
+---
+
+<div id={id} class={classes} role={role} data-variant={variant}>
+    <slot/>
+</div>

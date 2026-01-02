@@ -1,0 +1,281 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import LoadingProvider from '../components/Loading/LoadingProvider.astro';
+import AuthProvider from '../components/Auth/AuthProvider.astro';
+import { StaticGridBackground } from '../components/Background';
+import { Head } from 'astro-capo'
+import '../styles/global.css';
+
+interface Props {
+    title: string;
+    description?: string;
+}
+
+const {
+    title,
+    description = "Symphony - The AI-First Development Environment where intelligent agents orchestrate software creation"
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="dark">
+<Head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    
+    <title>{title}</title>
+    <meta name="description" content={description}/>
+    <ClientRouter />
+    
+    <!-- Favicon -->
+    <!--suppress XmlUnboundNsPrefix -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" transition:persist />
+        <!--suppress XmlUnboundNsPrefix -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" transition:persist />
+
+    <!-- Fonts - optimized loading -->
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+          rel="stylesheet" media="print" onload=" this.media='all'"/>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" media="print" onload="this.media='all'"/>
+    <noscript>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+        <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+    </noscript>
+
+    <!-- Theme-specific styles -->
+    <style is:global>
+        /* Theme Colors */
+        :root {
+            /* Light Mode - Warm beige/cream aesthetic */
+            --bg-primary: 232, 229, 217;
+            --bg-secondary: 242, 241, 230;
+            --bg-tertiary: 224, 220, 210;
+            --border-subtle: 217, 212, 200;
+            --border-default: 207, 202, 192;
+            --text-primary: 23, 27, 38;
+            --text-secondary: 78, 84, 95;
+            --text-tertiary: 130, 135, 145;
+            --accent-bg: 254, 243, 199;
+            --accent-text: 146, 64, 14;
+        }
+
+        .dark {
+            --bg-primary: 30, 30, 30;
+            --bg-secondary: 37, 37, 38;
+            --bg-tertiary: 45, 45, 48;
+            --border-subtle: 37, 37, 48;
+            --border-default: 45, 45, 58;
+            --text-primary: 232, 232, 240;
+            --text-secondary: 156, 163, 175;
+            --text-tertiary: 107, 114, 128;
+            --accent-bg: 68, 64, 60;
+            --accent-text: 252, 211, 77;
+        }
+
+        :root {
+            --symphony-primary: #5B8FF9;
+            --symphony-light: #7BA5FA;
+            --symphony-dark: #4A7AD8;
+            --symphony-accent: #3B6DD8;
+            
+            /* Gradient mesh positions and opacities */
+            --gradient-mesh-1-pos: 27% 37%;
+            --gradient-mesh-1-color: rgba(91, 143, 249, 0.12);
+            --gradient-mesh-2-pos: 97% 21%;
+            --gradient-mesh-2-color: rgba(74, 122, 216, 0.12);
+            --gradient-mesh-3-pos: 52% 99%;
+            --gradient-mesh-3-color: rgba(59, 109, 216, 0.10);
+            --gradient-mesh-4-pos: 10% 29%;
+            --gradient-mesh-4-color: rgba(123, 165, 250, 0.08);
+        }
+
+        /* Font fallbacks to prevent layout shift */
+        body {
+            background-color: rgb(var(--bg-primary));
+            color: rgb(var(--text-primary));
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+        
+        /* Apply custom fonts when loaded */
+        .fonts-loaded body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        .gradient-symphony {
+            background: linear-gradient(135deg, var(--symphony-primary) 0%, var(--symphony-dark) 100%);
+        }
+
+        .gradient-mesh {
+            background: 
+                radial-gradient(at var(--gradient-mesh-1-pos), var(--gradient-mesh-1-color) 0px, transparent 50%),
+                radial-gradient(at var(--gradient-mesh-2-pos), var(--gradient-mesh-2-color) 0px, transparent 50%),
+                radial-gradient(at var(--gradient-mesh-3-pos), var(--gradient-mesh-3-color) 0px, transparent 50%),
+                radial-gradient(at var(--gradient-mesh-4-pos), var(--gradient-mesh-4-color) 0px, transparent 50%);
+        }
+
+        .glass {
+            background: rgba(var(--bg-secondary), 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(var(--border-default), 0.3);
+        }
+
+        .nav-glass {
+            background: rgba(var(--bg-secondary), 0.6);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid rgba(var(--border-subtle), 0.5);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgb(var(--bg-primary));
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgb(var(--border-default));
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgb(var(--text-tertiary));
+        }
+        
+        /* Musical and brand-specific styles */
+        .musical-text {
+            font-family: 'Georgia', 'Palatino Linotype', 'Book Antiqua', 'Times New Roman', serif;
+            font-style: italic;
+            letter-spacing: 0.02em;
+        }
+
+        .musical-symbol {
+            font-family: 'Arial Unicode MS', 'Segoe UI Symbol', sans-serif;
+            font-size: 1em;
+            color: transparent;
+            -webkit-text-stroke: 2px inherit;
+            display: inline-block;
+            background: linear-gradient(135deg, var(--symphony-primary) 0%, var(--symphony-light) 50%, var(--symphony-primary) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-stroke-color: currentColor;
+        }
+
+        .dark .musical-symbol {
+            -webkit-text-stroke-color: var(--symphony-light);
+        }
+
+        :root .musical-symbol {
+            -webkit-text-stroke-color: var(--symphony-primary);
+        }
+
+        .hero-gradient {
+            background: radial-gradient(ellipse 80% 50% at 50% -20%, color-mix(in srgb, var(--symphony-primary) 15%, transparent), transparent),
+            radial-gradient(ellipse 60% 40% at 50% 120%, color-mix(in srgb, var(--symphony-primary) 10%, transparent), transparent);
+        }
+
+        /* Font rendering optimization */
+        body {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+        }
+    </style>
+</Head>
+<body class="font-sans antialiased">
+<LoadingProvider>
+  <!-- Auth Provider - Initialize authentication state -->
+  <AuthProvider />
+  <StaticGridBackground/>
+  
+  <!-- Page Content -->
+  <slot/>
+</LoadingProvider>
+
+<script>
+    function initGlobalNavigation() {
+        const currentPath = window.location.pathname;
+        
+        // Handle navbar links (with active state highlighting)
+        const navLinks = document.querySelectorAll('nav a[href^="/"]');
+        navLinks.forEach(link => {
+            const href = link.getAttribute('href');
+            
+            // Reset all links to inactive state first
+            link.classList.remove('text-symphony-primary');
+            
+            // Highlight active link
+            if (href === currentPath) {
+                link.classList.add('text-symphony-primary');
+                link.classList.remove('text-text-secondary');
+            }
+        });
+        
+        // Prevent same-page reload for ALL internal links (navbar, footer, content, anywhere)
+        const allInternalLinks = document.querySelectorAll('a[href^="/"]');
+        allInternalLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                const href = link.getAttribute('href');
+                if (href === window.location.pathname) {
+                    e.preventDefault();
+                }
+            });
+        });
+
+        // Theme Toggle - Re-initialize on every navigation
+        const themeToggle = document.getElementById('theme-toggle');
+        const html = document.documentElement;
+        
+        if (themeToggle) {
+            // Check for saved theme preference or default to dark
+            const currentTheme = localStorage.getItem('symphony-theme') || 'dark';
+            const darkIcon = themeToggle.querySelector('.dark-icon');
+            const lightIcon = themeToggle.querySelector('.light-icon');
+            
+            // Apply current theme
+            if (currentTheme === 'light') {
+                html.classList.remove('dark');
+                darkIcon?.classList.add('hidden');
+                lightIcon?.classList.remove('hidden');
+            } else {
+                html.classList.add('dark');
+                darkIcon?.classList.remove('hidden');
+                lightIcon?.classList.add('hidden');
+            }
+
+            // Remove old event listener by cloning
+            const newToggle = themeToggle.cloneNode(true);
+            themeToggle.parentNode?.replaceChild(newToggle, themeToggle);
+            
+            // Add fresh event listener
+            const freshToggle = document.getElementById('theme-toggle');
+            freshToggle?.addEventListener('click', () => {
+                const freshDarkIcon = freshToggle.querySelector('.dark-icon');
+                const freshLightIcon = freshToggle.querySelector('.light-icon');
+                
+                html.classList.toggle('dark');
+
+                if (html.classList.contains('dark')) {
+                    localStorage.setItem('symphony-theme', 'dark');
+                    freshDarkIcon?.classList.remove('hidden');
+                    freshLightIcon?.classList.add('hidden');
+                } else {
+                    localStorage.setItem('symphony-theme', 'light');
+                    freshDarkIcon?.classList.add('hidden');
+                    freshLightIcon?.classList.remove('hidden');
+                }
+            });
+        }
+    }
+
+    // Run on initial load
+    initGlobalNavigation();
+
+    // Re-run after View Transitions navigation
+    document.addEventListener('astro:after-swap', initGlobalNavigation);
+</script>
+</body>
+</html>

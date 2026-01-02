@@ -1,0 +1,110 @@
+---
+import { Image as AstroImage } from 'astro:assets';
+import { clsx } from 'clsx';
+import type {HTMLAttributes} from 'astro/types';
+import Icon from './Icon.astro';
+import type {ImageMetadata} from "astro";
+
+export interface Props extends Omit<HTMLAttributes<'img'>, 'src' | 'alt' | 'width' | 'height' | 'loading'> {
+  src: ImageMetadata | string;
+  alt: string;
+  width?: number;
+  height?: number;
+  loading?: 'lazy' | 'eager';
+  decoding?: 'async' | 'sync' | 'auto';
+  class?: string;
+  variant?: 'default' | 'none';
+  rounded?: 'none' | 'sm' | 'md' | 'lg' | 'full';
+  aspectRatio?: '1/1' | '16/9' | '4/3' | '3/2' | '21/9';
+  objectFit?: 'cover' | 'contain' | 'fill' | 'none' | 'scale-down';
+  priority?: boolean;
+  fetchpriority?: 'high' | 'low' | 'auto';
+}
+
+const {
+  src,
+  alt,
+  width,
+  height,
+  loading = 'lazy',
+  decoding = 'async',
+  class: className,
+  variant = 'default',
+  rounded = 'none',
+  aspectRatio,
+  objectFit = 'cover',
+  priority = false,
+  fetchpriority,
+  ...rest
+} = Astro.props;
+
+const roundedClasses = {
+  none: '',
+  sm: 'rounded-sm',
+  md: 'rounded-md',
+  lg: 'rounded-lg',
+  full: 'rounded-full',
+};
+
+const aspectRatioClasses = {
+  '1/1': 'aspect-square',
+  '16/9': 'aspect-video',
+  '4/3': 'aspect-[4/3]',
+  '3/2': 'aspect-[3/2]',
+  '21/9': 'aspect-[21/9]',
+};
+
+const objectFitClasses = {
+  cover: 'object-cover',
+  contain: 'object-contain',
+  fill: 'object-fill',
+  none: 'object-none',
+  'scale-down': 'object-scale-down',
+};
+
+const classes = clsx(
+  variant !== 'none' && 'max-w-full h-auto',
+  variant !== 'none' && roundedClasses[rounded],
+  variant !== 'none' && aspectRatio && aspectRatioClasses[aspectRatio],
+  variant !== 'none' && objectFitClasses[objectFit],
+  className
+);
+
+// Use eager loading for priority images
+const finalLoading = priority ? 'eager' : loading;
+const finalFetchPriority = priority ? 'high' : (fetchpriority || 'auto');
+
+// Check if source is an SVG file from src/icons/ directory only
+// Icon component only works with local icons in src/icons/, not public/ directory
+const isSvg = typeof src === 'string' && src.endsWith('.svg') && !src.startsWith('/');
+---
+
+{isSvg ? (
+  <>
+    <!-- Use Icon component for local SVG files from src/icons/ (optimized with SVGO) -->
+    <!--  Just Return SRC if not string-->
+    <Icon
+      name={typeof src === "string" ? src?.replace(/\.svg$/, '') : src}
+      width={width}
+      height={height}
+      class={classes}
+      aria-label={alt}
+      {...rest}
+    />
+  </>
+) : (
+  <>
+    <!-- Use Astro Image for raster images and public SVGs -->
+    <AstroImage
+      src={src}
+      alt={alt}
+      width={width}
+      height={height}
+      loading={finalLoading}
+      decoding={decoding}
+      fetchpriority={finalFetchPriority}
+      class={classes}
+      {...rest}
+    />
+  </>
+)}

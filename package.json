@@ -1,0 +1,40 @@
+{
+  "name": "snduk",
+  "version": "0.1.",
+  "private": true,
+  "description": "placeholder",
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "bun": ">=1.2.21",
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "placeholder",
+  ],
+  "scripts": {
+    "postinstall": "manypkg fix",
+    "build": "turbo build --cache-dir=.turbo",
+    "dev": "cross-env FORCE_COLOR=1 turbo dev --parallel",
+    "format": "turbo format --cache-dir=.turbo --continue -- --cache --cache-location='node_modules/.cache/.prettiercache' --ignore-path='../../.gitignore'",
+    "format:fix": "turbo format --cache-dir=.turbo --continue -- --write --cache --cache-location='node_modules/.cache/.prettiercache' --ignore-path='../../.gitignore'",
+    "typecheck": "turbo typecheck --cache-dir=.turbo",
+    "test": "turbo test --cache-dir=.turbo",
+    "syncpack:list": "pnpm dlx syncpack list-mismatches",
+    "syncpack:fix": "pnpm dlx syncpack fix-mismatches",
+  },
+  "prettier": "@kit/prettier-config",
+  "devDependencies": {
+    "@manypkg/cli": "^0.25.1",
+    "@turbo/gen": "^2.5.8",
+    "cross-env": "^10.1.0",
+    "prettier": "^3.6.2",
+    "turbo": "2.5.8",
+    "typescript": "^5.9.3"
+  },
+  "author": "SNDUK",
+  "license": "PROPRIETARY"
+}

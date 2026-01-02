@@ -1,0 +1,411 @@
+---
+import { clsx } from 'clsx';
+import type { HTMLAttributes } from 'astro/types';
+import Button from './Button.astro';
+import Heading from './Heading.astro';
+
+export interface Props extends Omit<HTMLAttributes<'div'>, 'id' | 'size'> {
+  id: string;
+  title?: string;
+  size?: 'sm' | 'md' | 'lg' | 'xl' | 'full';
+  closeOnBackdrop?: boolean;
+  closeOnEscape?: boolean;
+  closeButton?: boolean;
+  focusTrap?: boolean;
+  bodyOverflow?: boolean;
+  class?: string;
+  'aria-labelledby'?: string;
+  'aria-describedby'?: string;
+}
+
+const {
+  id,
+  title,
+  size = 'md',
+  closeOnBackdrop = true,
+  closeOnEscape = true,
+  closeButton = true,
+  focusTrap = true,
+  bodyOverflow = true,
+  class: className,
+  'aria-labelledby': ariaLabelledBy,
+  'aria-describedby': ariaDescribedBy,
+} = Astro.props;
+
+const sizeClasses = {
+  sm: 'max-w-sm',
+  md: 'max-w-md',
+  lg: 'max-w-lg',
+  xl: 'max-w-xl',
+  full: 'max-w-full mx-4',
+};
+
+const modalClasses = clsx(
+  'relative w-full',
+  sizeClasses[size],
+  'bg-bg-primary rounded-lg shadow-xl',
+  'border-2 border-border-subtle',
+  className
+);
+---
+
+<div
+  id={id}
+  class="modal fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby={ariaLabelledBy || (title ? `${id}-title` : undefined)}
+  aria-describedby={ariaDescribedBy || `${id}-content`}
+  data-close-on-backdrop={closeOnBackdrop}
+  data-close-on-escape={closeOnEscape}
+  data-focus-trap={focusTrap}
+  data-body-overflow={bodyOverflow}
+>
+  <div class={modalClasses}>
+    {(title || closeButton) && (
+      <div class="flex items-center justify-between px-6 py-4 border-b border-border-subtle">
+        {title && (
+          <Heading level={2} size="sm" id={`${id}-title`}>
+            {title}
+          </Heading>
+        )}
+        {closeButton && (
+          <Button
+            type="button"
+            variant="none"
+            class="modal-close p-2 rounded-lg hover:bg-bg-tertiary transition-colors text-text-secondary hover:text-text-primary ml-auto"
+            aria-label="Close modal"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </Button>
+        )}
+      </div>
+    )}
+    
+    <div id={`${id}-content`} class="px-6 py-4">
+      <slot />
+    </div>
+  </div>
+</div>
+
+<script>
+  /**
+   * Enhanced Modal Manager inspired by picoModal
+   * Features: Focus management, tab trapping, lifecycle events, body overflow control
+   */
+  
+  type ModalEventDetail = { modalId: string; trigger?: string };
+  type ModalEventCallback = (detail: ModalEventDetail) => boolean | void;
+
+  class Observable {
+    private callbacks: ModalEventCallback[] = [];
+
+    watch(callback: ModalEventCallback): void {
+      this.callbacks.push(callback);
+    }
+
+    trigger(detail: ModalEventDetail): boolean {
+      let canProceed = true;
+      
+      for (const callback of this.callbacks) {
+        const result = callback(detail);
+        if (result === false) {
+          canProceed = false;
+        }
+      }
+      
+      return canProceed;
+    }
+  }
+
+  class ModalInstance {
+    public modal: HTMLElement;
+    private focusedBeforeOpen: HTMLElement | null = null;
+    private originalBodyOverflow: string = '';
+    
+    // Lifecycle observables
+    public beforeShow = new Observable();
+    public afterShow = new Observable();
+    public beforeClose = new Observable();
+    public afterClose = new Observable();
+
+    constructor(modalId: string) {
+      const element = document.getElementById(modalId);
+      if (!element) {
+        throw new Error(`Modal with id "${modalId}" not found`);
+      }
+      this.modal = element;
+      this.setupEventListeners();
+    }
+
+    private setupEventListeners(): void {
+      // Close button clicks
+      this.modal.querySelectorAll('.modal-close').forEach(button => {
+        button.addEventListener('click', () => this.close('close-button'));
+      });
+
+      // Backdrop clicks
+      this.modal.addEventListener('click', (e) => {
+        if (e.target === this.modal && this.modal.dataset.closeOnBackdrop === 'true') {
+          this.close('backdrop');
+        }
+      });
+    }
+
+    private canFocus(element: HTMLElement): boolean {
+      if (element.offsetParent === null) return false;
+      if ((element as HTMLInputElement).disabled) return false;
+      if (element.hasAttribute('contenteditable')) return false;
+      
+      const tabindex = element.getAttribute('tabindex');
+      if (tabindex === '-1') return false;
+      
+      return element.matches('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+    }
+
+    private getFocusableElements(): HTMLElement[] {
+      const elements = Array.from(this.modal.querySelectorAll('*')) as HTMLElement[];
+      return elements.filter(el => this.canFocus(el));
+    }
+
+    private getFirstFocusable(): HTMLElement | null {
+      const focusable = this.getFocusableElements();
+      return focusable[0] || null;
+    }
+
+    private getLastFocusable(): HTMLElement | null {
+      const focusable = this.getFocusableElements();
+      return focusable[focusable.length - 1] || null;
+    }
+
+    private manageFocus(): void {
+      if (this.modal.dataset.focusTrap !== 'true') return;
+
+      const first = this.getFirstFocusable();
+      if (first) {
+        first.focus();
+      }
+    }
+
+    private handleTabKey(event: KeyboardEvent): void {
+      if (this.modal.dataset.focusTrap !== 'true') return;
+      if (!this.isVisible()) return;
+
+      const first = this.getFirstFocusable();
+      const last = this.getLastFocusable();
+      
+      if (!first || !last) return;
+
+      if (event.shiftKey) {
+        // Shift + Tab
+        if (document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        }
+      } else {
+        // Tab
+        if (document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    }
+
+    private manageBodyOverflow(hide: boolean): void {
+      if (this.modal.dataset.bodyOverflow !== 'true') return;
+
+      if (hide) {
+        this.originalBodyOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+      } else {
+        document.body.style.overflow = this.originalBodyOverflow;
+      }
+    }
+
+    public isVisible(): boolean {
+      return !this.modal.classList.contains('hidden');
+    }
+
+    public show(trigger: string = 'manual'): void {
+      const detail: ModalEventDetail = { modalId: this.modal.id, trigger };
+      
+      if (!this.beforeShow.trigger(detail)) {
+        return;
+      }
+
+      // Store currently focused element
+      this.focusedBeforeOpen = document.activeElement as HTMLElement;
+
+      // Manage body overflow
+      this.manageBodyOverflow(true);
+
+      // Show modal
+      this.modal.classList.remove('hidden');
+      this.modal.classList.add('flex');
+
+      // Manage focus
+      this.manageFocus();
+
+      this.afterShow.trigger(detail);
+    }
+
+    public close(trigger: string = 'manual'): void {
+      const detail: ModalEventDetail = { modalId: this.modal.id, trigger };
+      
+      if (!this.beforeClose.trigger(detail)) {
+        return;
+      }
+
+      // Hide modal
+      this.modal.classList.add('hidden');
+      this.modal.classList.remove('flex');
+
+      // Restore body overflow
+      this.manageBodyOverflow(false);
+
+      // Restore focus
+      if (this.focusedBeforeOpen && this.modal.dataset.focusTrap === 'true') {
+        this.focusedBeforeOpen.focus();
+      }
+      this.focusedBeforeOpen = null;
+
+      this.afterClose.trigger(detail);
+    }
+
+    public forceClose(): void {
+      this.modal.classList.add('hidden');
+      this.modal.classList.remove('flex');
+      this.manageBodyOverflow(false);
+      this.focusedBeforeOpen = null;
+    }
+  }
+
+  class ModalManager {
+    private instances: Map<string, ModalInstance> = new Map();
+    private keydownHandler: ((e: KeyboardEvent) => void) | null = null;
+
+    constructor() {
+      this.init();
+    }
+
+    private init(): void {
+      // Initialize all modals on the page
+      document.querySelectorAll('.modal').forEach(modal => {
+        const id = modal.id;
+        if (id && !this.instances.has(id)) {
+          this.instances.set(id, new ModalInstance(id));
+        }
+      });
+
+      // Global keyboard handler
+      this.keydownHandler = (e: KeyboardEvent) => {
+        // Escape key
+        if (e.key === 'Escape') {
+          const openModal = this.getOpenModal();
+          if (openModal && openModal.modal.dataset.closeOnEscape === 'true') {
+            openModal.close('escape');
+          }
+        }
+
+        // Tab key
+        if (e.key === 'Tab') {
+          const openModal = this.getOpenModal();
+          if (openModal) {
+            openModal['handleTabKey'](e);
+          }
+        }
+      };
+
+      document.addEventListener('keydown', this.keydownHandler);
+    }
+
+    private getOpenModal(): ModalInstance | null {
+      for (const instance of this.instances.values()) {
+        if (instance.isVisible()) {
+          return instance;
+        }
+      }
+      return null;
+    }
+
+    public open(modalId: string): ModalInstance | null {
+      const instance = this.instances.get(modalId);
+      if (instance) {
+        instance.show('api');
+        return instance;
+      }
+      return null;
+    }
+
+    public close(modalId: string): void {
+      const instance = this.instances.get(modalId);
+      if (instance) {
+        instance.close('api');
+      }
+    }
+
+    public getInstance(modalId: string): ModalInstance | undefined {
+      return this.instances.get(modalId);
+    }
+
+    public destroy(): void {
+      if (this.keydownHandler) {
+        document.removeEventListener('keydown', this.keydownHandler);
+      }
+      this.instances.clear();
+    }
+  }
+
+  // Initialize modal manager
+  const modalManager = new ModalManager();
+
+  // Expose global API
+  (window as any).openModal = (id: string) => modalManager.open(id);
+  (window as any).closeModal = (id: string) => modalManager.close(id);
+  (window as any).getModalInstance = (id: string) => modalManager.getInstance(id);
+
+  // Re-initialize on page transitions
+  document.addEventListener('astro:after-swap', () => {
+    modalManager.destroy();
+    new ModalManager();
+  });
+</script>
+
+<style>
+  .modal {
+    animation: fadeIn 0.2s ease-out;
+  }
+
+  .modal > div {
+    animation: slideUp 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px) scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .modal,
+    .modal > div {
+      animation: none;
+    }
+  }
+</style>

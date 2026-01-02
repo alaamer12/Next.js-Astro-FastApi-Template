@@ -1,0 +1,33 @@
+---
+import {clsx} from 'clsx';
+import type {HTMLAttributes} from 'astro/types';
+
+export interface Props extends HTMLAttributes<'caption'> {
+	id?: string;
+	position?: 'top' | 'bottom';
+	variant?: 'default' | 'none';
+	class?: string;
+}
+
+const {
+	id,
+	position = 'top',
+	variant = 'default',
+	class: className,
+	...restProps
+} = Astro.props;
+
+const classes = clsx(
+	variant !== 'none' && [
+		'text-text-secondary',
+		'text-sm',
+		'font-medium',
+		position === 'top' ? 'caption-top mb-2' : 'caption-bottom mt-2',
+	],
+	className
+);
+---
+
+<caption id={id} class={classes} {...restProps}>
+	<slot />
+</caption>

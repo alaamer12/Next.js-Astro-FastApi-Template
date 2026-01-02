@@ -1,0 +1,279 @@
+---
+import { clsx } from 'clsx';
+import type {HTMLAttributes} from 'astro/types';
+import 'tippy.js/dist/tippy.css';
+
+export interface Props extends HTMLAttributes<'div'> {
+  id?: string;
+  trigger?: 'click' | 'hover' | 'focus';
+  placement?: 'top' | 'bottom' | 'left' | 'right' | 'top-start' | 'top-end' | 'bottom-start' | 'bottom-end' | 'left-start' | 'left-end' | 'right-start' | 'right-end';
+  offset?: [number, number];
+  interactive?: boolean;
+  arrow?: boolean;
+  animation?: 'fade' | 'scale' | 'shift-away' | 'shift-toward' | 'perspective';
+  theme?: 'light' | 'dark' | 'auto';
+  class?: string;
+  contentClass?: string;
+}
+
+const {
+  id = `dropdown-${Math.random().toString(36).substr(2, 9)}`,
+  trigger = 'click',
+  placement = 'bottom-end',
+  offset = [0, 8],
+  interactive = true,
+  arrow = true,
+  animation = 'shift-away',
+  theme = 'auto',
+  class: className,
+  contentClass,
+} = Astro.props;
+
+const triggerClasses = clsx(
+  'dropdown-trigger',
+  'inline-flex items-center justify-center',
+  'focus:outline-none focus-visible:ring-2 focus-visible:ring-symphony-primary/50',
+  className
+);
+
+const contentClasses = clsx(
+  'dropdown-content',
+  'bg-bg-secondary border border-border-default rounded-lg shadow-lg',
+  'py-1 min-w-[12rem]',
+  'transform-gpu',
+  contentClass
+);
+---
+
+<div 
+  class="dropdown-wrapper" 
+  data-dropdown-id={id}
+  data-trigger={trigger}
+  data-placement={placement}
+  data-offset={offset.join(',')}
+  data-interactive={interactive}
+  data-arrow={arrow}
+  data-animation={animation}
+  data-theme={theme}
+>
+  <!-- Trigger Slot -->
+  <div class={triggerClasses} data-dropdown-trigger>
+    <slot name="trigger" />
+  </div>
+
+  <!-- Content Template (hidden, will be used by Tippy) -->
+  <template data-dropdown-content>
+    <div class={contentClasses}>
+      <slot name="content" />
+    </div>
+  </template>
+</div>
+
+<script>
+  import tippy from 'tippy.js';
+
+  function initDropdowns() {
+    // Find all dropdown wrappers
+    const dropdowns = document.querySelectorAll('[data-dropdown-id]');
+    
+    dropdowns.forEach((wrapper) => {
+      const id = wrapper.getAttribute('data-dropdown-id');
+      const trigger = wrapper.getAttribute('data-trigger') || 'click';
+      const placement = wrapper.getAttribute('data-placement') || 'bottom-end';
+      const offsetStr = wrapper.getAttribute('data-offset') || '0,8';
+      const offset = offsetStr.split(',').map(Number) as [number, number];
+      const interactive = wrapper.getAttribute('data-interactive') !== 'false';
+      const arrow = wrapper.getAttribute('data-arrow') !== 'false';
+      const animation = wrapper.getAttribute('data-animation') || 'shift-away';
+      const theme = wrapper.getAttribute('data-theme') || 'auto';
+
+      const triggerEl = wrapper.querySelector('[data-dropdown-trigger]');
+      const template = wrapper.querySelector('[data-dropdown-content]') as HTMLTemplateElement;
+      
+      if (!triggerEl || !template) {
+        console.warn(`Dropdown ${id}: Missing trigger or content`);
+        return;
+      }
+
+      // Skip if already initialized
+      if ((triggerEl as any)._tippyInstance) {
+        return;
+      }
+
+      // Get content from template
+      const content = template.content.cloneNode(true) as DocumentFragment;
+      const contentEl = content.firstElementChild as Element;
+      
+      if (!contentEl) {
+        console.warn(`Dropdown ${id}: No content element found`);
+        return;
+      }
+
+      // Determine theme based on setting
+      let effectiveTheme = theme;
+      if (theme === 'auto') {
+        effectiveTheme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+      }
+
+      try {
+        // Create Tippy instance
+        const instance = tippy(triggerEl as Element, {
+          content: contentEl,
+          trigger: trigger as any,
+          placement: placement as any,
+          offset: offset,
+          interactive: interactive,
+          arrow: arrow,
+          animation: animation as any,
+          theme: effectiveTheme === 'dark' ? 'symphony-dark' : 'symphony-light',
+          appendTo: () => document.body,
+          allowHTML: true,
+          maxWidth: 'none',
+          duration: [200, 150],
+          hideOnClick: trigger === 'click',
+          onShow(instance) {
+            // Update theme on show in case it changed
+            if (theme === 'auto') {
+              const isDark = document.documentElement.classList.contains('dark');
+              instance.setProps({
+                theme: isDark ? 'symphony-dark' : 'symphony-light'
+              });
+            }
+          },
+        });
+
+        // Store instance for cleanup
+        (triggerEl as any)._tippyInstance = instance;
+
+        // Listen for theme changes
+        if (theme === 'auto') {
+          const observer = new MutationObserver(() => {
+            const isDark = document.documentElement.classList.contains('dark');
+            instance.setProps({
+              theme: isDark ? 'symphony-dark' : 'symphony-light'
+            });
+          });
+          
+          observer.observe(document.documentElement, {
+            attributes: true,
+            attributeFilter: ['class']
+          });
+          
+          // Store observer for cleanup
+          (triggerEl as any)._themeObserver = observer;
+        }
+
+        console.log(`✅ Dropdown ${id} initialized`);
+      } catch (error) {
+        console.error(`Failed to initialize dropdown ${id}:`, error);
+      }
+    });
+  }
+
+  // Initialize on DOM ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initDropdowns);
+  } else {
+    initDropdowns();
+  }
+
+  // Re-initialize after page transitions
+  document.addEventListener('astro:after-swap', initDropdowns);
+
+  // Cleanup on page leave
+  document.addEventListener('astro:before-swap', () => {
+    const dropdowns = document.querySelectorAll('[data-dropdown-id]');
+    dropdowns.forEach((wrapper) => {
+      const triggerEl = wrapper.querySelector('[data-dropdown-trigger]');
+      if (triggerEl) {
+        if ((triggerEl as any)._tippyInstance) {
+          (triggerEl as any)._tippyInstance.destroy();
+          delete (triggerEl as any)._tippyInstance;
+        }
+        
+        if ((triggerEl as any)._themeObserver) {
+          (triggerEl as any)._themeObserver.disconnect();
+          delete (triggerEl as any)._themeObserver;
+        }
+      }
+    });
+  });
+</script>
+
+<style is:global>
+  /* Override Tippy.js default styles for Symphony themes */
+  .tippy-box[data-theme~='symphony-light'],
+  .tippy-box[data-theme~='symphony-dark'] {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+  }
+
+  .tippy-box[data-theme~='symphony-light'] .tippy-content,
+  .tippy-box[data-theme~='symphony-dark'] .tippy-content {
+    padding: 0;
+  }
+
+  /* Arrow colors - match bg-secondary */
+  .tippy-box[data-theme~='symphony-light'] .tippy-arrow::before {
+    color: rgb(var(--bg-secondary));
+  }
+
+  .tippy-box[data-theme~='symphony-dark'] .tippy-arrow::before {
+    color: rgb(var(--bg-secondary));
+  }
+
+  /* Dropdown content styling - theme aware */
+  .dropdown-content {
+    /* Background and borders use CSS custom properties */
+    background-color: rgb(var(--bg-secondary));
+    border: 1px solid rgb(var(--border-default));
+    color: rgb(var(--text-primary));
+    
+    /* Shadow for depth */
+    box-shadow: 
+      0 10px 15px -3px rgba(0, 0, 0, 0.1),
+      0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  }
+
+  /* Dark mode adjustments */
+  .dark .dropdown-content {
+    box-shadow: 
+      0 10px 15px -3px rgba(0, 0, 0, 0.3),
+      0 4px 6px -2px rgba(0, 0, 0, 0.2);
+  }
+
+  /* Animation enhancements */
+  .tippy-box[data-animation='shift-away'][data-state='hidden'] {
+    opacity: 0;
+  }
+
+  .tippy-box[data-animation='shift-away'][data-placement^='bottom'][data-state='hidden'] {
+    transform: translateY(-8px);
+  }
+
+  .tippy-box[data-animation='shift-away'][data-placement^='top'][data-state='hidden'] {
+    transform: translateY(8px);
+  }
+
+  .tippy-box[data-animation='shift-away'][data-placement^='left'][data-state='hidden'] {
+    transform: translateX(8px);
+  }
+
+  .tippy-box[data-animation='shift-away'][data-placement^='right'][data-state='hidden'] {
+    transform: translateX(-8px);
+  }
+
+  /* Smooth transitions with GPU acceleration */
+  .tippy-box {
+    transition-property: transform, opacity;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform, opacity;
+    transform: translateZ(0);
+  }
+
+  /* Ensure proper z-index */
+  .tippy-box {
+    z-index: 9999;
+  }
+</style>

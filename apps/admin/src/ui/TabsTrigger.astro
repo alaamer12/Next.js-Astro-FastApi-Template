@@ -1,0 +1,46 @@
+---
+import {clsx} from 'clsx';
+import type {HTMLAttributes} from 'astro/types';
+import Button from './Button.astro';
+
+export interface Props extends Omit<HTMLAttributes<'button'>, 'value'> {
+    id?: string;
+    value: string;
+    disabled?: boolean;
+    variant?: 'default' | 'none';
+    class?: string;
+}
+
+const {
+    id,
+    value,
+    disabled = false,
+    variant = 'default',
+    class: className,
+} = Astro.props;
+
+const classes = clsx(
+    variant !== 'none' && 'px-4 py-2 text-sm font-medium transition-colors',
+    variant !== 'none' && 'border-b-2 border-transparent',
+    variant !== 'none' && 'hover:text-text-primary hover:border-border-default',
+    variant !== 'none' && 'data-[state=active]:text-symphony-primary data-[state=active]:border-symphony-primary',
+    variant !== 'none' && 'data-[state=inactive]:text-text-secondary',
+    variant !== 'none' && 'disabled:opacity-50 disabled:cursor-not-allowed',
+    className
+);
+---
+
+<Button
+        id={id}
+        type="button"
+        variant="none"
+        role="tab"
+        class={classes}
+        data-tabs-trigger
+        data-value={value}
+        data-state="inactive"
+        aria-selected="false"
+        disabled={disabled}
+>
+    <slot/>
+</Button>

@@ -1,0 +1,43 @@
+---
+import {clsx} from 'clsx';
+import type {HTMLAttributes} from 'astro/types';
+import Button from './Button.astro';
+
+export interface Props extends HTMLAttributes<'button'> {
+    id?: string;
+    variant?: 'default' | 'none';
+    class?: string;
+}
+
+const {
+    id,
+    variant = 'default',
+    class: className,
+} = Astro.props;
+
+const classes = clsx(
+    variant !== 'none' && 'flex w-full items-center justify-between py-4 text-left font-medium transition-all',
+    variant !== 'none' && 'hover:text-symphony-primary',
+    variant !== 'none' && 'data-[state=open]:text-symphony-primary',
+    className
+);
+---
+
+<Button
+        id={id}
+        type="button"
+        variant="none"
+        class={classes}
+        data-accordion-trigger
+        data-state="closed"
+        aria-expanded="false"
+>
+    <slot/>
+    <span
+            class="material-icons transition-transform data-[state=open]:rotate-180"
+            data-accordion-icon
+            aria-hidden="true"
+    >
+		expand_more
+	</span>
+</Button>

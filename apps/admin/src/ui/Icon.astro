@@ -1,0 +1,97 @@
+---
+/**
+ * Icon - Optimized icon component using astro-icon
+ * Automatically optimizes SVG icons with SVGO
+ * Supports both local icons (src/icons/) and Iconify icon sets
+ */
+
+import { Icon as AstroIcon } from 'astro-icon/components';
+import { clsx } from 'clsx';
+import type { HTMLAttributes } from 'astro/types';
+
+export interface Props extends HTMLAttributes<'svg'> {
+  /** 
+   * Icon name
+   * - Local icons: 'filename' (from src/icons/filename.svg)
+   * - Iconify icons: 'mdi:account', 'heroicons:home', etc.
+   */
+  name: string;
+  /** Icon size preset or custom number */
+  size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | number | string;
+  /** Custom width (overrides size) */
+  width?: number | string;
+  /** Custom height (overrides size) */
+  height?: number | string;
+  /** Custom CSS classes */
+  class?: string;
+  /** Icon title for accessibility */
+  title?: string;
+  /** Icon description for accessibility */
+  desc?: string;
+  /** Variant for styling presets */
+  variant?: 'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'none';
+  /** Inline rendering (no wrapper) */
+  'is:inline'?: boolean;
+}
+
+const {
+  name,
+  size = 'md',
+  width,
+  height,
+  class: className,
+  variant = 'default',
+  title,
+  desc,
+  'is:inline': isInline,
+  ...rest
+} = Astro.props;
+
+// Size mappings (in pixels)
+const sizeMap = {
+  xs: 16,
+  sm: 20,
+  md: 24,
+  lg: 32,
+  xl: 48,
+};
+
+// Get dimensions - size prop can be number, string, or preset
+const getSize = (sizeValue: typeof size) => {
+  if (typeof sizeValue === 'number' || (typeof sizeValue === 'string' && !isNaN(Number(sizeValue)))) {
+    return sizeValue;
+  }
+  return sizeMap[sizeValue as keyof typeof sizeMap] || sizeMap.md;
+};
+
+const iconSize = getSize(size);
+const iconWidth = width || iconSize;
+const iconHeight = height || iconSize;
+
+// Variant color classes
+const variantClasses = {
+  default: 'text-text-primary',
+  primary: 'text-symphony-primary',
+  secondary: 'text-text-secondary',
+  success: 'text-green-600 dark:text-green-400',
+  warning: 'text-yellow-600 dark:text-yellow-400',
+  danger: 'text-red-600 dark:text-red-400',
+  none: '',
+};
+
+const classes = clsx(
+  variant !== 'none' && variantClasses[variant],
+  className
+);
+---
+
+<AstroIcon
+  name={name}
+  width={iconWidth}
+  height={iconHeight}
+  class={classes}
+  title={title}
+  desc={desc}
+  is:inline={isInline}
+  {...rest}
+/>

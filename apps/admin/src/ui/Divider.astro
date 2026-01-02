@@ -1,0 +1,49 @@
+---
+import { clsx } from 'clsx';
+import type {HTMLAttributes} from 'astro/types';
+
+export interface Props extends HTMLAttributes<'div'> {
+  orientation?: 'horizontal' | 'vertical';
+  variant?: 'default' | 'subtle' | 'strong' | 'none';
+  spacing?: 'none' | 'sm' | 'md' | 'lg';
+  class?: string;
+}
+
+const {
+  orientation = 'horizontal',
+  variant = 'default',
+  spacing = 'md',
+  class: className,
+} = Astro.props;
+
+const variantClasses = {
+  default: 'bg-border-default',
+  subtle: 'bg-border-subtle',
+  strong: 'bg-symphony-primary/20',
+  none: '',
+};
+
+const spacingClasses = {
+  horizontal: {
+    none: '',
+    sm: 'my-2',
+    md: 'my-4',
+    lg: 'my-8',
+  },
+  vertical: {
+    none: '',
+    sm: 'mx-2',
+    md: 'mx-4',
+    lg: 'mx-8',
+  },
+};
+
+const classes = clsx(
+  variant !== 'none' && (orientation === 'horizontal' ? 'w-full h-px' : 'h-full w-px'),
+  variantClasses[variant],
+  variant !== 'none' && spacingClasses[orientation][spacing],
+  className
+);
+---
+
+<div class={classes} role="separator" aria-orientation={orientation}></div>

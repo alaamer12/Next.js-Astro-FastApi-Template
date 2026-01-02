@@ -1,0 +1,115 @@
+---
+import {clsx} from 'clsx';
+import type {HTMLAttributes} from 'astro/types';
+
+export interface Props extends HTMLAttributes<'div'> {
+    id?: string;
+    defaultValue?: string;
+    variant?: 'default' | 'none';
+    class?: string;
+    'aria-label'?: string;
+}
+
+const {
+    id,
+    defaultValue,
+    variant = 'default',
+    class: className,
+    ...ariaProps
+} = Astro.props;
+---
+
+<div
+        id={id}
+        class={clsx(variant !== 'none' && 'tabs-root', className)}
+        data-tabs-root
+        data-default-value={defaultValue}
+        {...ariaProps}
+>
+    <slot/>
+</div>
+
+<script>
+    // Full keyboard navigation and ARIA management
+    document.addEventListener('DOMContentLoaded', () => {
+        const tabsRoots = document.querySelectorAll('[data-tabs-root]');
+
+        tabsRoots.forEach(root => {
+            const tabList = root.querySelector('[data-tabs-list]');
+            const tabs = tabList?.querySelectorAll('[data-tabs-trigger]');
+            const panels = root.querySelectorAll('[data-tabs-content]');
+
+            if (!tabs || tabs.length === 0) return;
+
+            let currentIndex = 0;
+            const defaultValue = root.getAttribute('data-default-value');
+
+            // Initialize first tab or default
+            tabs.forEach((tab, index) => {
+                const value = tab.getAttribute('data-value');
+                if (value === defaultValue || (index === 0 && !defaultValue)) {
+                    activateTab(tab as HTMLElement, index);
+                    currentIndex = index;
+                }
+            });
+
+            // Keyboard navigation
+            tabList?.addEventListener('keydown', ((e: KeyboardEvent) => {
+                const key = e.key;
+
+                if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(key)) {
+                    e.preventDefault();
+
+                    if (key === 'ArrowRight') {
+                        currentIndex = (currentIndex + 1) % tabs.length;
+                    } else if (key === 'ArrowLeft') {
+                        currentIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+                    } else if (key === 'Home') {
+                        currentIndex = 0;
+                    } else if (key === 'End') {
+                        currentIndex = tabs.length - 1;
+                    }
+
+                    const targetTab = tabs[currentIndex] as HTMLElement;
+                    activateTab(targetTab, currentIndex);
+                    targetTab.focus();
+                }
+            }) as EventListener);
+
+            // Click handling
+            tabs.forEach((tab, index) => {
+                tab.addEventListener('click', () => {
+                    activateTab(tab as HTMLElement, index);
+                    currentIndex = index;
+                });
+            });
+
+            function activateTab(tab: HTMLElement, index: number) {
+                const value = tab.getAttribute('data-value');
+
+                // Update tabs
+                tabs?.forEach(t => {
+                    t.setAttribute('aria-selected', 'false');
+                    t.setAttribute('tabindex', '-1');
+                    t.setAttribute('data-state', 'inactive');
+                });
+
+                tab.setAttribute('aria-selected', 'true');
+                tab.setAttribute('tabindex', '0');
+                tab.setAttribute('data-state', 'active');
+
+                // Update panels
+                panels.forEach(panel => {
+                    const panelValue = panel.getAttribute('data-value');
+                    if (panelValue === value) {
+                        panel.setAttribute('data-state', 'active');
+                        panel.removeAttribute('hidden');
+                    } else {
+                        panel.setAttribute('data-state', 'inactive');
+                        panel.setAttribute('hidden', '');
+                    }
+                });
+            }
+        });
+    });
+</script>

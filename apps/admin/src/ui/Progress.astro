@@ -1,0 +1,65 @@
+---
+import {clsx} from 'clsx';
+import type {HTMLAttributes} from 'astro/types';
+
+export interface Props extends Omit<HTMLAttributes<'div'>, 'size' | 'value'> {
+    id?: string;
+    value: number;
+    max?: number;
+    size?: 'sm' | 'md' | 'lg';
+    variant?: 'default' | 'success' | 'warning' | 'error' | 'none';
+    class?: string;
+    'aria-label'?: string;
+}
+
+const {
+    id,
+    value,
+    max = 100,
+    size = 'md',
+    variant = 'default',
+    class: className,
+    ...ariaProps
+} = Astro.props;
+
+const percentage = Math.min(Math.max((value / max) * 100, 0), 100);
+
+const sizeStyles = {
+    sm: 'h-1',
+    md: 'h-2',
+    lg: 'h-3',
+};
+
+const variantStyles = {
+    default: 'bg-symphony-primary',
+    success: 'bg-green-500',
+    warning: 'bg-yellow-500',
+    error: 'bg-red-500',
+    none: '',
+};
+
+const containerClasses = clsx(
+    variant !== 'none' && 'relative w-full overflow-hidden rounded-full bg-bg-tertiary',
+    variant !== 'none' && sizeStyles[size],
+    className
+);
+
+const barClasses = clsx(
+    variant !== 'none' && 'h-full transition-all duration-300 ease-in-out',
+    variantStyles[variant]
+);
+---
+
+<div
+        id={id}
+        class={containerClasses}
+        role="progressbar"
+        aria-valuemin="0"
+        aria-valuemax={max}
+        aria-valuenow={value}
+        data-value={value}
+        data-max={max}
+        {...ariaProps}
+>
+    <div class={barClasses} style={`width: ${percentage}%`}></div>
+</div>

@@ -1,0 +1,33 @@
+---
+import {clsx} from 'clsx';
+import type {HTMLAttributes} from 'astro/types';
+
+export interface Props extends HTMLAttributes<'div'> {
+    id?: string;
+    variant?: 'default' | 'none';
+    class?: string;
+    'aria-label'?: string;
+}
+
+const {
+    id,
+    variant = 'default',
+    class: className,
+    ...ariaProps
+} = Astro.props;
+
+const classes = clsx(
+    variant !== 'none' && 'flex items-center gap-2 border-b border-border-default',
+    className
+);
+---
+
+<div
+        id={id}
+        class={classes}
+        role="tablist"
+        data-tabs-list
+        {...ariaProps}
+>
+    <slot/>
+</div>

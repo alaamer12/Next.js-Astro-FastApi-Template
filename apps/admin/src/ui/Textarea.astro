@@ -1,0 +1,66 @@
+---
+import {clsx} from 'clsx';
+import type {HTMLAttributes} from 'astro/types';
+
+export interface Props extends HTMLAttributes<'textarea'> {
+    name?: string;
+    id?: string;
+    value?: string;
+    placeholder?: string;
+    disabled?: boolean;
+    required?: boolean;
+    readonly?: boolean;
+    rows?: number;
+    maxlength?: number;
+    variant?: 'default' | 'error' | 'none';
+    class?: string;
+    'aria-label'?: string;
+    'aria-describedby'?: string;
+    'aria-invalid'?: boolean;
+}
+
+const {
+    name,
+    id,
+    value,
+    placeholder,
+    disabled = false,
+    required = false,
+    readonly = false,
+    rows = 4,
+    maxlength,
+    variant = 'default',
+    class: className,
+    ...ariaProps
+} = Astro.props;
+
+const variantStyles = {
+    default: 'border-border-default focus:border-symphony-primary focus:ring-symphony-primary',
+    error: 'border-red-500 focus:border-red-600 focus:ring-red-500',
+    none: '',
+};
+
+const classes = clsx(
+    variant !== 'none' && 'w-full rounded-lg bg-bg-primary border text-text-primary transition-all',
+    variant !== 'none' && 'focus:outline-none focus:ring-2 focus:ring-offset-0',
+    variant !== 'none' && 'disabled:opacity-50 disabled:cursor-not-allowed',
+    variant !== 'none' && 'placeholder:text-text-tertiary resize-y',
+    variant !== 'none' && 'px-4 py-3 text-base',
+    variantStyles[variant],
+    className
+);
+---
+
+<textarea
+        name={name}
+        id={id}
+        value={value}
+        placeholder={placeholder}
+        disabled={disabled}
+        required={required}
+        readonly={readonly}
+        rows={rows}
+        maxlength={maxlength}
+        class={classes}
+        {...ariaProps}
+></textarea>

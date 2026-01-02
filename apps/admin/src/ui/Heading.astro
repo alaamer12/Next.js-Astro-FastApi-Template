@@ -1,0 +1,86 @@
+---
+import {clsx} from 'clsx';
+import type {HTMLAttributes} from 'astro/types';
+
+export interface Props extends Omit<HTMLAttributes<'h1'>, 'size'> {
+    level?: 1 | 2 | 3 | 4 | 5 | 6;
+    size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl';
+    gradient?: boolean;
+    variant?: 'default' | 'none';
+    class?: string;
+    id?: string;
+}
+
+const {
+    level = 2 as const,
+    size,
+    gradient = false,
+    variant = 'default',
+    class: className,
+    id,
+} = Astro.props;
+
+// Default size based on level if not specified
+const defaultSizes: Record<1 | 2 | 3 | 4 | 5 | 6, 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl'> = {
+    1: '3xl',
+    2: '2xl',
+    3: 'xl',
+    4: 'lg',
+    5: 'md',
+    6: 'sm',
+};
+
+const actualSize: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' = size || defaultSizes[level];
+
+// Base styles
+const baseStyles = 'font-bold text-text-primary';
+
+// Size styles
+const sizeStyles = {
+    xs: 'text-lg',
+    sm: 'text-xl',
+    md: 'text-2xl',
+    lg: 'text-3xl',
+    xl: 'text-4xl md:text-5xl',
+    '2xl': 'text-5xl md:text-6xl',
+    '3xl': 'text-6xl md:text-7xl lg:text-8xl',
+};
+
+const gradientStyles = gradient
+    ? 'bg-gradient-to-r from-symphony-primary via-symphony-light to-symphony-primary bg-clip-text text-transparent'
+    : '';
+
+const classes = clsx(
+    variant !== 'none' && baseStyles,
+    variant !== 'none' && sizeStyles[actualSize],
+    variant !== 'none' && gradientStyles,
+    className
+);
+
+const HeadingTag = `h${level}` as 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+---
+
+{HeadingTag === 'h1' &&
+<h1 class={classes} id={id}>
+    <slot/>
+</h1>}
+{HeadingTag === 'h2' &&
+<h2 class={classes} id={id}>
+    <slot/>
+</h2>}
+{HeadingTag === 'h3' &&
+<h3 class={classes} id={id}>
+    <slot/>
+</h3>}
+{HeadingTag === 'h4' &&
+<h4 class={classes} id={id}>
+    <slot/>
+</h4>}
+{HeadingTag === 'h5' &&
+<h5 class={classes} id={id}>
+    <slot/>
+</h5>}
+{HeadingTag === 'h6' &&
+<h6 class={classes} id={id}>
+    <slot/>
+</h6>}

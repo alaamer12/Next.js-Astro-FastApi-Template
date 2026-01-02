@@ -1,0 +1,46 @@
+---
+import {clsx} from 'clsx';
+import type {HTMLAttributes} from 'astro/types';
+
+export interface Props extends HTMLAttributes<'div'> {
+    id?: string;
+    content: string;
+    side?: 'top' | 'right' | 'bottom' | 'left';
+    variant?: 'default' | 'none';
+    class?: string;
+}
+
+const {
+    id,
+    content,
+    side = 'top',
+    variant = 'default',
+    class: className,
+} = Astro.props;
+
+const sideStyles = {
+    top: 'bottom-full left-1/2 -translate-x-1/2 mb-2',
+    right: 'left-full top-1/2 -translate-y-1/2 ml-2',
+    bottom: 'top-full left-1/2 -translate-x-1/2 mt-2',
+    left: 'right-full top-1/2 -translate-y-1/2 mr-2',
+};
+
+const tooltipClasses = clsx(
+    variant !== 'none' && 'absolute z-50 px-3 py-2 text-sm text-white bg-gray-900 rounded-lg shadow-lg',
+    variant !== 'none' && 'opacity-0 invisible transition-all duration-200',
+    variant !== 'none' && 'group-hover:opacity-100 group-hover:visible',
+    variant !== 'none' && 'whitespace-nowrap',
+    variant !== 'none' && sideStyles[side]
+);
+---
+
+<div id={id} class="group relative inline-flex" data-tooltip>
+    <slot/>
+    <div
+            class={tooltipClasses}
+            role="tooltip"
+            data-side={side}
+    >
+        {content}
+    </div>
+</div>

@@ -1,0 +1,70 @@
+---
+export interface Props {
+  variant?: 'text' | 'card' | 'avatar' | 'button' | 'image';
+  lines?: number;
+  width?: string;
+  height?: string;
+  class?: string;
+}
+
+const {
+  variant = 'text',
+  lines = 3,
+  width,
+  height,
+  class: className
+} = Astro.props;
+
+const baseClasses = 'animate-pulse bg-bg-tertiary rounded';
+
+const variantClasses = {
+  text: 'h-4',
+  card: 'h-32',
+  avatar: 'w-10 h-10 rounded-full',
+  button: 'h-10',
+  image: 'h-48'
+};
+
+const customStyle = {
+  width: width || undefined,
+  height: height || undefined
+};
+---
+
+{variant === 'text' && (
+  <div class={`space-y-2 ${className || ''}`}>
+    {Array.from({ length: lines }, (_, i) => (
+      <div 
+        class={`${baseClasses} ${variantClasses.text}`}
+        style={{
+          width: i === lines - 1 ? '75%' : '100%',
+          ...customStyle
+        }}
+        aria-hidden="true"
+      ></div>
+    ))}
+  </div>
+)}
+
+{variant !== 'text' && (
+  <div 
+    class={`${baseClasses} ${variantClasses[variant]} ${className || ''}`}
+    style={customStyle}
+    aria-hidden="true"
+  ></div>
+)}
+
+<style>
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+  
+  .animate-pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+</style>

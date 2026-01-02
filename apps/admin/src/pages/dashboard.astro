@@ -1,0 +1,126 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Dashboard - Astro Demo">
+	<div class="min-h-screen bg-gray-50">
+		<nav class="bg-white shadow-sm border-b border-gray-200">
+			<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+				<div class="flex justify-between h-16">
+					<div class="flex items-center">
+						<h1 class="text-xl font-semibold text-gray-900">Dashboard</h1>
+					</div>
+					<div class="flex items-center">
+						<button
+							id="logout-btn"
+							class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-red-600 hover:bg-red-700 transition-colors"
+						>
+							Logout
+						</button>
+					</div>
+				</div>
+			</div>
+		</nav>
+
+		<main class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+			<div id="loading" class="flex justify-center items-center py-12">
+				<div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+			</div>
+
+			<div id="content" class="hidden">
+				<div class="px-4 py-6 sm:px-0">
+					<div class="bg-white overflow-hidden shadow-sm rounded-lg border border-gray-200">
+						<div class="px-6 py-5 border-b border-gray-200">
+							<h3 class="text-lg font-medium text-gray-900">Welcome!</h3>
+						</div>
+						<div class="px-6 py-5">
+							<dl class="space-y-4">
+								<div>
+									<dt class="text-sm font-medium text-gray-500">Email</dt>
+									<dd id="user-email" class="mt-1 text-sm text-gray-900"></dd>
+								</div>
+								<div>
+									<dt class="text-sm font-medium text-gray-500">User ID</dt>
+									<dd id="user-id" class="mt-1 text-sm text-gray-900 font-mono"></dd>
+								</div>
+								<div>
+									<dt class="text-sm font-medium text-gray-500">Last Sign In</dt>
+									<dd id="last-signin" class="mt-1 text-sm text-gray-900"></dd>
+								</div>
+							</dl>
+						</div>
+					</div>
+
+					<div class="mt-6 bg-blue-50 border border-blue-200 rounded-lg p-6">
+						<h4 class="text-sm font-medium text-blue-900 mb-2">🎉 Authentication Successful!</h4>
+						<p class="text-sm text-blue-700">
+							You've successfully authenticated with Supabase. This is a protected page that only authenticated users can access.
+						</p>
+					</div>
+				</div>
+			</div>
+
+			<div id="error" class="hidden px-4 py-6 sm:px-0">
+				<div class="bg-red-50 border border-red-200 rounded-lg p-6">
+					<h4 class="text-sm font-medium text-red-900 mb-2">Access Denied</h4>
+					<p class="text-sm text-red-700 mb-4">
+						You need to be logged in to view this page.
+					</p>
+					<a
+						href="/login"
+						class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-red-600 hover:bg-red-700 transition-colors"
+					>
+						Go to Login
+					</a>
+				</div>
+			</div>
+		</main>
+	</div>
+
+	<script>
+		import { supabase } from '../lib/supabase';
+
+		const loading = document.getElementById('loading') as HTMLDivElement;
+		const content = document.getElementById('content') as HTMLDivElement;
+		const error = document.getElementById('error') as HTMLDivElement;
+		const logoutBtn = document.getElementById('logout-btn') as HTMLButtonElement;
+
+		async function checkAuth() {
+			try {
+				const { data: { user }, error: authError } = await supabase.auth.getUser();
+
+				if (authError || !user) {
+					loading.classList.add('hidden');
+					error.classList.remove('hidden');
+					return;
+				}
+
+				// Display user information
+				document.getElementById('user-email')!.textContent = user.email || 'N/A';
+				document.getElementById('user-id')!.textContent = user.id;
+				document.getElementById('last-signin')!.textContent = user.last_sign_in_at 
+					? new Date(user.last_sign_in_at).toLocaleString()
+					: 'N/A';
+
+				loading.classList.add('hidden');
+				content.classList.remove('hidden');
+			} catch (err) {
+				console.error('Error checking auth:', err);
+				loading.classList.add('hidden');
+				error.classList.remove('hidden');
+			}
+		}
+
+		logoutBtn.addEventListener('click', async () => {
+			try {
+				await supabase.auth.signOut();
+				window.location.href = '/';
+			} catch (err) {
+				console.error('Error logging out:', err);
+			}
+		});
+
+		// Check authentication on page load
+		checkAuth();
+	</script>
+</BaseLayout>
