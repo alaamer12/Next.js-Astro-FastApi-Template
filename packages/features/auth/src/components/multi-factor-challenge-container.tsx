@@ -8,9 +8,9 @@ import { useMutation } from '@tanstack/react-query';
 import { useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
 
-import { useFetchAuthFactors } from '@kit/supabase/hooks/use-fetch-mfa-factors';
-import { useSignOut } from '@kit/supabase/hooks/use-sign-out';
-import { useSupabase } from '@kit/supabase/hooks/use-supabase';
+import { useFetchAuthFactors } from '@kit/shared/supabase/hooks/use-fetch-mfa-factors';
+import { useSignOut } from '@kit/shared/supabase/hooks/use-sign-out';
+import { useSupabase } from '@kit/shared/supabase/hooks/use-supabase';
 import { Alert, AlertDescription, AlertTitle } from '@kit/ui/alert';
 import { Button } from '@kit/ui/button';
 import {

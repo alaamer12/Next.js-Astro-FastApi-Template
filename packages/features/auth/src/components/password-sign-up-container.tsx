@@ -4,7 +4,7 @@ import { useCallback, useRef, useState } from 'react';
 
 import { CheckCircledIcon } from '@radix-ui/react-icons';
 
-import { useSignUpWithEmailAndPassword } from '@kit/supabase/hooks/use-sign-up-with-email-password';
+import { useSignUpWithEmailAndPassword } from '@kit/shared/supabase/hooks/use-sign-up-with-email-password';
 import { Alert, AlertDescription, AlertTitle } from '@kit/ui/alert';
 import { If } from '@kit/ui/if';
 import { Trans } from '@kit/ui/trans';

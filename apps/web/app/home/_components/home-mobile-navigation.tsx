@@ -4,7 +4,7 @@ import Link from 'next/link';
 
 import { LogOut, Menu } from 'lucide-react';
 
-import { useSignOut } from '@kit/supabase/hooks/use-sign-out';
+import { useSignOut } from '@kit/shared/supabase/hooks/use-sign-out';
 import {
   DropdownMenu,
   DropdownMenuContent,

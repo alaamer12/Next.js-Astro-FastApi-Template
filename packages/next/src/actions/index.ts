@@ -7,8 +7,8 @@ import type { JwtPayload } from '@supabase/supabase-js';
 import { ZodType, z } from 'zod';
 
 import { verifyCaptchaToken } from '@kit/auth/captcha/server';
-import { requireUser } from '@kit/supabase/require-user';
-import { getSupabaseServerClient } from '@kit/supabase/server-client';
+import { requireUser } from '@kit/shared/supabase/require-user';
+import { getSupabaseServerClient } from '@kit/shared/supabase/server-client';
 
 import { zodParseFactory } from '../utils';
 

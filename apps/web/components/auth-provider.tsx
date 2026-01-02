@@ -1,6 +1,6 @@
 'use client';
 
-import { useAuthChangeListener } from '@kit/supabase/hooks/use-auth-change-listener';
+import { useAuthChangeListener } from '@kit/shared/supabase/hooks/use-auth-change-listener';
 
 import pathsConfig from '~/config/paths.config';
 

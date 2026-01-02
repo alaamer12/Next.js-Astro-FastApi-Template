@@ -1,6 +1,6 @@
 'use client';
 
-import { useUser } from '@kit/supabase/hooks/use-user';
+import { useUser } from '@kit/shared/supabase/hooks/use-user';
 import { LoadingOverlay } from '@kit/ui/loading-overlay';
 
 import { UpdateEmailForm } from './update-email-form';

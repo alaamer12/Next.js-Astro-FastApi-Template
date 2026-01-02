@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 
 import { useRouter, useSearchParams } from 'next/navigation';
 
-import { useSupabase } from '@kit/supabase/hooks/use-supabase';
+import { useSupabase } from '@kit/shared/supabase/hooks/use-supabase';
 
 export function AuthLinkRedirect(props: { redirectPath?: string }) {
   const params = useSearchParams();

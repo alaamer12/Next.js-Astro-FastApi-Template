@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 
-import { createAuthCallbackService } from '@kit/supabase/auth';
-import { getSupabaseServerClient } from '@kit/supabase/server-client';
+import { createAuthCallbackService } from '@kit/shared/supabase/auth';
+import { getSupabaseServerClient } from '@kit/shared/supabase/server-client';
 
 import pathsConfig from '~/config/paths.config';
 

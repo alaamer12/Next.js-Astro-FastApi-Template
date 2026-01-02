@@ -1,6 +1,6 @@
 'use client';
 
-import { useUser } from '@kit/supabase/hooks/use-user';
+import { useUser } from '@kit/shared/supabase/hooks/use-user';
 import { Alert } from '@kit/ui/alert';
 import { LoadingOverlay } from '@kit/ui/loading-overlay';
 import { Trans } from '@kit/ui/trans';

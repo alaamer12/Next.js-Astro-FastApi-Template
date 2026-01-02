@@ -4,7 +4,7 @@ import { useCallback } from 'react';
 
 import type { z } from 'zod';
 
-import { useSignInWithEmailPassword } from '@kit/supabase/hooks/use-sign-in-with-email-password';
+import { useSignInWithEmailPassword } from '@kit/shared/supabase/hooks/use-sign-in-with-email-password';
 
 import { useCaptchaToken } from '../captcha/client';
 import type { PasswordSignInSchema } from '../schemas/password-sign-in.schema';

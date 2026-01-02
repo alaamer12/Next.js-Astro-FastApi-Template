@@ -3,7 +3,7 @@ import 'server-only';
 import { SupabaseClient } from '@supabase/supabase-js';
 
 import { getLogger } from '@kit/shared/logger';
-import { Database } from '@kit/supabase/database';
+import { Database } from '@kit/shared/supabase/database';
 
 export function createDeletePersonalAccountService() {
   return new DeletePersonalAccountService();

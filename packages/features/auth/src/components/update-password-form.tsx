@@ -8,7 +8,7 @@ import { ArrowRightIcon } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import type { z } from 'zod';
 
-import { useUpdateUser } from '@kit/supabase/hooks/use-update-user-mutation';
+import { useUpdateUser } from '@kit/shared/supabase/hooks/use-update-user-mutation';
 import { Alert, AlertDescription, AlertTitle } from '@kit/ui/alert';
 import { Button } from '@kit/ui/button';
 import {

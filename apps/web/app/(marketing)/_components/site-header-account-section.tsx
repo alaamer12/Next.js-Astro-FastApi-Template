@@ -6,8 +6,8 @@ import Link from 'next/link';
 import type { JwtPayload } from '@supabase/supabase-js';
 
 import { PersonalAccountDropdown } from '@kit/accounts/personal-account-dropdown';
-import { useSignOut } from '@kit/supabase/hooks/use-sign-out';
-import { useUser } from '@kit/supabase/hooks/use-user';
+import { useSignOut } from '@kit/shared/supabase/hooks/use-sign-out';
+import { useUser } from '@kit/shared/supabase/hooks/use-user';
 import { Button } from '@kit/ui/button';
 import { If } from '@kit/ui/if';
 import { Trans } from '@kit/ui/trans';

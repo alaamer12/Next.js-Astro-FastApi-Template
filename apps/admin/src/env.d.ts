@@ -17,8 +17,8 @@ declare namespace App {
 /// <reference path="./types/auth.ts" />
 
 interface ImportMetaEnv {
-    readonly PUBLIC_SUPABASE_URL: string;
-    readonly PUBLIC_SUPABASE_ANON_KEY: string;
+    // Note: Supabase configuration is now managed by @kit/shared package
+    // No need to define Supabase environment variables here
 }
 
 interface ImportMeta {

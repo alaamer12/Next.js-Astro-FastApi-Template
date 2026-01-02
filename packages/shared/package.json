@@ -2,26 +2,43 @@
   "name": "@kit/shared",
   "private": true,
   "version": "0.1.0",
+  "type": "module",
   "scripts": {
     "clean": "git clean -xdf .turbo node_modules",
     "format": "prettier --check \"**/*.{ts,tsx}\"",
-    "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "sync-env": "node scripts/sync-env.js"
   },
   "prettier": "@kit/prettier-config",
   "exports": {
     "./logger": "./src/logger/index.ts",
     "./utils": "./src/utils.ts",
     "./hooks": "./src/hooks/index.ts",
-    "./events": "./src/events/index.tsx"
+    "./events": "./src/events/index.tsx",
+    "./supabase/env": "./src/supabase/env.ts",
+    "./supabase/server-client": "./src/supabase/clients/server-client.ts",
+    "./supabase/server-admin-client": "./src/supabase/clients/server-admin-client.ts",
+    "./supabase/middleware-client": "./src/supabase/clients/middleware-client.ts",
+    "./supabase/browser-client": "./src/supabase/clients/browser-client.ts",
+    "./supabase/check-requires-mfa": "./src/supabase/check-requires-mfa.ts",
+    "./supabase/require-user": "./src/supabase/require-user.ts",
+    "./supabase/hooks/*": "./src/supabase/hooks/*.ts",
+    "./supabase/database": "./src/supabase/database.types.ts",
+    "./supabase/auth": "./src/supabase/auth.ts"
   },
   "devDependencies": {
-    "@kit/eslint-config": "workspace:*",
     "@kit/prettier-config": "workspace:*",
     "@kit/tsconfig": "workspace:*",
-    "@types/react": "19.2.7"
+    "@tanstack/react-query": "5.90.2",
+    "@types/react": "19.2.7",
+    "next": "16.1.1",
+    "react": "19.2.3",
+    "server-only": "^0.0.1",
+    "zod": "^3.25.32"
   },
   "dependencies": {
+    "@supabase/ssr": "^0.7.0",
+    "@supabase/supabase-js": "2.75.0",
     "pino": "^10.0.0"
   },
   "typesVersions": {

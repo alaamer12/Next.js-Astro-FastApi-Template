@@ -59,9 +59,11 @@ cp .env.example .env
 5. Update `.env` with your Supabase credentials:
 
 ```env
-PUBLIC_SUPABASE_URL=your-supabase-url
-PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key
+# Admin app specific configuration
+PUBLIC_APP_NAME=SNDUK Admin
 ```
+
+**Note:** Supabase configuration is now managed by the `@kit/shared` package. No need to set Supabase environment variables in the admin app.
 
 ### 3. Enable Authentication Providers (Optional)
 

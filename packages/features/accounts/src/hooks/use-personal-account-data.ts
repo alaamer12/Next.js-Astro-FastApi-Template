@@ -2,7 +2,7 @@ import { useCallback } from 'react';
 
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 
-import { useSupabase } from '@kit/supabase/hooks/use-supabase';
+import { useSupabase } from '@kit/shared/supabase/hooks/use-supabase';
 
 export function usePersonalAccountData(
   userId: string,

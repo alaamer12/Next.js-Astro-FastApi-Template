@@ -9,7 +9,6 @@
     "preview": "astro preview",
     "clean": "git clean -xdf .astro .turbo node_modules",
     "format": "prettier --check \"**/*.{astro,ts,tsx,js,jsx,md,json}\"",
-    "lint": "eslint .",
     "typecheck": "astro check && tsc --noEmit"
   },
   "dependencies": {
