@@ -6,7 +6,6 @@ import type { z } from 'zod';
 
 import { useSignInWithEmailPassword } from '@kit/shared/supabase/hooks/use-sign-in-with-email-password';
 
-import { useCaptchaToken } from '../captcha/client';
 import type { PasswordSignInSchema } from '../schemas/password-sign-in.schema';
 import { AuthErrorAlert } from './auth-error-alert';
 import { PasswordSignInForm } from './password-sign-in-form';
@@ -16,7 +15,6 @@ export function PasswordSignInContainer({
 }: {
   onSignIn?: (userId?: string) => unknown;
 }) {
-  const { captchaToken, resetCaptchaToken } = useCaptchaToken();
   const signInMutation = useSignInWithEmailPassword();
   const isLoading = signInMutation.isPending;
 
@@ -25,7 +23,7 @@ export function PasswordSignInContainer({
       try {
         const data = await signInMutation.mutateAsync({
           ...credentials,
-          options: { captchaToken },
+          options: {},
         });
 
         if (onSignIn) {
@@ -35,11 +33,9 @@ export function PasswordSignInContainer({
         }
       } catch {
         // wrong credentials, do nothing
-      } finally {
-        resetCaptchaToken();
       }
     },
-    [captchaToken, onSignIn, resetCaptchaToken, signInMutation],
+    [onSignIn, signInMutation],
   );
 
   return (

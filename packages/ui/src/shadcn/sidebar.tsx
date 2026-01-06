@@ -763,7 +763,7 @@ export function SidebarNavigation({
 
   return (
     <>
-      {config.routes.map((item, index) => {
+      {config.routes.map((item: any, index: number) => {
         const isLast = index === config.routes.length - 1;
 
         if ('divider' in item) {
@@ -822,7 +822,7 @@ export function SidebarNavigation({
                 <SidebarGroupContent>
                   <SidebarMenu>
                     <ContentContainer>
-                      {item.children.map((child, childIndex) => {
+                      {item.children.map((child: any, childIndex: number) => {
                         const Container = (props: React.PropsWithChildren) => {
                           if ('collapsible' in child && child.collapsible) {
                             return (
@@ -945,7 +945,7 @@ export function SidebarNavigation({
                                         'mx-0 px-1.5': !open,
                                       })}
                                     >
-                                      {children.map((child) => {
+                                      {children.map((child: any) => {
                                         const isActive = isRouteActive(
                                           child.path,
                                           currentPath,

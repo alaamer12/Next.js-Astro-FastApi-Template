@@ -11,6 +11,7 @@
   "exports": {
     "./logger": "./src/common/logger/index.ts",
     "./utils": "./src/utils.ts",
+    "./env": "./src/common/env.ts",
     "./hooks": "./src/nextjs/hooks/index.ts",
     "./events": "./src/nextjs/events/index.tsx",
     "./supabase/env": "./src/nextjs/supabase/env.ts",
@@ -22,7 +23,11 @@
     "./supabase/require-user": "./src/nextjs/supabase/require-user.ts",
     "./supabase/hooks/*": "./src/nextjs/supabase/hooks/*.ts",
     "./supabase/database": "./src/nextjs/supabase/database.types.ts",
-    "./supabase/auth": "./src/nextjs/supabase/auth.ts"
+    "./supabase/auth": "./src/nextjs/supabase/auth.ts",
+    "./astro/supabase": "./src/astro/supabase/index.ts",
+    "./astro/supabase/client": "./src/astro/supabase/client.ts",
+    "./astro/supabase/auth": "./src/astro/supabase/auth.ts",
+    "./astro/database": "./src/astro/database.types.ts"
   },
   "devDependencies": {
     "@kit/prettier-config": "workspace:*",

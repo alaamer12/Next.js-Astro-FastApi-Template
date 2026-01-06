@@ -32,7 +32,6 @@ export function PasswordResetRequestContainer(params: {
 }) {
   const { t } = useTranslation('auth');
   const resetPasswordMutation = useRequestResetPassword();
-  const { captchaToken, resetCaptchaToken } = useCaptchaToken();
 
   const error = resetPasswordMutation.error;
   const success = resetPasswordMutation.data;
@@ -67,10 +66,9 @@ export function PasswordResetRequestContainer(params: {
                 .mutateAsync({
                   email,
                   redirectTo,
-                  captchaToken,
                 })
                 .catch(() => {
-                  resetCaptchaToken();
+                  // Handle error
                 });
             })}
             className={'w-full'}

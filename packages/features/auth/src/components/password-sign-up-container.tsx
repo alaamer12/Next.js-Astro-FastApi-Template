@@ -9,7 +9,6 @@ import { Alert, AlertDescription, AlertTitle } from '@kit/ui/alert';
 import { If } from '@kit/ui/if';
 import { Trans } from '@kit/ui/trans';
 
-import { useCaptchaToken } from '../captcha/client';
 import { AuthErrorAlert } from './auth-error-alert';
 import { PasswordSignUpForm } from './password-sign-up-form';
 
@@ -29,8 +28,6 @@ export function EmailPasswordSignUpContainer({
   emailRedirectTo,
   displayTermsCheckbox,
 }: EmailPasswordSignUpContainerProps) {
-  const { captchaToken, resetCaptchaToken } = useCaptchaToken();
-
   const signUpMutation = useSignUpWithEmailAndPassword();
   const redirecting = useRef(false);
   const [showVerifyEmailAlert, setShowVerifyEmailAlert] = useState(false);
@@ -47,7 +44,6 @@ export function EmailPasswordSignUpContainer({
         const data = await signUpMutation.mutateAsync({
           ...credentials,
           emailRedirectTo,
-          captchaToken,
         });
 
         setShowVerifyEmailAlert(true);
@@ -57,16 +53,12 @@ export function EmailPasswordSignUpContainer({
         }
       } catch (error) {
         console.error(error);
-      } finally {
-        resetCaptchaToken();
       }
     },
     [
-      captchaToken,
       emailRedirectTo,
       loading,
       onSignUp,
-      resetCaptchaToken,
       signUpMutation,
     ],
   );

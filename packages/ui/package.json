@@ -102,7 +102,9 @@
     "./mode-toggle": "./src/makerkit/mode-toggle.tsx",
     "./enhanced-data-table": "./src/makerkit/data-table.tsx",
     "./card-button": "./src/makerkit/card-button.tsx",
-    "./empty-state": "./src/makerkit/empty-state.tsx"
+    "./empty-state": "./src/makerkit/empty-state.tsx",
+    "./version-updater": "./src/version-updater.tsx",
+    "./language-selector": "./src/language-selector.tsx"
   },
   "typesVersions": {
     "*": {

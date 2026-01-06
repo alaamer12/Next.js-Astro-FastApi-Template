@@ -23,9 +23,10 @@
     "tailwindcss"
   ],
   "scripts": {
-    "postinstall": "manypkg fix",
+    "postinstall": "manypkg fix && bun run sync-env",
+    "sync-env": "node packages/shared/scripts/sync-env.js",
     "build": "turbo build --cache-dir=.turbo",
-    "dev": "cross-env FORCE_COLOR=1 turbo dev --parallel",
+    "dev": "bun run sync-env && cross-env FORCE_COLOR=1 turbo dev --parallel",
     "clean": "turbo clean --cache-dir=.turbo",
     "format": "turbo format --cache-dir=.turbo --continue -- --cache --cache-location='node_modules/.cache/.prettiercache' --ignore-path='../../.gitignore'",
     "format:fix": "turbo format --cache-dir=.turbo --continue -- --write --cache --cache-location='node_modules/.cache/.prettiercache' --ignore-path='../../.gitignore'",

@@ -5,9 +5,8 @@
   "sideEffects": false,
   "type": "module",
   "scripts": {
-    "build": "bun echo 'use CROSS_ENV' next build",
-    "build:test": "NODE_ENV=test bun with-env:test next build",
-    "dev": "bun with-env next dev --turbo | pino-pretty -c",
+    "build": "next build",
+    "dev": "next dev --turbo",
     "format": "prettier --check \"**/*.{js,cjs,mjs,ts,tsx,md,json}\"",
     "typecheck": "tsc --noEmit"
   },

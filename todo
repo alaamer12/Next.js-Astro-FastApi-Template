@@ -1,0 +1,11 @@
+actually you need to handle this
+
+supabase now has new ways for keys [publishable, secret]
+
+the old way was [anon, service role]
+
+and we need additional configuration IS_LEGACY_KEYS_DISABLED
+
+
+
+so if IS_LEGACY_KEYS_DISABLED is true, then we must use the new ways, if not then we use the old ways
