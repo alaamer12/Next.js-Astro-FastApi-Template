@@ -61,14 +61,7 @@ export default config;
 function getRemotePatterns(): NonNullable<NextConfig['images']>['remotePatterns'] {
   const remotePatterns: NonNullable<NextConfig['images']>['remotePatterns'] = [];
 
-  if (SUPABASE_URL) {
-    const hostname = new URL(SUPABASE_URL).hostname;
-    remotePatterns.push({
-      protocol: 'https',
-      hostname,
-    });
-  }
-
+  // Supabase config removed
   return IS_PRODUCTION
     ? remotePatterns
     : [
