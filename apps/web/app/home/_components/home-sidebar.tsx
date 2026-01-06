@@ -11,10 +11,8 @@ import {
 import { AppLogo } from '~/components/app-logo';
 import { ProfileAccountDropdownContainer } from '~/components/personal-account-dropdown-container';
 import { navigationConfig } from '~/config/navigation.config';
-import { Tables } from '~/lib/database.types';
 
 export function HomeSidebar(props: {
-  account?: Tables<'accounts'>;
   user: JwtPayload;
 }) {
   return (
@@ -34,7 +32,6 @@ export function HomeSidebar(props: {
       <SidebarFooter>
         <ProfileAccountDropdownContainer
           user={props.user}
-          account={props.account}
         />
       </SidebarFooter>
     </Sidebar>
