@@ -1,6 +1,6 @@
 ---
 import {clsx} from 'clsx';
-import type {HTMLAttributes} from 'astro/types';
+import type {HTMLAttributes, AriaRole} from 'astro/types';
 import type { Props as IconProps } from './Icon.astro';
 
 export interface Props extends Omit<HTMLAttributes<'button'>, 'size' | 'role'> {
@@ -18,13 +18,13 @@ export interface Props extends Omit<HTMLAttributes<'button'>, 'size' | 'role'> {
     href?: string;
     target?: string;
     rel?: string;
-    role?: string;
+    role?: AriaRole | string;
     'aria-label'?: string;
     'aria-describedby'?: string;
     'aria-pressed'?: boolean;
     'aria-expanded'?: boolean;
     'aria-controls'?: string;
-    'aria-selected'?: string;
+    'aria-selected'?: boolean;
 }
 
 const {

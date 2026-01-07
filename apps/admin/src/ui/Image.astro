@@ -98,8 +98,8 @@ const isSvg = typeof src === 'string' && src.endsWith('.svg') && !src.startsWith
     <AstroImage
       src={src}
       alt={alt}
-      width={width}
-      height={height}
+      width={width!}
+      height={height!}
       loading={finalLoading}
       decoding={decoding}
       fetchpriority={finalFetchPriority}

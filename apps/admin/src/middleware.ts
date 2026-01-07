@@ -143,8 +143,30 @@ export const onRequest = defineMiddleware(async (context, next) => {
   // Client-side JavaScript will handle authentication and redirects
   return next();
 
+  /*
   // Note: The code below is preserved but unreachable for static builds
-  // If you switch to SSR mode, remove the early return above
+  // If you switch to SSR mode, remove the early return above and uncomment this section
+
+  // Determine auth requirement for this route
+  const authRequirement = getRouteAuthRequirement(pathname);
+
+  const user = locals.user;
+  const session = locals.session;
+
+  // Handle different auth requirements
+  switch (authRequirement) {
+    case 'admin':
+      if (!user || !session) {
+        const redirectUrl = encodeURIComponent(pathname + url.search);
+        return redirect(`/auth/login?redirect=${redirectUrl}`);
+      }
+      break;
+    // ... other cases
+  }
+  */
+  /*
+  // Note: The code below is preserved but unreachable for static builds
+  // If you switch to SSR mode, remove the early return above and uncomment this section
 
   // Determine auth requirement for this route
   const authRequirement = getRouteAuthRequirement(pathname);
@@ -202,4 +224,5 @@ export const onRequest = defineMiddleware(async (context, next) => {
   }
 
   return next();
+  */
 });

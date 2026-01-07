@@ -109,6 +109,9 @@ const { class: className } = Astro.props;
   // Initialize loading manager
   const loadingManager = new LoadingManager();
 
+  // Initialize LOADING_KEYS if not exists
+  window.LOADING_KEYS = window.LOADING_KEYS || {};
+
   // Export global functions
   // noinspection TypeScriptUnresolvedReference
   window.loading = {
@@ -143,7 +146,12 @@ const { class: className } = Astro.props;
 <script is:inline>
   // Global type declarations
   if (typeof window !== 'undefined') {
-    window.loading = window.loading || {};
     window.LOADING_KEYS = window.LOADING_KEYS || {};
+    
+    window.loading = window.loading || {
+      start: () => {},
+      stop: () => {},
+      clear: () => {}
+    };
   }
 </script>

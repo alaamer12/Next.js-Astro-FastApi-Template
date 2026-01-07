@@ -80,11 +80,11 @@ const actionText = mode === 'signin' ? 'Sign in' : 'Sign up';
     import {getAuthCallbackUrl, checkRateLimit} from '../../lib/auth/session';
 
     class SocialAuthButtons extends HTMLElement {
-        private googleBtn: HTMLButtonElement;
-        private githubBtn: HTMLButtonElement;
-        private loadingOverlay: HTMLElement;
-        private errorContainer: HTMLElement;
-        private errorText: HTMLElement;
+        private googleBtn!: HTMLButtonElement;
+        private githubBtn!: HTMLButtonElement;
+        private loadingOverlay!: HTMLElement;
+        private errorContainer!: HTMLElement;
+        private errorText!: HTMLElement;
 
         connectedCallback() {
             this.googleBtn = this.querySelector('.google-auth-btn') as HTMLButtonElement;

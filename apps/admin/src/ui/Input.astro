@@ -1,6 +1,6 @@
 ---
 import {clsx} from 'clsx';
-import type {HTMLAttributes} from 'astro/types';
+import type {HTMLAttributes, AriaRole} from 'astro/types';
 
 export interface Props extends HTMLAttributes<'input'> {
     type?: 'text' | 'email' | 'password' | 'number' | 'tel' | 'url' | 'search' | 'date' | 'time' | 'checkbox' | 'radio';
@@ -16,8 +16,7 @@ export interface Props extends HTMLAttributes<'input'> {
     variant?: 'default' | 'error' | 'none';
     class?: string;
     checked?: boolean;
-    // noinspection JSAnnotator
-    role?: string;
+    role?: AriaRole | string;
     'data-indeterminate'?: boolean;
     'aria-label'?: string;
     'aria-describedby'?: string;

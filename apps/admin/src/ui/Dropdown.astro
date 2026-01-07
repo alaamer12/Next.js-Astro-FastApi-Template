@@ -17,7 +17,7 @@ export interface Props extends HTMLAttributes<'div'> {
 }
 
 const {
-  id = `dropdown-${Math.random().toString(36).substr(2, 9)}`,
+  id = `dropdown-${Math.random().toString(36).substring(2, 11)}`,
   trigger = 'click',
   placement = 'bottom-end',
   offset = [0, 8],

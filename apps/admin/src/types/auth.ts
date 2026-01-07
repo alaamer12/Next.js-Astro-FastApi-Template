@@ -2,16 +2,6 @@
 import type { User as SupabaseUser, Session as SupabaseSession } from '@supabase/supabase-js';
 import type { UserResponse } from '../lib/api/types';
 
-// Extend Astro's locals interface
-declare global {
-  namespace App {
-    interface Locals {
-      user: UserResponse | SupabaseUser | null;
-      session: SupabaseSession | null;
-    }
-  }
-}
-
 // Dev user type that matches Supabase User interface
 export interface DevUser extends Partial<SupabaseUser> {
   id: string;

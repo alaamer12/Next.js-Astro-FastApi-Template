@@ -19,6 +19,7 @@
     "@supabase/supabase-js": "2.75.0",
     "astro": "^5.14.4",
     "astro-capo": "^0.0.1",
+    "astro-icon": "^1.1.5",
     "clsx": "^2.1.1",
     "ky": "^1.14.2",
     "tippy.js": "^6.3.7"
