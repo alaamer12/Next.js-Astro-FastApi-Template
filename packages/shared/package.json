@@ -12,6 +12,7 @@
     "./logger": "./src/common/logger/index.ts",
     "./utils": "./src/utils.ts",
     "./env": "./src/common/env.ts",
+    "./supabase-key-migration": "./src/common/supabase-key-migration.ts",
     "./hooks": "./src/nextjs/hooks/index.ts",
     "./events": "./src/nextjs/events/index.tsx",
     "./supabase/env": "./src/nextjs/supabase/env.ts",

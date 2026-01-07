@@ -1,6 +1,7 @@
 /**
  * Supabase client for Astro applications
  * Provides both server-side and client-side Supabase instances
+ * Supports both new Supabase key naming (publishable, secret) and legacy keys (anon, service_role)
  */
 
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
@@ -12,7 +13,7 @@ let browserClient: SupabaseClient<Database> | null = null;
 
 /**
  * Get Supabase client for browser use
- * This client uses the anon key and respects RLS
+ * This client uses the anon/publishable key and respects RLS
  */
 export function createBrowserClient(): SupabaseClient<Database> {
   if (browserClient) {
@@ -34,7 +35,7 @@ export function createBrowserClient(): SupabaseClient<Database> {
 
 /**
  * Get Supabase client for server use
- * This client uses the anon key and respects RLS
+ * This client uses the anon/publishable key and respects RLS
  */
 export function createServerClient(): SupabaseClient<Database> {
   const config = getSupabaseClientConfig();
@@ -49,7 +50,7 @@ export function createServerClient(): SupabaseClient<Database> {
 }
 
 /**
- * Get Supabase admin client (service role)
+ * Get Supabase admin client (service role/secret key)
  * This client bypasses RLS - use with caution!
  */
 export function createAdminClient(): SupabaseClient<Database> {

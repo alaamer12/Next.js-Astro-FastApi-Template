@@ -1,6 +1,7 @@
 /**
  * Centralized environment configuration for SNDUK
  * This module manages all environment variables across all apps
+ * Supports both new Supabase key naming (publishable, secret) and legacy keys (anon, service_role)
  */
 
 import { z } from 'zod';
@@ -8,8 +9,9 @@ import { z } from 'zod';
 // Supabase environment schema
 const supabaseEnvSchema = z.object({
   url: z.string().url('Invalid Supabase URL'),
-  anonKey: z.string().min(1, 'Supabase anon key is required'),
-  serviceRoleKey: z.string().min(1, 'Supabase service role key is required'),
+  anonKey: z.string().min(1, 'Supabase anon/publishable key is required'),
+  serviceRoleKey: z.string().min(1, 'Supabase service role/secret key is required'),
+  isLegacyKeysDisabled: z.boolean().default(false),
 });
 
 // App environment schema
@@ -19,18 +21,50 @@ const appEnvSchema = z.object({
 });
 
 /**
+ * Check if legacy keys are disabled
+ */
+function isLegacyKeysDisabled(): boolean {
+  const flag = process.env.IS_LEGACY_KEYS_DISABLED;
+  return flag === 'true' || flag === '1';
+}
+
+/**
  * Get Supabase configuration from environment variables
  * Works in both Node.js and browser environments
+ * Supports both new and legacy key naming conventions
  */
 export function getSupabaseEnv() {
   const url = process.env.SUPABASE_URL || process.env.PUBLIC_SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const anonKey = process.env.SUPABASE_ANON_KEY || process.env.PUBLIC_SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY;
+  const legacyDisabled = isLegacyKeysDisabled();
+  
+  let anonKey: string | undefined;
+  let serviceRoleKey: string | undefined;
+
+  if (legacyDisabled) {
+    // Use new key naming convention
+    anonKey = process.env.SUPABASE_PUBLISHABLE_KEY || 
+              process.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY || 
+              process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+    
+    serviceRoleKey = process.env.SUPABASE_SECRET_KEY;
+  } else {
+    // Use legacy key naming convention with fallback to new names
+    anonKey = process.env.SUPABASE_ANON_KEY || 
+              process.env.PUBLIC_SUPABASE_ANON_KEY || 
+              process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+              process.env.SUPABASE_PUBLISHABLE_KEY || 
+              process.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY || 
+              process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+    
+    serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY || 
+                     process.env.SUPABASE_SECRET_KEY;
+  }
 
   return supabaseEnvSchema.parse({
     url,
     anonKey,
     serviceRoleKey,
+    isLegacyKeysDisabled: legacyDisabled,
   });
 }
 
