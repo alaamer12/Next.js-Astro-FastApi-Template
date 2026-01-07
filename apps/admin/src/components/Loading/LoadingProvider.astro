@@ -13,7 +13,7 @@ const { class: className } = Astro.props;
   <!-- Global loading overlay -->
   <div 
     id="global-loading-overlay" 
-    class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center hidden"
+    class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center"
     role="dialog" 
     aria-modal="true" 
     aria-label="Loading"
@@ -96,74 +96,40 @@ const { class: className } = Astro.props;
         this.loadingText.textContent = 'Loading...';
       }
     }
-    
+
     isLoading(key: string): boolean {
       return this.loadingStates.has(key);
     }
-    
+
     isAnyLoading(): boolean {
       return this.loadingStates.size > 0;
     }
   }
-  
+
   // Initialize loading manager
   const loadingManager = new LoadingManager();
-  
+
   // Export global functions
+  // noinspection TypeScriptUnresolvedReference
   window.loading = {
     start: (key: string, text?: string) => {
       document.dispatchEvent(new CustomEvent('loading:start', { 
         detail: { key, text } 
       }));
     },
-    
+
     stop: (key: string) => {
-      document.dispatchEvent(new CustomEvent('loading:stop', { 
-        detail: { key } 
+      document.dispatchEvent(new CustomEvent('loading:stop', {
+        detail: { key }
       }));
     },
     
     clear: () => {
       document.dispatchEvent(new CustomEvent('loading:clear'));
     },
-    
-    isLoading: (key: string) => loadingManager.isLoading(key),
-    
-    isAnyLoading: () => loadingManager.isAnyLoading(),
-    
-    // Async wrapper
-    withLoading: async <T>(key: string, operation: () => Promise<T>, text?: string): Promise<T> => {
-      try {
-        window.loading.start(key, text);
-        return await operation();
-      } finally {
-        window.loading.stop(key);
-      }
-    }
   };
   
-  // Loading keys constants
-  window.LOADING_KEYS = {
-    LOGIN: 'auth.login',
-    SIGNUP: 'auth.signup',
-    LOGOUT: 'auth.logout',
-    EXTENSIONS_LIST: 'extensions.list',
-    EXTENSION_DETAILS: 'extensions.details',
-    EXTENSION_CREATE: 'extensions.create',
-    EXTENSION_UPDATE: 'extensions.update',
-    EXTENSION_DELETE: 'extensions.delete',
-    MELODIES_LIST: 'melodies.list',
-    MELODY_DETAILS: 'melodies.details',
-    MELODY_CREATE: 'melodies.create',
-    MELODY_UPDATE: 'melodies.update',
-    MELODY_DELETE: 'melodies.delete',
-    USER_PROFILE: 'user.profile',
-    USER_UPDATE: 'user.update',
-    USER_SUBSCRIPTION: 'user.subscription',
-    DASHBOARD_INIT: 'dashboard.init',
-    PAGE_LOAD: 'page.load',
-    FORM_SUBMIT: 'form.submit'
-  };
+
 </script>
 
 <style>

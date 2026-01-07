@@ -3,7 +3,6 @@
 import { ClientRouter } from 'astro:transitions';
 import LoadingProvider from '../components/Loading/LoadingProvider.astro';
 import AuthProvider from '../components/Auth/AuthProvider.astro';
-import { StaticGridBackground } from '../components/Background';
 
 // noinspection ES6UnusedImports
 import { Head } from 'astro-capo'
@@ -116,8 +115,7 @@ const {
 <LoadingProvider>
   <!-- Auth Provider - Initialize authentication state -->
   <AuthProvider />
-  <StaticGridBackground/>
-  
+
   <!-- Page Content -->
   <slot/>
 </LoadingProvider>
