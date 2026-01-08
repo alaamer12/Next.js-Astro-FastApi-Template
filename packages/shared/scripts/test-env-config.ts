@@ -31,10 +31,15 @@ async function testEnvironmentConfigurations() {
     console.log(`✅ Environment loaded successfully`);
     console.log(`   URL: ${keys.url}`);
     console.log(`   Key Type: ${keys.keyType}`);
-    console.log(`   Anon Key: ${keys.anonKey.substring(0, 20)}...`);
-    console.log(
-      `   Service Role Key: ${keys.serviceRoleKey.substring(0, 20)}...`,
-    );
+    
+    if (keys.keyType === 'new') {
+      console.log(`   Client Key: Publishable Key (${keys.clientKey.substring(0, 20)}...)`);
+      console.log(`   Service Key: Secret Key (${keys.serviceKey.substring(0, 20)}...)`);
+    } else {
+      console.log(`   Client Key: Anon Key (${keys.clientKey.substring(0, 20)}...)`);
+      console.log(`   Service Key: Service Role Key (${keys.serviceKey.substring(0, 20)}...)`);
+    }
+    
     console.log(`   Legacy Keys Disabled: ${baseEnv.IS_LEGACY_KEYS_DISABLED}`);
   } catch (error) {
     console.error(`❌ Test failed: ${error.message}`);
@@ -55,6 +60,15 @@ async function testEnvironmentConfigurations() {
     console.log(`   Server URL: ${config.url}`);
     console.log(`   Client URL: ${config.clientUrl}`);
     console.log(`   Key Type: ${config.keyType}`);
+    
+    if (config.keyType === 'new') {
+      console.log(`   Client Key: Publishable Key (${config.clientKey.substring(0, 20)}...)`);
+      console.log(`   Service Key: Secret Key (${config.serviceKey.substring(0, 20)}...)`);
+    } else {
+      console.log(`   Client Key: Anon Key (${config.clientKey.substring(0, 20)}...)`);
+      console.log(`   Service Key: Service Role Key (${config.serviceKey.substring(0, 20)}...)`);
+    }
+    
     console.log(
       `   Site URL: ${process.env.NEXT_PUBLIC_SITE_URL || 'Not set'}`,
     );
@@ -80,6 +94,15 @@ async function testEnvironmentConfigurations() {
     console.log(`   Server URL: ${config.url}`);
     console.log(`   Client URL: ${config.clientUrl}`);
     console.log(`   Key Type: ${config.keyType}`);
+    
+    if (config.keyType === 'new') {
+      console.log(`   Client Key: Publishable Key (${config.clientKey.substring(0, 20)}...)`);
+      console.log(`   Service Key: Secret Key (${config.serviceKey.substring(0, 20)}...)`);
+    } else {
+      console.log(`   Client Key: Anon Key (${config.clientKey.substring(0, 20)}...)`);
+      console.log(`   Service Key: Service Role Key (${config.serviceKey.substring(0, 20)}...)`);
+    }
+    
     console.log(`   App Name: ${process.env.PUBLIC_APP_NAME || 'Not set'}`);
   } catch (error) {
     console.error(`❌ Test failed: ${error.message}`);

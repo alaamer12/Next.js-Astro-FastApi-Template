@@ -1,6 +1,6 @@
 import { createBrowserClient } from '@supabase/ssr';
 
-import { getNextjsSupabaseConfig } from '@kit/shared/env/nextjs';
+import { getNextjsSupabaseClientConfig } from '@kit/shared/env/nextjs';
 
 import { Database } from '../database.types';
 
@@ -9,7 +9,7 @@ import { Database } from '../database.types';
  * @description Get a Supabase client for use in the Browser
  */
 export function getSupabaseBrowserClient<GenericSchema = Database>() {
-  const config = getNextjsSupabaseConfig();
+  const config = getNextjsSupabaseClientConfig();
 
-  return createBrowserClient<GenericSchema>(config.clientUrl, config.anonKey);
+  return createBrowserClient<GenericSchema>(config.url, config.anonKey);
 }

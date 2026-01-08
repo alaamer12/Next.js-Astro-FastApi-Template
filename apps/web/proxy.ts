@@ -1,5 +1,5 @@
 import type { NextRequest } from 'next/server';
-import { NextResponse, URLPattern } from 'next/server';
+import { NextResponse } from 'next/server';
 
 import { CsrfError, createCsrfProtect } from '@edge-csrf/nextjs';
 
@@ -100,7 +100,7 @@ function isServerAction(request: NextRequest) {
 function getPatterns() {
   return [
     {
-      pattern: new URLPattern({ pathname: '/auth/*?' }),
+      pattern: '/auth',
       handler: async (req: NextRequest, res: NextResponse) => {
         const { data } = await getUser(req, res);
 
@@ -122,7 +122,7 @@ function getPatterns() {
       },
     },
     {
-      pattern: new URLPattern({ pathname: '/home/*?' }),
+      pattern: '/home',
       handler: async (req: NextRequest, res: NextResponse) => {
         const { data } = await getUser(req, res);
 
@@ -159,12 +159,11 @@ function getPatterns() {
  */
 function matchUrlPattern(url: string) {
   const patterns = getPatterns();
-  const input = url.split('?')[0];
+  const pathname = new URL(url).pathname;
 
   for (const pattern of patterns) {
-    const patternResult = pattern.pattern.exec(input);
-
-    if (patternResult !== null && 'pathname' in patternResult) {
+    // Check if the pathname starts with the pattern
+    if (pathname.startsWith(pattern.pattern)) {
       return pattern.handler;
     }
   }
