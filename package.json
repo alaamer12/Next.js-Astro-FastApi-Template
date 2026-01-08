@@ -38,7 +38,13 @@
     "validate-env": "cross-env NODE_ENV=development bun run --cwd packages/shared validate-env",
     "validate-env:prod": "cross-env NODE_ENV=production bun run --cwd packages/shared validate-env",
     "sp:list": "bunx syncpack list-mismatches",
-    "sp:fix": "bunx syncpack fix-mismatches"
+    "sp:fix": "bunx syncpack fix-mismatches",
+    "db:manager": "bun run --cwd tooling/supabase-manager dev",
+    "db:ping": "bun run --cwd tooling/supabase-manager dev ping",
+    "db:health": "bun run --cwd tooling/supabase-manager dev health",
+    "db:tables": "bun run --cwd tooling/supabase-manager dev tables --list",
+    "db:inspect": "bun run --cwd tooling/supabase-manager dev inspect",
+    "db:interactive": "bun run --cwd tooling/supabase-manager dev interactive"
   },
   "prettier": "@kit/prettier-config",
   "devDependencies": {
