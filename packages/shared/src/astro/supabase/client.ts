@@ -3,9 +3,10 @@
  * Provides both server-side and client-side Supabase instances
  * Supports both new Supabase key naming (publishable, secret) and legacy keys (anon, service_role)
  */
+import { type SupabaseClient, createClient } from '@supabase/supabase-js';
 
-import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { getAstroSupabaseConfig } from '@kit/shared/env/astro';
+
 import type { Database } from '../database.types';
 
 // Client-side Supabase instance (browser)
@@ -21,7 +22,7 @@ export function createBrowserClient(): SupabaseClient<Database> {
   }
 
   const config = getAstroSupabaseConfig();
-  
+
   browserClient = createClient<Database>(config.clientUrl, config.anonKey, {
     auth: {
       persistSession: true,
@@ -39,7 +40,7 @@ export function createBrowserClient(): SupabaseClient<Database> {
  */
 export function createServerClient(): SupabaseClient<Database> {
   const config = getAstroSupabaseConfig();
-  
+
   return createClient<Database>(config.url, config.anonKey, {
     auth: {
       persistSession: false,
@@ -55,7 +56,7 @@ export function createServerClient(): SupabaseClient<Database> {
  */
 export function createAdminClient(): SupabaseClient<Database> {
   const config = getAstroSupabaseConfig();
-  
+
   return createClient<Database>(config.url, config.serviceRoleKey, {
     auth: {
       persistSession: false,

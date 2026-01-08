@@ -3,71 +3,77 @@ import Button from './Button.astro';
 import type { HTMLAttributes } from 'astro/types';
 
 export interface Props extends Omit<HTMLAttributes<'a'>, 'size'> {
-    href: string;
-    target?: '_blank' | '_self' | '_parent' | '_top';
-    rel?: string;
-    variant?: 'primary' | 'secondary' | 'accent' | 'none';
-    size?: 'xs' | 'sm' | 'base' | 'lg' | 'xl';
-    underline?: boolean;
-    external?: boolean;
-    class?: string;
-    'aria-label'?: string;
+  href: string;
+  target?: '_blank' | '_self' | '_parent' | '_top';
+  rel?: string;
+  variant?: 'primary' | 'secondary' | 'accent' | 'none';
+  size?: 'xs' | 'sm' | 'base' | 'lg' | 'xl';
+  underline?: boolean;
+  external?: boolean;
+  class?: string;
+  'aria-label'?: string;
 }
 
 const {
-    href,
-    target,
-    rel,
-    variant = 'primary',
-    size = 'base',
-    underline = false,
-    external = false,
-    class: className,
-    ...rest
+  href,
+  target,
+  rel,
+  variant = 'primary',
+  size = 'base',
+  underline = false,
+  external = false,
+  class: className,
+  ...rest
 } = Astro.props;
 
 // Auto-detect external links
 const isExternal = external || href.startsWith('http') || href.startsWith('//');
 const finalTarget = target || (isExternal ? '_blank' : undefined);
-const finalRel = rel || (finalTarget === '_blank' ? 'noopener noreferrer' : undefined);
+const finalRel =
+  rel || (finalTarget === '_blank' ? 'noopener noreferrer' : undefined);
 
 // Variant styles
 const variantClasses = {
-    primary: 'text-symphony-primary hover:text-symphony-dark transition-colors',
-    secondary: 'text-text-secondary hover:text-text-primary transition-colors',
-    accent: 'text-symphony-accent hover:text-symphony-primary transition-colors',
-    none: '',
+  primary: 'text-symphony-primary hover:text-symphony-dark transition-colors',
+  secondary: 'text-text-secondary hover:text-text-primary transition-colors',
+  accent: 'text-symphony-accent hover:text-symphony-primary transition-colors',
+  none: '',
 };
 
 // Size styles
 const sizeClasses = {
-    xs: 'text-xs',
-    sm: 'text-sm',
-    base: 'text-base',
-    lg: 'text-lg',
-    xl: 'text-xl',
+  xs: 'text-xs',
+  sm: 'text-sm',
+  base: 'text-base',
+  lg: 'text-lg',
+  xl: 'text-xl',
 };
 
 // Underline styles
-const underlineClasses = underline 
-    ? 'underline underline-offset-2 decoration-1 hover:decoration-2' 
-    : 'no-underline hover:underline hover:underline-offset-2';
+const underlineClasses = underline
+  ? 'underline underline-offset-2 decoration-1 hover:decoration-2'
+  : 'no-underline hover:underline hover:underline-offset-2';
 
-const classes = variant !== 'none' 
+const classes =
+  variant !== 'none'
     ? `${variantClasses[variant]} ${sizeClasses[size]} ${underlineClasses} ${className || ''}`
     : className || '';
 ---
 
 <Button
-    variant="none"
-    href={href}
-    target={finalTarget}
-    rel={finalRel}
-    class={classes}
-    {...rest}
+  variant="none"
+  href={href}
+  target={finalTarget}
+  rel={finalRel}
+  class={classes}
+  {...rest}
 >
-    <slot />
-    {isExternal && !Astro.slots.has('icon-right') && (
-        <span class="material-icons text-sm ml-1" aria-hidden="true">open_in_new</span>
-    )}
+  <slot />
+  {
+    isExternal && !Astro.slots.has('icon-right') && (
+      <span class="material-icons text-sm ml-1" aria-hidden="true">
+        open_in_new
+      </span>
+    )
+  }
 </Button>

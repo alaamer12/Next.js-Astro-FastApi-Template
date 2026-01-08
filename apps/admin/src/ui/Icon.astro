@@ -10,7 +10,7 @@ import { clsx } from 'clsx';
 import type { HTMLAttributes } from 'astro/types';
 
 export interface Props extends HTMLAttributes<'svg'> {
-  /** 
+  /**
    * Icon name
    * - Local icons: 'filename' (from src/icons/filename.svg)
    * - Iconify icons: 'mdi:account', 'heroicons:home', etc.
@@ -29,7 +29,14 @@ export interface Props extends HTMLAttributes<'svg'> {
   /** Icon description for accessibility */
   desc?: string;
   /** Variant for styling presets */
-  variant?: 'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'none';
+  variant?:
+    | 'default'
+    | 'primary'
+    | 'secondary'
+    | 'success'
+    | 'warning'
+    | 'danger'
+    | 'none';
   /** Inline rendering (no wrapper) */
   'is:inline'?: boolean;
 }
@@ -58,7 +65,10 @@ const sizeMap = {
 
 // Get dimensions - size prop can be number, string, or preset
 const getSize = (sizeValue: typeof size) => {
-  if (typeof sizeValue === 'number' || (typeof sizeValue === 'string' && !isNaN(Number(sizeValue)))) {
+  if (
+    typeof sizeValue === 'number' ||
+    (typeof sizeValue === 'string' && !isNaN(Number(sizeValue)))
+  ) {
     return sizeValue;
   }
   return sizeMap[sizeValue as keyof typeof sizeMap] || sizeMap.md;
@@ -79,10 +89,7 @@ const variantClasses = {
   none: '',
 };
 
-const classes = clsx(
-  variant !== 'none' && variantClasses[variant],
-  className
-);
+const classes = clsx(variant !== 'none' && variantClasses[variant], className);
 ---
 
 <AstroIcon

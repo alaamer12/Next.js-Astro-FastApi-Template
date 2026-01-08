@@ -5,77 +5,77 @@ export type Json =
   | boolean
   | null
   | { [key: string]: Json | undefined }
-  | Json[]
+  | Json[];
 
 export type Database = {
   public: {
     Tables: {
       accounts: {
         Row: {
-          id: string
-          email: string
-          picture_url: string | null
-          created_at: string
-          updated_at: string
-        }
+          id: string;
+          email: string;
+          picture_url: string | null;
+          created_at: string;
+          updated_at: string;
+        };
         Insert: {
-          id?: string
-          email: string
-          picture_url?: string | null
-          created_at?: string
-          updated_at?: string
-        }
+          id?: string;
+          email: string;
+          picture_url?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
         Update: {
-          id?: string
-          email?: string
-          picture_url?: string | null
-          created_at?: string
-          updated_at?: string
-        }
-        Relationships: []
-      }
+          id?: string;
+          email?: string;
+          picture_url?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       funds: {
         Row: {
-          id: string
-          name: string
-          type: string
-          manager: string
-          fees: number
-          created_at: string
-          updated_at: string
-        }
+          id: string;
+          name: string;
+          type: string;
+          manager: string;
+          fees: number;
+          created_at: string;
+          updated_at: string;
+        };
         Insert: {
-          id?: string
-          name: string
-          type: string
-          manager: string
-          fees: number
-          created_at?: string
-          updated_at?: string
-        }
+          id?: string;
+          name: string;
+          type: string;
+          manager: string;
+          fees: number;
+          created_at?: string;
+          updated_at?: string;
+        };
         Update: {
-          id?: string
-          name?: string
-          type?: string
-          manager?: string
-          fees?: number
-          created_at?: string
-          updated_at?: string
-        }
-        Relationships: []
-      }
-    }
+          id?: string;
+          name?: string;
+          type?: string;
+          manager?: string;
+          fees?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+    };
     Views: {
-      [_ in never]: never
-    }
+      [_ in never]: never;
+    };
     Functions: {
-      [_ in never]: never
-    }
+      [_ in never]: never;
+    };
     Enums: {
-      [_ in never]: never
-    }
+      [_ in never]: never;
+    };
     CompositeTypes: {
-      [_ in never]: never
-    }
-  }
-}
+      [_ in never]: never;
+    };
+  };
+};

@@ -68,6 +68,7 @@ PUBLIC_APP_NAME=SNDUK Admin
 ### 3. Enable Authentication Providers (Optional)
 
 For Google OAuth:
+
 1. Go to **Authentication** > **Providers** in Supabase
 2. Enable **Google** provider
 3. Add your OAuth credentials
@@ -75,16 +76,17 @@ For Google OAuth:
 
 ## 🧞 Commands
 
-| Command | Action |
-| :--- | :--- |
-| `bun install` | Install dependencies |
-| `bun dev` | Start dev server at `localhost:4321` |
-| `bun build` | Build production site to `./dist/` |
-| `bun preview` | Preview production build locally |
+| Command       | Action                               |
+| :------------ | :----------------------------------- |
+| `bun install` | Install dependencies                 |
+| `bun dev`     | Start dev server at `localhost:4321` |
+| `bun build`   | Build production site to `./dist/`   |
+| `bun preview` | Preview production build locally     |
 
 ## 🎯 Usage
 
 1. Start the development server:
+
 ```sh
 bun dev
 ```
@@ -108,6 +110,7 @@ bun dev
 ## 🎨 Styling
 
 This project uses:
+
 - **Tailwind CSS v3** for utility-first styling
 - **ui.full.dev** inspired components for clean, modern UI
 - Responsive design with mobile-first approach

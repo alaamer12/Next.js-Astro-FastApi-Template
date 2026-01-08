@@ -1,51 +1,51 @@
 ---
-import {clsx} from 'clsx';
-import type {HTMLAttributes} from 'astro/types';
+import { clsx } from 'clsx';
+import type { HTMLAttributes } from 'astro/types';
 
 export interface ChartData {
-	labels?: string[];
-	series: number[] | number[][];
+  labels?: string[];
+  series: number[] | number[][];
 }
 
 export interface ChartOptions {
-	width?: string;
-	height?: string;
-	chartPadding?: number;
-	showLabel?: boolean;
-	showGrid?: boolean;
-	showPoint?: boolean;
-	lineSmooth?: boolean;
-	axisX?: {
-		showLabel?: boolean;
-		showGrid?: boolean;
-		offset?: number;
-	};
-	axisY?: {
-		showLabel?: boolean;
-		showGrid?: boolean;
-		offset?: number;
-	};
-	[key: string]: any;
+  width?: string;
+  height?: string;
+  chartPadding?: number;
+  showLabel?: boolean;
+  showGrid?: boolean;
+  showPoint?: boolean;
+  lineSmooth?: boolean;
+  axisX?: {
+    showLabel?: boolean;
+    showGrid?: boolean;
+    offset?: number;
+  };
+  axisY?: {
+    showLabel?: boolean;
+    showGrid?: boolean;
+    offset?: number;
+  };
+  [key: string]: any;
 }
 
 export interface Props extends Omit<HTMLAttributes<'div'>, 'type'> {
-	id?: string;
-	type: 'line' | 'bar' | 'pie' | 'donut';
-	data: ChartData;
-	options?: ChartOptions;
-	variant?: 'default' | 'minimal' | 'bordered';
-	class?: string;
-	'aria-label'?: string;
+  id?: string;
+  type: 'line' | 'bar' | 'pie' | 'donut';
+  data: ChartData;
+  options?: ChartOptions;
+  variant?: 'default' | 'minimal' | 'bordered';
+  class?: string;
+  'aria-label'?: string;
 }
 
 const {
-	id,
-	type,
-	data,
-	options = {},
-	variant = 'default',
-	class: className,
-	...ariaProps
+  id,
+  type,
+  data,
+  options = {},
+  variant = 'default',
+  class: className,
+  ...ariaProps
 } = Astro.props;
 
 // Generate unique ID for chart
@@ -53,60 +53,60 @@ const chartId = id || `chart-${Math.random().toString(36).substring(2, 11)}`;
 
 // Default options based on chart type
 const defaultOptions: Record<string, ChartOptions> = {
-	line: {
-		width: '100%',
-		height: '300px',
-		showPoint: true,
-		lineSmooth: true,
-		axisX: {
-			showLabel: true,
-			showGrid: true,
-		},
-		axisY: {
-			showLabel: true,
-			showGrid: true,
-		},
-	},
-	bar: {
-		width: '100%',
-		height: '300px',
-		axisX: {
-			showLabel: true,
-			showGrid: false,
-		},
-		axisY: {
-			showLabel: true,
-			showGrid: true,
-		},
-	},
-	pie: {
-		width: '100%',
-		height: '300px',
-		showLabel: true,
-	},
-	donut: {
-		width: '100%',
-		height: '300px',
-		showLabel: true,
-		donut: true,
-		donutWidth: 60,
-	},
+  line: {
+    width: '100%',
+    height: '300px',
+    showPoint: true,
+    lineSmooth: true,
+    axisX: {
+      showLabel: true,
+      showGrid: true,
+    },
+    axisY: {
+      showLabel: true,
+      showGrid: true,
+    },
+  },
+  bar: {
+    width: '100%',
+    height: '300px',
+    axisX: {
+      showLabel: true,
+      showGrid: false,
+    },
+    axisY: {
+      showLabel: true,
+      showGrid: true,
+    },
+  },
+  pie: {
+    width: '100%',
+    height: '300px',
+    showLabel: true,
+  },
+  donut: {
+    width: '100%',
+    height: '300px',
+    showLabel: true,
+    donut: true,
+    donutWidth: 60,
+  },
 };
 
 // Merge default options with user options
-const chartOptions = {...defaultOptions[type], ...options};
+const chartOptions = { ...defaultOptions[type], ...options };
 
 // Variant styles
 const variantStyles = {
-	default: 'bg-bg-secondary border border-border-subtle rounded-xl p-6',
-	minimal: '',
-	bordered: 'border-2 border-border-default rounded-xl p-6',
+  default: 'bg-bg-secondary border border-border-subtle rounded-xl p-6',
+  minimal: '',
+  bordered: 'border-2 border-border-default rounded-xl p-6',
 };
 
 const containerClasses = clsx(
-	'chart-container',
-	variantStyles[variant],
-	className
+  'chart-container',
+  variantStyles[variant],
+  className,
 );
 
 // Serialize data and options for client-side rendering
@@ -115,176 +115,182 @@ const serializedOptions = JSON.stringify(chartOptions);
 ---
 
 <div
-	id={chartId}
-	class={containerClasses}
-	data-chart-type={type}
-	data-chart-data={serializedData}
-	data-chart-options={serializedOptions}
-	role="img"
-	{...ariaProps}
+  id={chartId}
+  class={containerClasses}
+  data-chart-type={type}
+  data-chart-data={serializedData}
+  data-chart-options={serializedOptions}
+  role="img"
+  {...ariaProps}
 >
-	<div class="ct-chart"></div>
+  <div class="ct-chart"></div>
 </div>
 
 <style is:global>
-	/* Chartist.js base styles */
-	.ct-chart {
-		position: relative;
-	}
+  /* Chartist.js base styles */
+  .ct-chart {
+    position: relative;
+  }
 
-	.ct-label {
-		fill: hsl(var(--text-secondary));
-		font-size: 0.75rem;
-	}
+  .ct-label {
+    fill: hsl(var(--text-secondary));
+    font-size: 0.75rem;
+  }
 
-	.ct-grid {
-		stroke: hsl(var(--border-subtle));
-		stroke-width: 1px;
-		stroke-dasharray: 2px;
-	}
+  .ct-grid {
+    stroke: hsl(var(--border-subtle));
+    stroke-width: 1px;
+    stroke-dasharray: 2px;
+  }
 
-	.ct-series-a .ct-line,
-	.ct-series-a .ct-point,
-	.ct-series-a .ct-bar,
-	.ct-series-a .ct-slice-donut,
-	.ct-series-a .ct-slice-pie {
-		stroke: hsl(var(--symphony-primary));
-		fill: hsl(var(--symphony-primary));
-	}
+  .ct-series-a .ct-line,
+  .ct-series-a .ct-point,
+  .ct-series-a .ct-bar,
+  .ct-series-a .ct-slice-donut,
+  .ct-series-a .ct-slice-pie {
+    stroke: hsl(var(--symphony-primary));
+    fill: hsl(var(--symphony-primary));
+  }
 
-	.ct-series-b .ct-line,
-	.ct-series-b .ct-point,
-	.ct-series-b .ct-bar,
-	.ct-series-b .ct-slice-donut,
-	.ct-series-b .ct-slice-pie {
-		stroke: hsl(var(--symphony-secondary));
-		fill: hsl(var(--symphony-secondary));
-	}
+  .ct-series-b .ct-line,
+  .ct-series-b .ct-point,
+  .ct-series-b .ct-bar,
+  .ct-series-b .ct-slice-donut,
+  .ct-series-b .ct-slice-pie {
+    stroke: hsl(var(--symphony-secondary));
+    fill: hsl(var(--symphony-secondary));
+  }
 
-	.ct-series-c .ct-line,
-	.ct-series-c .ct-point,
-	.ct-series-c .ct-bar,
-	.ct-series-c .ct-slice-donut,
-	.ct-series-c .ct-slice-pie {
-		stroke: hsl(var(--symphony-accent));
-		fill: hsl(var(--symphony-accent));
-	}
+  .ct-series-c .ct-line,
+  .ct-series-c .ct-point,
+  .ct-series-c .ct-bar,
+  .ct-series-c .ct-slice-donut,
+  .ct-series-c .ct-slice-pie {
+    stroke: hsl(var(--symphony-accent));
+    fill: hsl(var(--symphony-accent));
+  }
 
-	.ct-series-d .ct-line,
-	.ct-series-d .ct-point,
-	.ct-series-d .ct-bar,
-	.ct-series-d .ct-slice-donut,
-	.ct-series-d .ct-slice-pie {
-		stroke: #10b981;
-		fill: #10b981;
-	}
+  .ct-series-d .ct-line,
+  .ct-series-d .ct-point,
+  .ct-series-d .ct-bar,
+  .ct-series-d .ct-slice-donut,
+  .ct-series-d .ct-slice-pie {
+    stroke: #10b981;
+    fill: #10b981;
+  }
 
-	.ct-series-e .ct-line,
-	.ct-series-e .ct-point,
-	.ct-series-e .ct-bar,
-	.ct-series-e .ct-slice-donut,
-	.ct-series-e .ct-slice-pie {
-		stroke: #f59e0b;
-		fill: #f59e0b;
-	}
+  .ct-series-e .ct-line,
+  .ct-series-e .ct-point,
+  .ct-series-e .ct-bar,
+  .ct-series-e .ct-slice-donut,
+  .ct-series-e .ct-slice-pie {
+    stroke: #f59e0b;
+    fill: #f59e0b;
+  }
 
-	.ct-line {
-		fill: none;
-		stroke-width: 3px;
-	}
+  .ct-line {
+    fill: none;
+    stroke-width: 3px;
+  }
 
-	.ct-point {
-		stroke-width: 8px;
-		stroke-linecap: round;
-	}
+  .ct-point {
+    stroke-width: 8px;
+    stroke-linecap: round;
+  }
 
-	.ct-bar {
-		stroke-width: 10px;
-	}
+  .ct-bar {
+    stroke-width: 10px;
+  }
 
-	.ct-slice-donut {
-		fill: none;
-		stroke-width: 60px;
-	}
+  .ct-slice-donut {
+    fill: none;
+    stroke-width: 60px;
+  }
 
-	.ct-slice-pie {
-		stroke-width: 2px;
-		stroke: hsl(var(--bg-primary));
-	}
+  .ct-slice-pie {
+    stroke-width: 2px;
+    stroke: hsl(var(--bg-primary));
+  }
 
-	/* Animations */
-	.ct-series-a .ct-bar {
-		animation: ct-bar-draw 1s ease-out forwards;
-	}
+  /* Animations */
+  .ct-series-a .ct-bar {
+    animation: ct-bar-draw 1s ease-out forwards;
+  }
 
-	.ct-series-a .ct-line {
-		animation: ct-line-draw 1s ease-out forwards;
-	}
+  .ct-series-a .ct-line {
+    animation: ct-line-draw 1s ease-out forwards;
+  }
 
-	.ct-series-a .ct-point {
-		animation: ct-point-draw 0.5s ease-out forwards;
-	}
+  .ct-series-a .ct-point {
+    animation: ct-point-draw 0.5s ease-out forwards;
+  }
 
-	@keyframes ct-bar-draw {
-		from {
-			stroke-dashoffset: 100%;
-		}
-		to {
-			stroke-dashoffset: 0;
-		}
-	}
+  @keyframes ct-bar-draw {
+    from {
+      stroke-dashoffset: 100%;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
 
-	@keyframes ct-line-draw {
-		from {
-			stroke-dashoffset: 1000px;
-		}
-		to {
-			stroke-dashoffset: 0;
-		}
-	}
+  @keyframes ct-line-draw {
+    from {
+      stroke-dashoffset: 1000px;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
 
-	@keyframes ct-point-draw {
-		from {
-			opacity: 0;
-			transform: scale(0);
-		}
-		to {
-			opacity: 1;
-			transform: scale(1);
-		}
-	}
+  @keyframes ct-point-draw {
+    from {
+      opacity: 0;
+      transform: scale(0);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
 </style>
 
 <script>
-	// Static chart initialization using Chartist.js
-	// This runs once at page load - no hydration needed
-    // @ts-ignore
-	import('https://cdn.jsdelivr.net/npm/chartist@1.3.0/dist/index.umd.js').then((module) => {
-		const Chartist = module.default;
+  // Static chart initialization using Chartist.js
+  // This runs once at page load - no hydration needed
+  // @ts-ignore
+  import('https://cdn.jsdelivr.net/npm/chartist@1.3.0/dist/index.umd.js').then(
+    (module) => {
+      const Chartist = module.default;
 
-		document.querySelectorAll('[data-chart-type]').forEach((container) => {
-			const chartElement = container.querySelector('.ct-chart');
-			if (!chartElement) return;
+      document.querySelectorAll('[data-chart-type]').forEach((container) => {
+        const chartElement = container.querySelector('.ct-chart');
+        if (!chartElement) return;
 
-			const type = container.getAttribute('data-chart-type');
-			const data = JSON.parse(container.getAttribute('data-chart-data') || '{}');
-			const options = JSON.parse(container.getAttribute('data-chart-options') || '{}');
+        const type = container.getAttribute('data-chart-type');
+        const data = JSON.parse(
+          container.getAttribute('data-chart-data') || '{}',
+        );
+        const options = JSON.parse(
+          container.getAttribute('data-chart-options') || '{}',
+        );
 
-			// Create chart based on type
-			switch (type) {
-				case 'line':
-					new Chartist.Line(chartElement, data, options);
-					break;
-				case 'bar':
-					new Chartist.Bar(chartElement, data, options);
-					break;
-				case 'pie':
-					new Chartist.Pie(chartElement, data, options);
-					break;
-				case 'donut':
-					new Chartist.Pie(chartElement, data, options);
-					break;
-			}
-		});
-	});
+        // Create chart based on type
+        switch (type) {
+          case 'line':
+            new Chartist.Line(chartElement, data, options);
+            break;
+          case 'bar':
+            new Chartist.Bar(chartElement, data, options);
+            break;
+          case 'pie':
+            new Chartist.Pie(chartElement, data, options);
+            break;
+          case 'donut':
+            new Chartist.Pie(chartElement, data, options);
+            break;
+        }
+      });
+    },
+  );
 </script>

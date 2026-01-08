@@ -4,8 +4,9 @@ import { cookies } from 'next/headers';
 
 import { createServerClient } from '@supabase/ssr';
 
-import { Database } from '../database.types';
 import { getNextjsSupabaseConfig } from '@kit/shared/env/nextjs';
+
+import { Database } from '../database.types';
 
 /**
  * @name getSupabaseServerClient

@@ -1,6 +1,6 @@
 ---
 import { clsx } from 'clsx';
-import type {HTMLAttributes} from 'astro/types';
+import type { HTMLAttributes } from 'astro/types';
 
 export interface Props extends Omit<HTMLAttributes<'kbd'>, 'size'> {
   keys?: string | string[];
@@ -17,7 +17,9 @@ const {
 } = Astro.props;
 
 // Parse keys - can be a string like "⌘K" or array like ["⌘", "K"]
-const keyArray = Array.isArray(keys) ? keys : keys?.split('+').map(k => k.trim()) || [];
+const keyArray = Array.isArray(keys)
+  ? keys
+  : keys?.split('+').map((k) => k.trim()) || [];
 
 const sizeClasses = {
   xs: 'text-[10px] px-1 py-0.5 min-w-[16px]',
@@ -26,9 +28,11 @@ const sizeClasses = {
 };
 
 const variantClasses = {
-  default: 'bg-bg-primary border border-border-subtle text-text-secondary shadow-sm',
+  default:
+    'bg-bg-primary border border-border-subtle text-text-secondary shadow-sm',
   outline: 'bg-transparent border border-border-default text-text-secondary',
-  solid: 'bg-bg-tertiary border border-border-default text-text-primary shadow-sm',
+  solid:
+    'bg-bg-tertiary border border-border-default text-text-primary shadow-sm',
   none: '',
 };
 
@@ -39,66 +43,69 @@ const baseClasses = clsx(
   variant !== 'none' && 'transition-colors duration-200',
   variant !== 'none' && sizeClasses[size],
   variantClasses[variant],
-  className
+  className,
 );
 ---
 
-{keyArray.length > 0 ? (
-  <kbd class="inline-flex items-center gap-0.5">
-    {keyArray.map((key, index) => (
-      <>
-        <span class={baseClasses}>
-          {key}
-        </span>
-        {index < keyArray.length - 1 && (
-          <span class="text-text-tertiary text-xs mx-0.5" aria-hidden="true">+</span>
-        )}
-      </>
-    ))}
-  </kbd>
-) : (
-  <kbd class={baseClasses}>
-    <slot />
-  </kbd>
-)}
+{
+  keyArray.length > 0 ? (
+    <kbd class="inline-flex items-center gap-0.5">
+      {keyArray.map((key, index) => (
+        <>
+          <span class={baseClasses}>{key}</span>
+          {index < keyArray.length - 1 && (
+            <span class="text-text-tertiary text-xs mx-0.5" aria-hidden="true">
+              +
+            </span>
+          )}
+        </>
+      ))}
+    </kbd>
+  ) : (
+    <kbd class={baseClasses}>
+      <slot />
+    </kbd>
+  )
+}
 
 <style>
   kbd {
-    font-family: var(--font-mono, 'JetBrains Mono', 'Courier New', monospace),serif;
+    font-family:
+      var(--font-mono, 'JetBrains Mono', 'Courier New', monospace), serif;
     text-transform: uppercase;
     letter-spacing: 0.025em;
     user-select: none;
     -webkit-user-select: none;
   }
-  
+
   /* Subtle 3D effect for default variant */
   kbd span:where(.bg-bg-primary) {
-    box-shadow: 
+    box-shadow:
       0 1px 0 0 rgb(var(--border-default)),
       0 2px 0 0 rgb(var(--bg-tertiary)),
       0 2px 4px 0 rgba(0, 0, 0, 0.1);
   }
-  
+
   /* Dark mode adjustments */
   .dark kbd span:where(.bg-bg-primary) {
-    box-shadow: 
+    box-shadow:
       0 1px 0 0 rgb(var(--border-default)),
       0 2px 0 0 rgb(var(--bg-tertiary)),
       0 2px 4px 0 rgba(0, 0, 0, 0.3);
   }
-  
+
   /* Hover effect for interactive contexts */
   button:hover kbd span,
   a:hover kbd span {
     border-color: rgb(var(--border-default));
     transform: translateY(-1px);
   }
-  
+
   /* Active/pressed effect */
   button:active kbd span,
   a:active kbd span {
     transform: translateY(0);
-    box-shadow: 
+    box-shadow:
       0 1px 0 0 rgb(var(--border-default)),
       0 1px 2px 0 rgba(0, 0, 0, 0.1);
   }

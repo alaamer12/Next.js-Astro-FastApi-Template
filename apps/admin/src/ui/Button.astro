@@ -1,154 +1,176 @@
 ---
-import {clsx} from 'clsx';
-import type {HTMLAttributes, AriaRole} from 'astro/types';
+import { clsx } from 'clsx';
+import type { HTMLAttributes, AriaRole } from 'astro/types';
 import type { Props as IconProps } from './Icon.astro';
 
 export interface Props extends Omit<HTMLAttributes<'button'>, 'size' | 'role'> {
-    id?: string;
-    variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'none';
-    size?: 'sm' | 'md' | 'lg';
-    disabled?: boolean;
-    type?: 'button' | 'submit' | 'reset';
-    icon?: string | IconProps;
-    iconOnly?: boolean;
-    iconPosition?: 'left' | 'right';
-    iconClass?: string;
-    rounded?: boolean;
-    class?: string;
-    href?: string;
-    target?: string;
-    rel?: string;
-    role?: AriaRole | string;
-    'aria-label'?: string;
-    'aria-describedby'?: string;
-    'aria-pressed'?: boolean;
-    'aria-expanded'?: boolean;
-    'aria-controls'?: string;
-    'aria-selected'?: boolean;
+  id?: string;
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'none';
+  size?: 'sm' | 'md' | 'lg';
+  disabled?: boolean;
+  type?: 'button' | 'submit' | 'reset';
+  icon?: string | IconProps;
+  iconOnly?: boolean;
+  iconPosition?: 'left' | 'right';
+  iconClass?: string;
+  rounded?: boolean;
+  class?: string;
+  href?: string;
+  target?: string;
+  rel?: string;
+  role?: AriaRole | string;
+  'aria-label'?: string;
+  'aria-describedby'?: string;
+  'aria-pressed'?: boolean;
+  'aria-expanded'?: boolean;
+  'aria-controls'?: string;
+  'aria-selected'?: boolean;
 }
 
 const {
-    id,
-    variant = 'primary',
-    size = 'md',
-    disabled = false,
-    type = 'button',
-    icon,
-    iconOnly = false,
-    iconPosition = 'left',
-    iconClass,
-    rounded = false,
-    class: className,
-    href,
-    target,
-    rel,
-    role,
-    ...ariaProps
+  id,
+  variant = 'primary',
+  size = 'md',
+  disabled = false,
+  type = 'button',
+  icon,
+  iconOnly = false,
+  iconPosition = 'left',
+  iconClass,
+  rounded = false,
+  class: className,
+  href,
+  target,
+  rel,
+  role,
+  ...ariaProps
 } = Astro.props;
 
 // Base styles
-const baseStyles = 'inline-flex items-center justify-center font-medium transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed';
+const baseStyles =
+  'inline-flex items-center justify-center font-medium transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed';
 
 // Variant styles
 const variantStyles = {
-    primary: 'gradient-symphony text-white hover:opacity-90 hover:scale-[1.02] focus:ring-symphony-primary shadow-lg transition-all duration-200',
-    secondary: 'bg-bg-secondary text-text-primary border border-border-default hover:bg-bg-tertiary focus:ring-symphony-primary',
-    outline: 'border font-medium transition-all',
-    ghost: 'text-text-primary hover:bg-bg-secondary focus:ring-symphony-primary',
-    danger: 'bg-red-600 text-white hover:bg-red-700 focus:ring-red-500',
-    none: '',
+  primary:
+    'gradient-symphony text-white hover:opacity-90 hover:scale-[1.02] focus:ring-symphony-primary shadow-lg transition-all duration-200',
+  secondary:
+    'bg-bg-secondary text-text-primary border border-border-default hover:bg-bg-tertiary focus:ring-symphony-primary',
+  outline: 'border font-medium transition-all',
+  ghost: 'text-text-primary hover:bg-bg-secondary focus:ring-symphony-primary',
+  danger: 'bg-red-600 text-white hover:bg-red-700 focus:ring-red-500',
+  none: '',
 };
 
 // Size styles
 const sizeStyles = {
-    sm: iconOnly ? 'p-1.5' : 'px-3 py-1.5 text-sm gap-1.5',
-    md: iconOnly ? 'p-2' : 'px-6 py-3 text-base gap-2',
-    lg: iconOnly ? 'p-3' : 'px-8 py-4 text-lg gap-2.5',
+  sm: iconOnly ? 'p-1.5' : 'px-3 py-1.5 text-sm gap-1.5',
+  md: iconOnly ? 'p-2' : 'px-6 py-3 text-base gap-2',
+  lg: iconOnly ? 'p-3' : 'px-8 py-4 text-lg gap-2.5',
 };
 
-const roundedStyles = rounded || iconOnly ? {
-    sm: 'rounded-full',
-    md: 'rounded-full',
-    lg: 'rounded-full',
-} : {
-    sm: 'rounded-md',
-    md: 'rounded-lg',
-    lg: 'rounded-xl',
-};
+const roundedStyles =
+  rounded || iconOnly
+    ? {
+        sm: 'rounded-full',
+        md: 'rounded-full',
+        lg: 'rounded-full',
+      }
+    : {
+        sm: 'rounded-md',
+        md: 'rounded-lg',
+        lg: 'rounded-xl',
+      };
 
 const iconSizeClasses = {
-    sm: 'text-base',
-    md: 'text-lg',
-    lg: 'text-xl',
+  sm: 'text-base',
+  md: 'text-lg',
+  lg: 'text-xl',
 };
 
 const classes = clsx(
-    variant !== 'none' && baseStyles,
-    variantStyles[variant],
-    variant !== 'none' && sizeStyles[size],
-    variant !== 'none' && roundedStyles[size],
-    className
+  variant !== 'none' && baseStyles,
+  variantStyles[variant],
+  variant !== 'none' && sizeStyles[size],
+  variant !== 'none' && roundedStyles[size],
+  className,
 );
 
 // Inline styles for outline variant (matching reference HTML)
-const inlineStyles = variant === 'outline' 
+const inlineStyles =
+  variant === 'outline'
     ? 'border-color: rgb(var(--border-default)); color: rgb(var(--text-primary));'
     : '';
 
 // JavaScript hover events for outline variant (matching reference HTML)
-const hoverEvents = variant === 'outline' 
+const hoverEvents =
+  variant === 'outline'
     ? {
         onmouseover: "this.style.backgroundColor='rgb(var(--bg-secondary))'",
-        onmouseout: "this.style.backgroundColor='transparent'"
+        onmouseout: "this.style.backgroundColor='transparent'",
       }
     : {};
 ---
 
-{href ? (
-<a
-        id={id}
-        href={href}
-        target={target}
-        rel={rel || (target === '_blank' ? 'noopener noreferrer' : undefined)}
-        role={role}
-        class={classes}
-        style={inlineStyles}
-        {...hoverEvents}
-        {...ariaProps}
->
-    {icon && iconPosition === 'left' && !iconOnly && (
-        <span class={clsx('material-icons', iconSizeClasses[size], iconClass)}>{icon}</span>
-    )}
-    {iconOnly && icon ? (
-        <span class={clsx('material-icons', iconSizeClasses[size], iconClass)}>{icon}</span>
-    ) : (
-        <slot/>
-    )}
-    {icon && iconPosition === 'right' && !iconOnly && (
-        <span class={clsx('material-icons', iconSizeClasses[size], iconClass)}>{icon}</span>
-    )}
-</a>
-    ) : (
-<button
-        id={id}
-        type={type}
-        role={role}
-        disabled={disabled}
-        class={classes}
-        style={inlineStyles}
-        {...hoverEvents}
-        {...ariaProps}
->
-    {icon && iconPosition === 'left' && !iconOnly && (
-        <span class={clsx('material-icons', iconSizeClasses[size], iconClass)}>{icon}</span>
-    )}
-    {iconOnly && icon ? (
-        <span class={clsx('material-icons', iconSizeClasses[size], iconClass)}>{icon}</span>
-    ) : (
-        <slot/>
-    )}
-    {icon && iconPosition === 'right' && !iconOnly && (
-        <span class={clsx('material-icons', iconSizeClasses[size], iconClass)}>{icon}</span>
-    )}
-</button>
-    )}
+{
+  href ? (
+    <a
+      id={id}
+      href={href}
+      target={target}
+      rel={rel || (target === '_blank' ? 'noopener noreferrer' : undefined)}
+      role={role}
+      class={classes}
+      style={inlineStyles}
+      {...hoverEvents}
+      {...ariaProps}
+    >
+      {icon && iconPosition === 'left' && !iconOnly && (
+        <span class={clsx('material-icons', iconSizeClasses[size], iconClass)}>
+          {icon}
+        </span>
+      )}
+      {iconOnly && icon ? (
+        <span class={clsx('material-icons', iconSizeClasses[size], iconClass)}>
+          {icon}
+        </span>
+      ) : (
+        <slot />
+      )}
+      {icon && iconPosition === 'right' && !iconOnly && (
+        <span class={clsx('material-icons', iconSizeClasses[size], iconClass)}>
+          {icon}
+        </span>
+      )}
+    </a>
+  ) : (
+    <button
+      id={id}
+      type={type}
+      role={role}
+      disabled={disabled}
+      class={classes}
+      style={inlineStyles}
+      {...hoverEvents}
+      {...ariaProps}
+    >
+      {icon && iconPosition === 'left' && !iconOnly && (
+        <span class={clsx('material-icons', iconSizeClasses[size], iconClass)}>
+          {icon}
+        </span>
+      )}
+      {iconOnly && icon ? (
+        <span class={clsx('material-icons', iconSizeClasses[size], iconClass)}>
+          {icon}
+        </span>
+      ) : (
+        <slot />
+      )}
+      {icon && iconPosition === 'right' && !iconOnly && (
+        <span class={clsx('material-icons', iconSizeClasses[size], iconClass)}>
+          {icon}
+        </span>
+      )}
+    </button>
+  )
+}

@@ -19,7 +19,6 @@ const ErrorPage = ({
 
   return (
     <div className={'flex h-screen flex-1 flex-col'}>
-
       <div
         className={
           'container m-auto flex w-full flex-1 flex-col items-center justify-center'

@@ -1,35 +1,25 @@
 ---
-import {clsx} from 'clsx';
-import type {HTMLAttributes} from 'astro/types';
+import { clsx } from 'clsx';
+import type { HTMLAttributes } from 'astro/types';
 
 export interface Props extends HTMLAttributes<'div'> {
-    id?: string;
-    variant?: 'default' | 'none';
-    class?: string;
+  id?: string;
+  variant?: 'default' | 'none';
+  class?: string;
 }
 
-const {
-    id,
-    variant = 'default',
-    class: className,
-} = Astro.props;
+const { id, variant = 'default', class: className } = Astro.props;
 
 const classes = clsx(
-    variant !== 'none' && 'overflow-hidden text-sm transition-all',
-    variant !== 'none' && 'data-[state=closed]:animate-accordion-up',
-    variant !== 'none' && 'data-[state=open]:animate-accordion-down',
-    className
+  variant !== 'none' && 'overflow-hidden text-sm transition-all',
+  variant !== 'none' && 'data-[state=closed]:animate-accordion-up',
+  variant !== 'none' && 'data-[state=open]:animate-accordion-down',
+  className,
 );
 ---
 
-<div
-        id={id}
-        class={classes}
-        data-accordion-content
-        data-state="closed"
-        hidden
->
-    <div class="pb-4 pt-0">
-        <slot/>
-    </div>
+<div id={id} class={classes} data-accordion-content data-state="closed" hidden>
+  <div class="pb-4 pt-0">
+    <slot />
+  </div>
 </div>

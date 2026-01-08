@@ -1,11 +1,14 @@
 ---
 import { Image as AstroImage } from 'astro:assets';
 import { clsx } from 'clsx';
-import type {HTMLAttributes} from 'astro/types';
+import type { HTMLAttributes } from 'astro/types';
 import Icon from './Icon.astro';
-import type {ImageMetadata} from "astro";
+import type { ImageMetadata } from 'astro';
 
-export interface Props extends Omit<HTMLAttributes<'img'>, 'src' | 'alt' | 'width' | 'height' | 'loading'> {
+export interface Props extends Omit<
+  HTMLAttributes<'img'>,
+  'src' | 'alt' | 'width' | 'height' | 'loading'
+> {
   src: ImageMetadata | string;
   alt: string;
   width?: number;
@@ -63,48 +66,51 @@ const objectFitClasses = {
 };
 
 const classes = clsx(
-  variant !== 'none' && 'max-w-full h-auto',
+  variant !== 'none' && 'h-auto max-w-full',
   variant !== 'none' && roundedClasses[rounded],
   variant !== 'none' && aspectRatio && aspectRatioClasses[aspectRatio],
   variant !== 'none' && objectFitClasses[objectFit],
-  className
+  className,
 );
 
 // Use eager loading for priority images
 const finalLoading = priority ? 'eager' : loading;
-const finalFetchPriority = priority ? 'high' : (fetchpriority || 'auto');
+const finalFetchPriority = priority ? 'high' : fetchpriority || 'auto';
 
 // Check if source is an SVG file from src/icons/ directory only
 // Icon component only works with local icons in src/icons/, not public/ directory
-const isSvg = typeof src === 'string' && src.endsWith('.svg') && !src.startsWith('/');
+const isSvg =
+  typeof src === 'string' && src.endsWith('.svg') && !src.startsWith('/');
 ---
 
-{isSvg ? (
-  <>
-    <!-- Use Icon component for local SVG files from src/icons/ (optimized with SVGO) -->
-    <!--  Just Return SRC if not string-->
-    <Icon
-      name={typeof src === "string" ? src?.replace(/\.svg$/, '') : src}
-      width={width}
-      height={height}
-      class={classes}
-      aria-label={alt}
-      {...rest}
-    />
-  </>
-) : (
-  <>
-    <!-- Use Astro Image for raster images and public SVGs -->
-    <AstroImage
-      src={src}
-      alt={alt}
-      width={width!}
-      height={height!}
-      loading={finalLoading}
-      decoding={decoding}
-      fetchpriority={finalFetchPriority}
-      class={classes}
-      {...rest}
-    />
-  </>
-)}
+{
+  isSvg ? (
+    <>
+      {/* Use Icon component for local SVG files from src/icons/ (optimized with SVGO) */}
+      {/* Just Return SRC if not string */}
+      <Icon
+        name={typeof src === 'string' ? src?.replace(/\.svg$/, '') : src}
+        width={width}
+        height={height}
+        class={classes}
+        aria-label={alt}
+        {...rest}
+      />
+    </>
+  ) : (
+    <>
+      {/* Use Astro Image for raster images and public SVGs */}
+      <AstroImage
+        src={src}
+        alt={alt}
+        width={width!}
+        height={height!}
+        loading={finalLoading}
+        decoding={decoding}
+        fetchpriority={finalFetchPriority}
+        class={classes}
+        {...rest}
+      />
+    </>
+  )
+}

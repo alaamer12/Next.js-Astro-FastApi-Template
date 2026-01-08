@@ -1,129 +1,142 @@
 ---
-import {clsx} from 'clsx';
-import type {HTMLAttributes} from 'astro/types';
+import { clsx } from 'clsx';
+import type { HTMLAttributes } from 'astro/types';
 
 export interface Props extends Omit<HTMLAttributes<'th'>, 'align'> {
-	id?: string;
-	align?: 'left' | 'center' | 'right';
-	sortable?: boolean;
-	variant?: 'default' | 'none';
-	class?: string;
+  id?: string;
+  align?: 'left' | 'center' | 'right';
+  sortable?: boolean;
+  variant?: 'default' | 'none';
+  class?: string;
 }
 
 const {
-	id,
-	align = 'left',
-	sortable = false,
-	variant = 'default',
-	class: className,
-	...restProps
+  id,
+  align = 'left',
+  sortable = false,
+  variant = 'default',
+  class: className,
+  ...restProps
 } = Astro.props;
 
 const alignStyles = {
-	left: 'text-left',
-	center: 'text-center',
-	right: 'text-right',
+  left: 'text-left',
+  center: 'text-center',
+  right: 'text-right',
 };
 
 const classes = clsx(
-	variant !== 'none' && [
-		'font-semibold',
-		'text-text-primary',
-		'border-b',
-		'border-border-default',
-		alignStyles[align],
-	],
-	sortable && 'cursor-pointer select-none hover:bg-bg-tertiary transition-colors',
-	className
+  variant !== 'none' && [
+    'font-semibold',
+    'text-text-primary',
+    'border-b',
+    'border-border-default',
+    alignStyles[align],
+  ],
+  sortable &&
+    'hover:bg-bg-tertiary cursor-pointer transition-colors select-none',
+  className,
 );
 ---
 
-<th
-	id={id}
-	class={classes}
-	data-sortable={sortable}
-	scope="col"
-	{...restProps}
->
-	<div class={clsx('flex items-center gap-2', align === 'center' && 'justify-center', align === 'right' && 'justify-end')}>
-		<slot />
-		{sortable && (
-			<span class="sort-icon opacity-50 transition-opacity" aria-hidden="true">
-				<svg
-					xmlns="http://www.w3.org/2000/svg"
-					width="16"
-					height="16"
-					viewBox="0 0 24 24"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="2"
-					stroke-linecap="round"
-					stroke-linejoin="round"
-				>
-					<path d="m7 15 5 5 5-5"/>
-					<path d="m7 9 5-5 5 5"/>
-				</svg>
-			</span>
-		)}
-	</div>
+<th id={id} class={classes} data-sortable={sortable} scope="col" {...restProps}>
+  <div
+    class={clsx(
+      'flex items-center gap-2',
+      align === 'center' && 'justify-center',
+      align === 'right' && 'justify-end',
+    )}
+  >
+    <slot />
+    {
+      sortable && (
+        <span
+          class="sort-icon opacity-50 transition-opacity"
+          aria-hidden="true"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m7 15 5 5 5-5" />
+            <path d="m7 9 5-5 5 5" />
+          </svg>
+        </span>
+      )
+    }
+  </div>
 </th>
 
-{sortable && (
-	<script>
-		document.addEventListener('DOMContentLoaded', () => {
-			const sortableHeaders = document.querySelectorAll<HTMLTableCellElement>('[data-sortable="true"]');
+<script>
+  if (document.querySelector('[data-sortable="true"]')) {
+    document.addEventListener('DOMContentLoaded', () => {
+      const sortableHeaders = document.querySelectorAll(
+        '[data-sortable="true"]',
+      );
 
-			sortableHeaders.forEach(header => {
-				header.addEventListener('click', () => {
-					const currentSort = header.getAttribute('data-sort') || 'none';
-					const newSort = currentSort === 'asc' ? 'desc' : currentSort === 'desc' ? 'none' : 'asc';
+      sortableHeaders.forEach((header) => {
+        header.addEventListener('click', () => {
+          const currentSort = header.getAttribute('data-sort') || 'none';
+          const newSort =
+            currentSort === 'asc'
+              ? 'desc'
+              : currentSort === 'desc'
+                ? 'none'
+                : 'asc';
 
-					// Reset all other headers
-					sortableHeaders.forEach(h => {
-						if (h !== header) {
-							h.setAttribute('data-sort', 'none');
-							h.setAttribute('aria-sort', 'none');
-						}
-					});
+          // Reset all other headers
+          sortableHeaders.forEach((h) => {
+            if (h !== header) {
+              h.setAttribute('data-sort', 'none');
+              h.setAttribute('aria-sort', 'none');
+            }
+          });
 
-					// Update current header
-					header.setAttribute('data-sort', newSort);
-					header.setAttribute('aria-sort', newSort);
+          // Update current header
+          header.setAttribute('data-sort', newSort);
+          header.setAttribute('aria-sort', newSort);
 
-					// Dispatch custom event for parent to handle sorting
-					const table = header.closest('table');
-					if (table) {
-						const event = new CustomEvent('table-sort', {
-							detail: {
-								column: header.cellIndex,
-								direction: newSort,
-								header: header,
-							},
-							bubbles: true,
-						});
-						table.dispatchEvent(event);
-					}
-				});
-			});
-		});
-	</script>
-)}
+          // Dispatch custom event for parent to handle sorting
+          const table = header.closest('table');
+          if (table) {
+            const event = new CustomEvent('table-sort', {
+              detail: {
+                column: header.cellIndex,
+                direction: newSort,
+                header: header,
+              },
+              bubbles: true,
+            });
+            table.dispatchEvent(event);
+          }
+        });
+      });
+    });
+  }
+</script>
 
 <style>
-	th[data-sort="asc"] .sort-icon {
-		opacity: 1;
-		transform: rotate(180deg);
-	}
+  th[data-sort='asc'] .sort-icon {
+    opacity: 1;
+    transform: rotate(180deg);
+  }
 
-	th[data-sort="desc"] .sort-icon {
-		opacity: 1;
-	}
+  th[data-sort='desc'] .sort-icon {
+    opacity: 1;
+  }
 
-	th[data-sort="none"] .sort-icon {
-		opacity: 0.5;
-	}
+  th[data-sort='none'] .sort-icon {
+    opacity: 0.5;
+  }
 
-	.sort-icon {
-		transition: all 0.2s ease;
-	}
+  .sort-icon {
+    transition: all 0.2s ease;
+  }
 </style>

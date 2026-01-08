@@ -1,81 +1,93 @@
 ---
-import {clsx} from 'clsx';
-import type {HTMLAttributes} from 'astro/types';
+import { clsx } from 'clsx';
+import type { HTMLAttributes } from 'astro/types';
 
 export interface Props extends Omit<HTMLAttributes<'p'>, 'size' | 'as'> {
-    id?: string;
-    variant?: 'primary' | 'secondary' | 'tertiary' | 'accent' | 'none';
-    size?: 'xs' | 'sm' | 'base' | 'lg' | 'xl';
-    weight?: 'normal' | 'medium' | 'semibold' | 'bold';
-    align?: 'left' | 'center' | 'right';
-    class?: string;
-    as?: 'p' | 'span' | 'div';
+  id?: string;
+  variant?: 'primary' | 'secondary' | 'tertiary' | 'accent' | 'none';
+  size?: 'xs' | 'sm' | 'base' | 'lg' | 'xl';
+  weight?: 'normal' | 'medium' | 'semibold' | 'bold';
+  align?: 'left' | 'center' | 'right';
+  class?: string;
+  as?: 'p' | 'span' | 'div';
 }
 
 const {
-    id,
-    variant = 'primary' as const,
-    size = 'base' as const,
-    weight = 'normal' as const,
-    align = 'left' as const,
-    class: className,
-    as: elementType = 'p' as const,
+  id,
+  variant = 'primary' as const,
+  size = 'base' as const,
+  weight = 'normal' as const,
+  align = 'left' as const,
+  class: className,
+  as: elementType = 'p' as const,
 } = Astro.props;
 
 const Element: 'p' | 'span' | 'div' = elementType;
 
 // Variant styles
 const variantStyles = {
-    primary: 'text-text-primary',
-    secondary: 'text-text-secondary',
-    tertiary: 'text-text-tertiary',
-    accent: 'text-symphony-primary',
-    none: '',
+  primary: 'text-text-primary',
+  secondary: 'text-text-secondary',
+  tertiary: 'text-text-tertiary',
+  accent: 'text-symphony-primary',
+  none: '',
 };
 
 // Size styles
 const sizeStyles = {
-    xs: 'text-xs',
-    sm: 'text-sm',
-    base: 'text-base',
-    lg: 'text-lg',
-    xl: 'text-xl',
+  xs: 'text-xs',
+  sm: 'text-sm',
+  base: 'text-base',
+  lg: 'text-lg',
+  xl: 'text-xl',
 };
 
 // Weight styles
 const weightStyles = {
-    normal: 'font-normal',
-    medium: 'font-medium',
-    semibold: 'font-semibold',
-    bold: 'font-bold',
+  normal: 'font-normal',
+  medium: 'font-medium',
+  semibold: 'font-semibold',
+  bold: 'font-bold',
 };
 
 // Align styles
 const alignStyles = {
-    left: 'text-left',
-    center: 'text-center',
-    right: 'text-right',
+  left: 'text-left',
+  center: 'text-center',
+  right: 'text-right',
 };
 
 const classes = clsx(
-    // @ts-ignore
-    variantStyles[variant],
-    // @ts-ignore
-    variant !== 'none' && sizeStyles[size],
-    // @ts-ignore
-    variant !== 'none' && weightStyles[weight],
-    // @ts-ignore
-    variant !== 'none' && alignStyles[align],
-    className
+  // @ts-ignore
+  variantStyles[variant],
+  // @ts-ignore
+  variant !== 'none' && sizeStyles[size],
+  // @ts-ignore
+  variant !== 'none' && weightStyles[weight],
+  // @ts-ignore
+  variant !== 'none' && alignStyles[align],
+  className,
 );
 ---
 
-{Element === 'p' &&
-<p id={id} class={classes}>
-    <slot/>
-</p>}
-{Element === 'span' && <span id={id} class={classes}><slot/></span>}
-{Element === 'div' &&
-<div id={id} class={classes}>
-    <slot/>
-</div>}
+{
+  Element === 'p' && (
+    <p id={id} class={classes}>
+      <slot />
+    </p>
+  )
+}
+{
+  Element === 'span' && (
+    <span id={id} class={classes}>
+      <slot />
+    </span>
+  )
+}
+{
+  Element === 'div' && (
+    <div id={id} class={classes}>
+      <slot />
+    </div>
+  )
+}

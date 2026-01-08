@@ -55,12 +55,7 @@ export function EmailPasswordSignUpContainer({
         console.error(error);
       }
     },
-    [
-      emailRedirectTo,
-      loading,
-      onSignUp,
-      signUpMutation,
-    ],
+    [emailRedirectTo, loading, onSignUp, signUpMutation],
   );
 
   return (

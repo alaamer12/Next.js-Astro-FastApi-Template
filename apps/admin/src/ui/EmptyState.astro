@@ -20,27 +20,30 @@ const {
 } = Astro.props;
 
 const classes = clsx(
-  variant !== 'none' && 'flex flex-col items-center justify-center text-center p-8',
-  className
+  variant !== 'none' &&
+    'flex flex-col items-center justify-center p-8 text-center',
+  className,
 );
 ---
 
 <div class={classes}>
-  {icon && (
-    <div class="mb-4 p-4 rounded-full bg-bg-tertiary text-text-tertiary">
-      <span class="material-icons text-4xl">{icon}</span>
-    </div>
-  )}
-  
+  {
+    icon && (
+      <div class="mb-4 p-4 rounded-full bg-bg-tertiary text-text-tertiary">
+        <span class="material-icons text-4xl">{icon}</span>
+      </div>
+    )
+  }
+
   <Heading level={3} size="xs" class="mb-2">
     {title}
   </Heading>
-  
-  {description && (
-    <p class="text-sm text-text-secondary max-w-md mb-6">
-      {description}
-    </p>
-  )}
-  
+
+  {
+    description && (
+      <p class="text-sm text-text-secondary max-w-md mb-6">{description}</p>
+    )
+  }
+
   <slot />
 </div>

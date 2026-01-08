@@ -1,75 +1,82 @@
 ---
-import {clsx} from 'clsx';
-import type {HTMLAttributes} from 'astro/types';
+import { clsx } from 'clsx';
+import type { HTMLAttributes } from 'astro/types';
 import Input from './Input.astro';
 import Label from './Label.astro';
 
 export interface Props extends HTMLAttributes<'div'> {
-    name?: string;
-    id?: string;
-    value?: string;
-    checked?: boolean;
-    disabled?: boolean;
-    required?: boolean;
-    indeterminate?: boolean;
-    variant?: 'default' | 'none';
-    class?: string;
-    'aria-label'?: string;
-    'aria-describedby'?: string;
-    'aria-invalid'?: boolean;
+  name?: string;
+  id?: string;
+  value?: string;
+  checked?: boolean;
+  disabled?: boolean;
+  required?: boolean;
+  indeterminate?: boolean;
+  variant?: 'default' | 'none';
+  class?: string;
+  'aria-label'?: string;
+  'aria-describedby'?: string;
+  'aria-invalid'?: boolean;
 }
 
 const {
-    name,
-    id,
-    value,
-    checked = false,
-    disabled = false,
-    required = false,
-    indeterminate = false,
-    variant = 'default',
-    class: className,
-    ...ariaProps
+  name,
+  id,
+  value,
+  checked = false,
+  disabled = false,
+  required = false,
+  indeterminate = false,
+  variant = 'default',
+  class: className,
+  ...ariaProps
 } = Astro.props;
 
 const classes = clsx(
-    variant !== 'none' && 'peer h-5 w-5 shrink-0 rounded border-2 border-border-default',
-    variant !== 'none' && 'transition-all focus:outline-none focus:ring-2 focus:ring-symphony-primary focus:ring-offset-2',
-    variant !== 'none' && 'checked:bg-symphony-primary checked:border-symphony-primary',
-    variant !== 'none' && 'disabled:cursor-not-allowed disabled:opacity-50',
-    variant !== 'none' && 'cursor-pointer',
-    className
+  variant !== 'none' &&
+    'peer border-border-default h-5 w-5 shrink-0 rounded border-2',
+  variant !== 'none' &&
+    'focus:ring-symphony-primary transition-all focus:ring-2 focus:ring-offset-2 focus:outline-none',
+  variant !== 'none' &&
+    'checked:bg-symphony-primary checked:border-symphony-primary',
+  variant !== 'none' && 'disabled:cursor-not-allowed disabled:opacity-50',
+  variant !== 'none' && 'cursor-pointer',
+  className,
 );
 ---
 
 <Label variant="none" class="relative inline-flex items-center cursor-pointer">
-    <Input
-            type="checkbox"
-            name={name}
-            id={id}
-            value={value}
-            checked={checked}
-            disabled={disabled}
-            required={required}
-            class={classes}
-            data-indeterminate={indeterminate}
-            variant="none"
-            {...ariaProps}
-    />
-    {checked && (
-            <span
-                    class="material-icons absolute left-0 text-white text-sm pointer-events-none"
-                    aria-hidden="true"
-            >
-			check
-		</span>
-    )}
-    {indeterminate && (
-            <span
-                    class="material-icons absolute left-0 text-white text-sm pointer-events-none"
-                    aria-hidden="true"
-            >
-			remove
-		</span>
-    )}
+  <Input
+    type="checkbox"
+    name={name}
+    id={id}
+    value={value}
+    checked={checked}
+    disabled={disabled}
+    required={required}
+    class={classes}
+    data-indeterminate={indeterminate}
+    variant="none"
+    {...ariaProps}
+  />
+  {
+    checked && (
+      <span
+        class="material-icons absolute left-0 text-white text-sm pointer-events-none"
+        aria-hidden="true"
+      >
+        check
+      </span>
+    )
+  }
+  {
+    indeterminate && (
+      <span
+        class="material-icons absolute left-0 text-white text-sm pointer-events-none"
+        aria-hidden="true"
+      >
+        remove
+      </span>
+    )
+  }
 </Label>

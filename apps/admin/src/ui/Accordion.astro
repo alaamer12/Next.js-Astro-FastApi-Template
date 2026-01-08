@@ -1,126 +1,146 @@
 ---
-import {clsx} from 'clsx';
-import type {HTMLAttributes} from 'astro/types';
+import { clsx } from 'clsx';
+import type { HTMLAttributes } from 'astro/types';
 
 export interface Props extends HTMLAttributes<'div'> {
-    id?: string;
-    type?: 'single' | 'multiple';
-    collapsible?: boolean;
-    variant?: 'default' | 'none';
-    class?: string;
+  id?: string;
+  type?: 'single' | 'multiple';
+  collapsible?: boolean;
+  variant?: 'default' | 'none';
+  class?: string;
 }
 
 const {
-    id,
-    type = 'single',
-    collapsible = true,
-    variant = 'default',
-    class: className,
+  id,
+  type = 'single',
+  collapsible = true,
+  variant = 'default',
+  class: className,
 } = Astro.props;
 
 const classes = clsx(variant !== 'none' && 'accordion-root', className);
 ---
 
 <div
-        id={id}
-        class={classes}
-        data-accordion-root
-        data-type={type}
-        data-collapsible={collapsible}
+  id={id}
+  class={classes}
+  data-accordion-root
+  data-type={type}
+  data-collapsible={collapsible}
 >
-    <slot/>
+  <slot />
 </div>
 
 <script>
-    // Keyboard navigation and state management
-    document.addEventListener('DOMContentLoaded', () => {
-        const accordions = document.querySelectorAll('[data-accordion-root]');
+  // Keyboard navigation and state management
+  document.addEventListener('DOMContentLoaded', () => {
+    const accordions = document.querySelectorAll('[data-accordion-root]');
 
-        accordions.forEach(accordion => {
-            const type = accordion.getAttribute('data-type');
-            const collapsible = accordion.getAttribute('data-collapsible') === 'true';
-            const items = accordion.querySelectorAll('[data-accordion-item]');
+    accordions.forEach((accordion) => {
+      const type = accordion.getAttribute('data-type');
+      const collapsible = accordion.getAttribute('data-collapsible') === 'true';
+      const items = accordion.querySelectorAll('[data-accordion-item]');
 
-            items.forEach(item => {
-                const trigger = item.querySelector('[data-accordion-trigger]');
-                const content = item.querySelector('[data-accordion-content]');
+      items.forEach((item) => {
+        const trigger = item.querySelector('[data-accordion-trigger]');
+        const content = item.querySelector('[data-accordion-content]');
 
-                if (!trigger || !content) return;
+        if (!trigger || !content) return;
 
-                // Click handling
-                trigger.addEventListener('click', () => {
-                    const isOpen = item.getAttribute('data-state') === 'open';
+        // Click handling
+        trigger.addEventListener('click', () => {
+          const isOpen = item.getAttribute('data-state') === 'open';
 
-                    if (type === 'single') {
-                        // Close all other items
-                        items.forEach(otherItem => {
-                            if (otherItem !== item) {
-                                closeItem(otherItem);
-                            }
-                        });
-                    }
-
-                    if (isOpen && collapsible) {
-                        closeItem(item);
-                    } else if (!isOpen) {
-                        openItem(item);
-                    }
-                });
-
-                // Keyboard navigation
-                trigger.addEventListener('keydown', ((e: KeyboardEvent) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        trigger.dispatchEvent(new Event('click'));
-                    } else if (e.key === 'ArrowDown') {
-                        e.preventDefault();
-                        focusNextTrigger(items, item);
-                    } else if (e.key === 'ArrowUp') {
-                        e.preventDefault();
-                        focusPrevTrigger(items, item);
-                    } else if (e.key === 'Home') {
-                        e.preventDefault();
-                        (items[0].querySelector('[data-accordion-trigger]') as HTMLElement)?.focus();
-                    } else if (e.key === 'End') {
-                        e.preventDefault();
-                        (items[items.length - 1].querySelector('[data-accordion-trigger]') as HTMLElement)?.focus();
-                    }
-                }) as EventListener);
+          if (type === 'single') {
+            // Close all other items
+            items.forEach((otherItem) => {
+              if (otherItem !== item) {
+                closeItem(otherItem);
+              }
             });
+          }
 
-            function openItem(item: Element) {
-                const trigger = item.querySelector('[data-accordion-trigger]');
-                const content = item.querySelector('[data-accordion-content]');
-
-                item.setAttribute('data-state', 'open');
-                trigger?.setAttribute('aria-expanded', 'true');
-                trigger?.setAttribute('data-state', 'open');
-                content?.setAttribute('data-state', 'open');
-                content?.removeAttribute('hidden');
-            }
-
-            function closeItem(item: Element) {
-                const trigger = item.querySelector('[data-accordion-trigger]');
-                const content = item.querySelector('[data-accordion-content]');
-
-                item.setAttribute('data-state', 'closed');
-                trigger?.setAttribute('aria-expanded', 'false');
-                trigger?.setAttribute('data-state', 'closed');
-                content?.setAttribute('data-state', 'closed');
-                content?.setAttribute('hidden', '');
-            }
-
-            function focusNextTrigger(items: NodeListOf<Element>, currentItem: Element) {
-                const currentIndex = Array.from(items).indexOf(currentItem);
-                const nextIndex = (currentIndex + 1) % items.length;
-                (items[nextIndex].querySelector('[data-accordion-trigger]') as HTMLElement)?.focus();
-            }
-
-            function focusPrevTrigger(items: NodeListOf<Element>, currentItem: Element) {
-                const currentIndex = Array.from(items).indexOf(currentItem);
-                const prevIndex = (currentIndex - 1 + items.length) % items.length;
-                (items[prevIndex].querySelector('[data-accordion-trigger]') as HTMLElement)?.focus();
-            }
+          if (isOpen && collapsible) {
+            closeItem(item);
+          } else if (!isOpen) {
+            openItem(item);
+          }
         });
+
+        // Keyboard navigation
+        trigger.addEventListener('keydown', ((e: KeyboardEvent) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            trigger.dispatchEvent(new Event('click'));
+          } else if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            focusNextTrigger(items, item);
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            focusPrevTrigger(items, item);
+          } else if (e.key === 'Home') {
+            e.preventDefault();
+            (
+              items[0].querySelector('[data-accordion-trigger]') as HTMLElement
+            )?.focus();
+          } else if (e.key === 'End') {
+            e.preventDefault();
+            (
+              items[items.length - 1].querySelector(
+                '[data-accordion-trigger]',
+              ) as HTMLElement
+            )?.focus();
+          }
+        }) as EventListener);
+      });
+
+      function openItem(item: Element) {
+        const trigger = item.querySelector('[data-accordion-trigger]');
+        const content = item.querySelector('[data-accordion-content]');
+
+        item.setAttribute('data-state', 'open');
+        trigger?.setAttribute('aria-expanded', 'true');
+        trigger?.setAttribute('data-state', 'open');
+        content?.setAttribute('data-state', 'open');
+        content?.removeAttribute('hidden');
+      }
+
+      function closeItem(item: Element) {
+        const trigger = item.querySelector('[data-accordion-trigger]');
+        const content = item.querySelector('[data-accordion-content]');
+
+        item.setAttribute('data-state', 'closed');
+        trigger?.setAttribute('aria-expanded', 'false');
+        trigger?.setAttribute('data-state', 'closed');
+        content?.setAttribute('data-state', 'closed');
+        content?.setAttribute('hidden', '');
+      }
+
+      function focusNextTrigger(
+        items: NodeListOf<Element>,
+        currentItem: Element,
+      ) {
+        const currentIndex = Array.from(items).indexOf(currentItem);
+        const nextIndex = (currentIndex + 1) % items.length;
+        (
+          items[nextIndex].querySelector(
+            '[data-accordion-trigger]',
+          ) as HTMLElement
+        )?.focus();
+      }
+
+      function focusPrevTrigger(
+        items: NodeListOf<Element>,
+        currentItem: Element,
+      ) {
+        const currentIndex = Array.from(items).indexOf(currentItem);
+        const prevIndex = (currentIndex - 1 + items.length) % items.length;
+        (
+          items[prevIndex].querySelector(
+            '[data-accordion-trigger]',
+          ) as HTMLElement
+        )?.focus();
+      }
     });
+  });
 </script>

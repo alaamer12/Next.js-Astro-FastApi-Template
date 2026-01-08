@@ -1,52 +1,60 @@
 ---
-import {clsx} from 'clsx';
-import type {HTMLAttributes} from 'astro/types';
+import { clsx } from 'clsx';
+import type { HTMLAttributes } from 'astro/types';
 
 export interface Props extends Omit<HTMLAttributes<'span'>, 'size'> {
-    id?: string;
-    variant?: 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info' | 'none';
-    size?: 'sm' | 'md' | 'lg';
-    class?: string;
-    'aria-label'?: string;
+  id?: string;
+  variant?:
+    | 'primary'
+    | 'secondary'
+    | 'success'
+    | 'warning'
+    | 'danger'
+    | 'info'
+    | 'none';
+  size?: 'sm' | 'md' | 'lg';
+  class?: string;
+  'aria-label'?: string;
 }
 
 const {
-    id,
-    variant = 'primary',
-    size = 'md',
-    class: className,
-    ...ariaProps
+  id,
+  variant = 'primary',
+  size = 'md',
+  class: className,
+  ...ariaProps
 } = Astro.props;
 
 // Base styles
-const baseStyles = 'inline-flex items-center justify-center font-bold rounded-full';
+const baseStyles =
+  'inline-flex items-center justify-center font-bold rounded-full';
 
 // Variant styles
 const variantStyles = {
-    primary: 'bg-symphony-primary/20 text-symphony-primary',
-    secondary: 'bg-bg-tertiary text-text-secondary',
-    success: 'bg-green-500/20 text-green-600 dark:text-green-400',
-    warning: 'bg-yellow-500/20 text-yellow-600 dark:text-yellow-400',
-    danger: 'bg-red-500/20 text-red-600 dark:text-red-400',
-    info: 'bg-blue-500/20 text-blue-600 dark:text-blue-400',
-    none: '',
+  primary: 'bg-symphony-primary/20 text-symphony-primary',
+  secondary: 'bg-bg-tertiary text-text-secondary',
+  success: 'bg-green-500/20 text-green-600 dark:text-green-400',
+  warning: 'bg-yellow-500/20 text-yellow-600 dark:text-yellow-400',
+  danger: 'bg-red-500/20 text-red-600 dark:text-red-400',
+  info: 'bg-blue-500/20 text-blue-600 dark:text-blue-400',
+  none: '',
 };
 
 // Size styles
 const sizeStyles = {
-    sm: 'px-2 py-0.5 text-[10px]',
-    md: 'px-3 py-1 text-xs',
-    lg: 'px-4 py-1.5 text-sm',
+  sm: 'px-2 py-0.5 text-[10px]',
+  md: 'px-3 py-1 text-xs',
+  lg: 'px-4 py-1.5 text-sm',
 };
 
 const classes = clsx(
-    variant !== 'none' && baseStyles,
-    variantStyles[variant],
-    variant !== 'none' && sizeStyles[size],
-    className
+  variant !== 'none' && baseStyles,
+  variantStyles[variant],
+  variant !== 'none' && sizeStyles[size],
+  className,
 );
 ---
 
 <span id={id} class={classes} {...ariaProps}>
-	<slot/>
+  <slot />
 </span>

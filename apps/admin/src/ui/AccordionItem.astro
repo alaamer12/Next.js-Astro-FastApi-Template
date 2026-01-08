@@ -1,33 +1,28 @@
 ---
-import {clsx} from 'clsx';
-import type {HTMLAttributes} from 'astro/types';
+import { clsx } from 'clsx';
+import type { HTMLAttributes } from 'astro/types';
 
 export interface Props extends Omit<HTMLAttributes<'div'>, 'value'> {
-    id?: string;
-    value: string;
-    variant?: 'default' | 'none';
-    class?: string;
+  id?: string;
+  value: string;
+  variant?: 'default' | 'none';
+  class?: string;
 }
 
-const {
-    id,
-    value,
-    variant = 'default',
-    class: className,
-} = Astro.props;
+const { id, value, variant = 'default', class: className } = Astro.props;
 
 const classes = clsx(
-    variant !== 'none' && 'border-b border-border-default',
-    className
+  variant !== 'none' && 'border-border-default border-b',
+  className,
 );
 ---
 
 <div
-        id={id}
-        class={classes}
-        data-accordion-item
-        data-value={value}
-        data-state="closed"
+  id={id}
+  class={classes}
+  data-accordion-item
+  data-value={value}
+  data-state="closed"
 >
-    <slot/>
+  <slot />
 </div>

@@ -1,6 +1,7 @@
 import { defineMiddleware } from 'astro:middleware';
-import { isDevMode, getDevUser } from './lib/dev-utils';
+
 import { getRouteAuthRequirement } from './lib/auth/guards';
+import { getDevUser, isDevMode } from './lib/dev-utils';
 
 export const onRequest = defineMiddleware(async (context, next) => {
   const { url, redirect, locals, cookies } = context;
@@ -54,18 +55,25 @@ export const onRequest = defineMiddleware(async (context, next) => {
     }
 
     // Check if current path is allowed
-    const isAllowedPath = Array.from(allowedPaths).some(path => pathname.startsWith(path));
+    const isAllowedPath = Array.from(allowedPaths).some((path) =>
+      pathname.startsWith(path),
+    );
 
     // Check for countdown - if set and not reached, skip maintenance
     const countdownDate = import.meta.env.MAINTENANCE_COUNTDOWN;
-    const countdownNotReached = countdownDate && new Date(countdownDate) > new Date();
+    const countdownNotReached =
+      countdownDate && new Date(countdownDate) > new Date();
 
     // Check for override cookie
-    const overrideCookie = cookies.get(import.meta.env.MAINTENANCE_COOKIE_NAME || 'symphony_maintenance_override');
+    const overrideCookie = cookies.get(
+      import.meta.env.MAINTENANCE_COOKIE_NAME ||
+        'symphony_maintenance_override',
+    );
     const hasOverrideCookie = overrideCookie?.value === 'true';
 
     // Check for override parameter
-    const overrideParam = import.meta.env.MAINTENANCE_OVERRIDE_PARAM || 'bypass';
+    const overrideParam =
+      import.meta.env.MAINTENANCE_OVERRIDE_PARAM || 'bypass';
     const hasOverrideParam = url.searchParams.has(overrideParam);
 
     // Handle override parameter - set cookie and redirect
@@ -74,13 +82,18 @@ export const onRequest = defineMiddleware(async (context, next) => {
       redirectUrl.searchParams.delete(overrideParam);
 
       // Set override cookie
-      cookies.set(import.meta.env.MAINTENANCE_COOKIE_NAME || 'symphony_maintenance_override', 'true', {
-        path: '/',
-        maxAge: Number(import.meta.env.MAINTENANCE_COOKIE_MAX_AGE) || 604800, // 7 days default
-        httpOnly: true,
-        secure: url.protocol === 'https:',
-        sameSite: 'lax',
-      });
+      cookies.set(
+        import.meta.env.MAINTENANCE_COOKIE_NAME ||
+          'symphony_maintenance_override',
+        'true',
+        {
+          path: '/',
+          maxAge: Number(import.meta.env.MAINTENANCE_COOKIE_MAX_AGE) || 604800, // 7 days default
+          httpOnly: true,
+          secure: url.protocol === 'https:',
+          sameSite: 'lax',
+        },
+      );
 
       return redirect(redirectUrl.pathname + redirectUrl.search);
     }
@@ -91,9 +104,13 @@ export const onRequest = defineMiddleware(async (context, next) => {
       const redirectUrl = new URL(url);
       redirectUrl.searchParams.delete('reset');
 
-      cookies.delete(import.meta.env.MAINTENANCE_COOKIE_NAME || 'symphony_maintenance_override', {
-        path: '/',
-      });
+      cookies.delete(
+        import.meta.env.MAINTENANCE_COOKIE_NAME ||
+          'symphony_maintenance_override',
+        {
+          path: '/',
+        },
+      );
 
       return redirect(redirectUrl.pathname + redirectUrl.search);
     }
@@ -103,7 +120,12 @@ export const onRequest = defineMiddleware(async (context, next) => {
     // - Path is in allowed list
     // - Countdown hasn't been reached
     // - User has override cookie
-    if (isDevMode() || isAllowedPath || countdownNotReached || hasOverrideCookie) {
+    if (
+      isDevMode() ||
+      isAllowedPath ||
+      countdownNotReached ||
+      hasOverrideCookie
+    ) {
       return next();
     }
 
@@ -129,7 +151,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
       expires_in: 3600,
       expires_at: Math.floor(Date.now() / 1000) + 3600,
       token_type: 'bearer',
-      user: devUser
+      user: devUser,
     };
     return next();
   }

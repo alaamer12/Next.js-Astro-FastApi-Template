@@ -1,46 +1,49 @@
 ---
-import {clsx} from 'clsx';
-import type {HTMLAttributes} from 'astro/types';
+import { clsx } from 'clsx';
+import type { HTMLAttributes } from 'astro/types';
 
 export interface Props extends Omit<HTMLAttributes<'div'>, 'width' | 'height'> {
-    id?: string;
-    variant?: 'text' | 'circular' | 'rectangular' | 'none';
-    width?: string;
-    height?: string;
-    class?: string;
+  id?: string;
+  variant?: 'text' | 'circular' | 'rectangular' | 'none';
+  width?: string;
+  height?: string;
+  class?: string;
 }
 
 const {
-    id,
-    variant = 'rectangular',
-    width,
-    height,
-    class: className,
+  id,
+  variant = 'rectangular',
+  width,
+  height,
+  class: className,
 } = Astro.props;
 
 const variantStyles = {
-    text: 'rounded',
-    circular: 'rounded-full',
-    rectangular: 'rounded-lg',
-    none: '',
+  text: 'rounded',
+  circular: 'rounded-full',
+  rectangular: 'rounded-lg',
+  none: '',
 };
 
 const classes = clsx(
-    variant !== 'none' && 'animate-pulse bg-bg-tertiary',
-    variantStyles[variant],
-    className
+  variant !== 'none' && 'bg-bg-tertiary animate-pulse',
+  variantStyles[variant],
+  className,
 );
 
 const style = {
-    width: width || (variant === 'circular' ? '40px' : '100%'),
-    height: height || (variant === 'text' ? '1em' : variant === 'circular' ? '40px' : '20px'),
+  width: width || (variant === 'circular' ? '40px' : '100%'),
+  height:
+    height ||
+    (variant === 'text' ? '1em' : variant === 'circular' ? '40px' : '20px'),
 };
 ---
 
 <div
-        id={id}
-        class={classes}
-        style={`width: ${style.width}; height: ${style.height};`}
-        aria-hidden="true"
-        data-skeleton
-></div>
+  id={id}
+  class={classes}
+  style={`width: ${style.width}; height: ${style.height};`}
+  aria-hidden="true"
+  data-skeleton
+>
+</div>

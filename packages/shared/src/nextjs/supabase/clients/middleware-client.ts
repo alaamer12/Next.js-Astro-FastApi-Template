@@ -4,8 +4,9 @@ import { type NextRequest, NextResponse } from 'next/server';
 
 import { createServerClient } from '@supabase/ssr';
 
-import { Database } from '../database.types';
 import { getNextjsSupabaseConfig } from '@kit/shared/env/nextjs';
+
+import { Database } from '../database.types';
 
 /**
  * Creates a middleware client for Supabase.

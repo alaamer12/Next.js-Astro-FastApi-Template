@@ -1,34 +1,36 @@
 ---
-import {clsx} from 'clsx';
-import type {HTMLAttributes} from 'astro/types';
+import { clsx } from 'clsx';
+import type { HTMLAttributes } from 'astro/types';
 
 export interface Props extends HTMLAttributes<'div'> {
-    id?: string;
-    orientation?: 'horizontal' | 'vertical';
-    decorative?: boolean;
-    variant?: 'default' | 'none';
-    class?: string;
+  id?: string;
+  orientation?: 'horizontal' | 'vertical';
+  decorative?: boolean;
+  variant?: 'default' | 'none';
+  class?: string;
 }
 
 const {
-    id,
-    orientation = 'horizontal',
-    decorative = true,
-    variant = 'default',
-    class: className,
+  id,
+  orientation = 'horizontal',
+  decorative = true,
+  variant = 'default',
+  class: className,
 } = Astro.props;
 
 const classes = clsx(
-    variant !== 'none' && 'shrink-0 bg-border-default',
-    variant !== 'none' && (orientation === 'horizontal' ? 'h-[1px] w-full' : 'h-full w-[1px]'),
-    className
+  variant !== 'none' && 'bg-border-default shrink-0',
+  variant !== 'none' &&
+    (orientation === 'horizontal' ? 'h-[1px] w-full' : 'h-full w-[1px]'),
+  className,
 );
 ---
 
 <div
-        id={id}
-        class={classes}
-        role={decorative ? 'none' : 'separator'}
-        aria-orientation={orientation}
-        data-orientation={orientation}
-></div>
+  id={id}
+  class={classes}
+  role={decorative ? 'none' : 'separator'}
+  aria-orientation={orientation}
+  data-orientation={orientation}
+>
+</div>

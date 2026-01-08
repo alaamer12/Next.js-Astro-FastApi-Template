@@ -47,14 +47,17 @@ const config: NextConfig = {
     },
   },
   /** We already do linting and typechecking as separate tasks in CI */
-    // eslint: { ignoreDuringBuilds: true },
+  // eslint: { ignoreDuringBuilds: true },
   // typescript: { ignoreBuildErrors: true },
 };
 
 export default config;
 
-function getRemotePatterns(): NonNullable<NextConfig['images']>['remotePatterns'] {
-  const remotePatterns: NonNullable<NextConfig['images']>['remotePatterns'] = [];
+function getRemotePatterns(): NonNullable<
+  NextConfig['images']
+>['remotePatterns'] {
+  const remotePatterns: NonNullable<NextConfig['images']>['remotePatterns'] =
+    [];
 
   // Supabase config removed
   return IS_PRODUCTION

@@ -1,5 +1,5 @@
 ---
-import type {HTMLAttributes} from 'astro/types';
+import type { HTMLAttributes } from 'astro/types';
 import Label from './Label.astro';
 
 export interface Props extends HTMLAttributes<'label'> {
@@ -9,8 +9,8 @@ export interface Props extends HTMLAttributes<'label'> {
 const { class: className } = Astro.props;
 ---
 
-<Label 
-  variant="none" 
+<Label
+  variant="none"
   class={`px-4 py-2 text-xs font-semibold text-text-tertiary uppercase tracking-wider block ${className || ''}`}
 >
   <slot />

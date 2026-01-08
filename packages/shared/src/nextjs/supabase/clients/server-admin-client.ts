@@ -2,8 +2,9 @@ import 'server-only';
 
 import { createClient } from '@supabase/supabase-js';
 
-import { Database } from '../database.types';
 import { getNextjsSupabaseConfig } from '@kit/shared/env/nextjs';
+
+import { Database } from '../database.types';
 
 /**
  * @name getSupabaseServerAdminClient

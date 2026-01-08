@@ -8,9 +8,9 @@ export interface Props {
 const { class: className } = Astro.props;
 ---
 
-<Card 
-  variant="elevated" 
-  padding="lg" 
+<Card
+  variant="elevated"
+  padding="lg"
   class={`bg-bg-primary border border-border-subtle ${className || ''}`}
 >
   <slot />

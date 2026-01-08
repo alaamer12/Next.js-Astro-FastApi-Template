@@ -1,6 +1,6 @@
 ---
 import { clsx } from 'clsx';
-import type {HTMLAttributes} from 'astro/types';
+import type { HTMLAttributes } from 'astro/types';
 
 export interface Props extends HTMLAttributes<'div'> {
   variant?: 'solid' | 'dashed' | 'dotted' | 'invisible' | 'gradient';
@@ -8,11 +8,7 @@ export interface Props extends HTMLAttributes<'div'> {
   class?: string;
 }
 
-const { 
-  variant = 'solid',
-  spacing = 'md',
-  class: className 
-} = Astro.props;
+const { variant = 'solid', spacing = 'md', class: className } = Astro.props;
 
 const spacingClasses = {
   sm: 'my-0.5',
@@ -25,26 +21,28 @@ const variantClasses = {
   dashed: 'h-px border-t border-dashed border-border-default',
   dotted: 'h-px border-t border-dotted border-border-default',
   invisible: 'h-2 bg-transparent',
-  gradient: 'h-px bg-gradient-to-r from-transparent via-border-default to-transparent',
+  gradient:
+    'h-px bg-gradient-to-r from-transparent via-border-default to-transparent',
 };
 
 const classes = clsx(
   spacingClasses[spacing],
   variantClasses[variant],
-  className
+  className,
 );
 ---
 
-<div 
-  class={classes} 
-  role="separator" 
+<div
+  class={classes}
+  role="separator"
   aria-orientation="horizontal"
   data-separator-variant={variant}
-></div>
+>
+</div>
 
 <style>
   /* Gradient separator enhancement */
-  [data-separator-variant="gradient"] {
+  [data-separator-variant='gradient'] {
     background: linear-gradient(
       to right,
       transparent 0%,
@@ -52,23 +50,23 @@ const classes = clsx(
       transparent 100%
     );
   }
-  
+
   /* Dashed separator - custom pattern */
-  [data-separator-variant="dashed"] {
+  [data-separator-variant='dashed'] {
     border-top-width: 1px;
     border-top-style: dashed;
     border-top-color: rgb(var(--border-default));
   }
-  
+
   /* Dotted separator - custom pattern */
-  [data-separator-variant="dotted"] {
+  [data-separator-variant='dotted'] {
     border-top-width: 1px;
     border-top-style: dotted;
     border-top-color: rgb(var(--border-default));
   }
-  
+
   /* Solid separator */
-  [data-separator-variant="solid"] {
+  [data-separator-variant='solid'] {
     background-color: rgb(var(--border-subtle));
   }
 </style>

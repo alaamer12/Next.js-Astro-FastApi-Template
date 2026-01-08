@@ -29,7 +29,7 @@ declare global {
   }
 
   interface WindowEventMap {
-    'authStateChange': CustomEvent<AuthState>;
+    authStateChange: CustomEvent<AuthState>;
     'loading:start': CustomEvent<any>;
     'loading:stop': CustomEvent<any>;
   }

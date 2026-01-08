@@ -1,26 +1,26 @@
 ---
-import {clsx} from 'clsx';
-import type {HTMLAttributes} from 'astro/types';
+import { clsx } from 'clsx';
+import type { HTMLAttributes } from 'astro/types';
 
 export interface Props extends Omit<HTMLAttributes<'div'>, 'as'> {
-    id?: string;
-    variant?: 'default' | 'glass' | 'bordered' | 'elevated' | 'none';
-    padding?: 'none' | 'sm' | 'md' | 'lg';
-    hover?: boolean;
-    as?: 'div' | 'section' | 'article' | 'aside';
-    class?: string;
-    'aria-label'?: string;
-    'aria-labelledby'?: string;
+  id?: string;
+  variant?: 'default' | 'glass' | 'bordered' | 'elevated' | 'none';
+  padding?: 'none' | 'sm' | 'md' | 'lg';
+  hover?: boolean;
+  as?: 'div' | 'section' | 'article' | 'aside';
+  class?: string;
+  'aria-label'?: string;
+  'aria-labelledby'?: string;
 }
 
 const {
-    id,
-    variant = 'default' as const,
-    padding = 'md' as const,
-    hover = false,
-    as: elementType = 'div' as const,
-    class: className,
-    ...ariaProps
+  id,
+  variant = 'default' as const,
+  padding = 'md' as const,
+  hover = false,
+  as: elementType = 'div' as const,
+  class: className,
+  ...ariaProps
 } = Astro.props;
 
 const Element: 'div' | 'section' | 'article' | 'aside' = elementType;
@@ -30,48 +30,62 @@ const baseStyles = 'rounded-xl transition-all';
 
 // Variant styles
 const variantStyles = {
-    default: 'bg-bg-secondary border border-border-subtle',
-    glass: 'glass',
-    bordered: 'bg-bg-primary border-2 border-border-default',
-    elevated: 'bg-bg-secondary shadow-lg shadow-symphony-primary/5',
-    none: '',
+  default: 'bg-bg-secondary border border-border-subtle',
+  glass: 'glass',
+  bordered: 'bg-bg-primary border-2 border-border-default',
+  elevated: 'bg-bg-secondary shadow-lg shadow-symphony-primary/5',
+  none: '',
 };
 
 // Padding styles
 const paddingStyles = {
-    none: '',
-    sm: 'p-4',
-    md: 'p-6',
-    lg: 'p-8',
+  none: '',
+  sm: 'p-4',
+  md: 'p-6',
+  lg: 'p-8',
 };
 
 // Hover styles
-const hoverStyles = hover ? 'hover:scale-105 hover:shadow-xl hover:shadow-symphony-primary/10 cursor-pointer' : '';
+const hoverStyles = hover
+  ? 'hover:scale-105 hover:shadow-xl hover:shadow-symphony-primary/10 cursor-pointer'
+  : '';
 
 const classes = clsx(
-    variant !== 'none' && baseStyles,
-    // @ts-ignore
-    variantStyles[variant],
-    // @ts-ignore
-    paddingStyles[padding],
-    variant !== 'none' && hoverStyles,
-    className
+  variant !== 'none' && baseStyles,
+  // @ts-ignore
+  variantStyles[variant],
+  // @ts-ignore
+  paddingStyles[padding],
+  variant !== 'none' && hoverStyles,
+  className,
 );
 ---
 
-{Element === 'div' &&
-<div id={id} class={classes} {...ariaProps}>
-    <slot/>
-</div>}
-{Element === 'section' &&
-<section id={id} class={classes} {...ariaProps}>
-    <slot/>
-</section>}
-{Element === 'article' &&
-<article id={id} class={classes} {...ariaProps}>
-    <slot/>
-</article>}
-{Element === 'aside' &&
-<aside id={id} class={classes} {...ariaProps}>
-    <slot/>
-</aside>}
+{
+  Element === 'div' && (
+    <div id={id} class={classes} {...ariaProps}>
+      <slot />
+    </div>
+  )
+}
+{
+  Element === 'section' && (
+    <section id={id} class={classes} {...ariaProps}>
+      <slot />
+    </section>
+  )
+}
+{
+  Element === 'article' && (
+    <article id={id} class={classes} {...ariaProps}>
+      <slot />
+    </article>
+  )
+}
+{
+  Element === 'aside' && (
+    <aside id={id} class={classes} {...ariaProps}>
+      <slot />
+    </aside>
+  )
+}

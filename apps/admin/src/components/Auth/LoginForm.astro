@@ -1,11 +1,11 @@
 ---
 /**
  * Login Form Component
- * 
+ *
  * NOTE: This component uses raw fetch() for form submission.
  * This is intentional to handle form submission with proper error handling
  * and redirect logic without importing the full API client in the component.
- * 
+ *
  * Audit Exception: Documented in tests/audit/raw-fetch-detection.test.ts
  */
 import { Button } from '../../ui';
@@ -47,11 +47,8 @@ import GoogleButton from './GoogleButton.astro';
   </AuthForm>
 
   <SocialDivider />
-  
-  <GoogleButton 
-    id="google-login" 
-    text="Sign in with Google"
-  />
+
+  <GoogleButton id="google-login" text="Sign in with Google" />
 </AuthCard>
 
 <script>
@@ -59,8 +56,12 @@ import GoogleButton from './GoogleButton.astro';
 
   const form = document.getElementById('login-form') as HTMLFormElement;
   const errorDiv = document.getElementById('error-message') as HTMLDivElement;
-  const googleBtn = document.getElementById('google-login') as HTMLButtonElement;
-  const submitBtn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+  const googleBtn = document.getElementById(
+    'google-login',
+  ) as HTMLButtonElement;
+  const submitBtn = form.querySelector(
+    'button[type="submit"]',
+  ) as HTMLButtonElement;
 
   function showError(message: string) {
     errorDiv.classList.remove('hidden');
@@ -96,10 +97,10 @@ import GoogleButton from './GoogleButton.astro';
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ 
-          email, 
+        body: JSON.stringify({
+          email,
           password,
-          redirectTo: decodeURIComponent(redirectTo)
+          redirectTo: decodeURIComponent(redirectTo),
         }),
       });
 
@@ -111,7 +112,6 @@ import GoogleButton from './GoogleButton.astro';
 
       // Redirect to dashboard or intended page
       window.location.href = result.redirectTo || '/dashboard';
-      
     } catch (error: any) {
       showError(error.message || 'An error occurred during login');
       setLoading(false);
@@ -121,16 +121,15 @@ import GoogleButton from './GoogleButton.astro';
   googleBtn.addEventListener('click', async () => {
     try {
       setLoading(true);
-      
+
       const urlParams = new URLSearchParams(window.location.search);
       const redirectTo = urlParams.get('redirect') || '/dashboard';
-      
+
       const { error } = await signInWithOAuth('google', {
-        redirectTo: `${window.location.origin}/auth/callback?redirect=${encodeURIComponent(redirectTo)}`
+        redirectTo: `${window.location.origin}/auth/callback?redirect=${encodeURIComponent(redirectTo)}`,
       });
 
       if (error) throw error;
-      
     } catch (error: any) {
       showError(error.message || 'An error occurred with Google login');
       setLoading(false);

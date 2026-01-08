@@ -3,6 +3,7 @@
 ## Features Inspired by picoModal
 
 ### ✅ Core Features
+
 - **Observable Pattern**: Lifecycle events (beforeShow, afterShow, beforeClose, afterClose)
 - **Focus Management**: Automatic focus trap and restoration
 - **Tab Trapping**: Keyboard navigation loops within modal
@@ -19,9 +20,7 @@
 import { Modal, Button } from '../ui';
 ---
 
-<Button onclick="openModal('basic-modal')">
-  Open Modal
-</Button>
+<Button onclick="openModal('basic-modal')"> Open Modal </Button>
 
 <Modal id="basic-modal" title="Basic Modal">
   <p>This is a basic modal with all default settings.</p>
@@ -29,9 +28,7 @@ import { Modal, Button } from '../ui';
     <Button variant="ghost" onclick="closeModal('basic-modal')">
       Cancel
     </Button>
-    <Button variant="primary">
-      Confirm
-    </Button>
+    <Button variant="primary"> Confirm </Button>
   </div>
 </Modal>
 ```
@@ -41,7 +38,7 @@ import { Modal, Button } from '../ui';
 ### Disable Features
 
 ```astro
-<Modal 
+<Modal
   id="custom-modal"
   title="Custom Modal"
   closeOnBackdrop={false}
@@ -95,7 +92,7 @@ Access modal instance and hook into lifecycle events:
 <script>
   // Get modal instance
   const modal = getModalInstance('lifecycle-modal');
-  
+
   if (modal) {
     // Before show event
     modal.beforeShow.watch((detail) => {
@@ -103,20 +100,20 @@ Access modal instance and hook into lifecycle events:
       // Return false to prevent modal from opening
       // return false;
     });
-    
+
     // After show event
     modal.afterShow.watch((detail) => {
       console.log('After show:', detail);
       console.log('Trigger:', detail.trigger); // 'api', 'manual', etc.
     });
-    
+
     // Before close event
     modal.beforeClose.watch((detail) => {
       console.log('Before close:', detail);
       // Return false to prevent modal from closing
       // return confirm('Are you sure you want to close?');
     });
-    
+
     // After close event
     modal.afterClose.watch((detail) => {
       console.log('After close:', detail);
@@ -132,22 +129,22 @@ Access modal instance and hook into lifecycle events:
 <script>
   // Open modal
   openModal('my-modal');
-  
+
   // Close modal
   closeModal('my-modal');
-  
+
   // Get instance for advanced control
   const modal = getModalInstance('my-modal');
-  
+
   if (modal) {
     // Check if visible
     if (modal.isVisible()) {
       console.log('Modal is open');
     }
-    
+
     // Force close (bypasses beforeClose event)
     modal.forceClose();
-    
+
     // Open with trigger tracking
     modal.show('custom-trigger');
   }
@@ -165,9 +162,7 @@ Access modal instance and hook into lifecycle events:
     <Button variant="ghost" onclick="closeModal('confirm-modal')">
       Cancel
     </Button>
-    <Button variant="danger" onclick="handleDelete()">
-      Delete
-    </Button>
+    <Button variant="danger" onclick="handleDelete()"> Delete </Button>
   </div>
 </Modal>
 
@@ -189,33 +184,31 @@ Access modal instance and hook into lifecycle events:
       <Label for="item-name">Name</Label>
       <Input id="item-name" name="name" required />
     </div>
-    
+
     <div>
       <Label for="item-description">Description</Label>
       <Textarea id="item-description" name="description" rows={3} />
     </div>
-    
+
     <div class="flex justify-end gap-2 pt-4">
       <Button type="button" variant="ghost" onclick="closeModal('form-modal')">
         Cancel
       </Button>
-      <Button type="submit" variant="primary">
-        Create
-      </Button>
+      <Button type="submit" variant="primary"> Create </Button>
     </div>
   </form>
 </Modal>
 
 <script>
   import { toast } from '../lib/toast';
-  
+
   document.getElementById('item-form')?.addEventListener('submit', (e) => {
     e.preventDefault();
     const formData = new FormData(e.target as HTMLFormElement);
-    
+
     // Process form data
     console.log('Form data:', Object.fromEntries(formData));
-    
+
     closeModal('form-modal');
     toast.success('Item created successfully!');
   });
@@ -232,30 +225,30 @@ Access modal instance and hook into lifecycle events:
       <Button type="button" variant="ghost" onclick="closeModal('edit-modal')">
         Cancel
       </Button>
-      <Button type="submit" variant="primary">
-        Save
-      </Button>
+      <Button type="submit" variant="primary"> Save </Button>
     </div>
   </form>
 </Modal>
 
 <script>
   let hasUnsavedChanges = false;
-  
+
   document.getElementById('edit-input')?.addEventListener('input', () => {
     hasUnsavedChanges = true;
   });
-  
+
   const modal = getModalInstance('edit-modal');
   if (modal) {
     modal.beforeClose.watch(() => {
       if (hasUnsavedChanges) {
-        return confirm('You have unsaved changes. Are you sure you want to close?');
+        return confirm(
+          'You have unsaved changes. Are you sure you want to close?',
+        );
       }
       return true;
     });
   }
-  
+
   document.getElementById('edit-form')?.addEventListener('submit', (e) => {
     e.preventDefault();
     hasUnsavedChanges = false;
@@ -267,7 +260,7 @@ Access modal instance and hook into lifecycle events:
 ## Custom ARIA Labels
 
 ```astro
-<Modal 
+<Modal
   id="custom-aria-modal"
   aria-labelledby="custom-title"
   aria-describedby="custom-description"
@@ -285,18 +278,18 @@ Access modal instance and hook into lifecycle events:
 
 ### Props
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `id` | `string` | required | Unique modal identifier |
-| `title` | `string` | `undefined` | Modal title (optional) |
-| `size` | `'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` | `'md'` | Modal size |
-| `closeOnBackdrop` | `boolean` | `true` | Close when clicking backdrop |
-| `closeOnEscape` | `boolean` | `true` | Close when pressing Escape |
-| `closeButton` | `boolean` | `true` | Show close button |
-| `focusTrap` | `boolean` | `true` | Enable focus trapping |
-| `bodyOverflow` | `boolean` | `true` | Manage body overflow |
-| `aria-labelledby` | `string` | auto | Custom ARIA label reference |
-| `aria-describedby` | `string` | auto | Custom ARIA description reference |
+| Prop               | Type                                     | Default     | Description                       |
+| ------------------ | ---------------------------------------- | ----------- | --------------------------------- |
+| `id`               | `string`                                 | required    | Unique modal identifier           |
+| `title`            | `string`                                 | `undefined` | Modal title (optional)            |
+| `size`             | `'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` | `'md'`      | Modal size                        |
+| `closeOnBackdrop`  | `boolean`                                | `true`      | Close when clicking backdrop      |
+| `closeOnEscape`    | `boolean`                                | `true`      | Close when pressing Escape        |
+| `closeButton`      | `boolean`                                | `true`      | Show close button                 |
+| `focusTrap`        | `boolean`                                | `true`      | Enable focus trapping             |
+| `bodyOverflow`     | `boolean`                                | `true`      | Manage body overflow              |
+| `aria-labelledby`  | `string`                                 | auto        | Custom ARIA label reference       |
+| `aria-describedby` | `string`                                 | auto        | Custom ARIA description reference |
 
 ### Global Functions
 

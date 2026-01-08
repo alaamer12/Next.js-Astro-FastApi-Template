@@ -50,11 +50,8 @@ import GoogleButton from './GoogleButton.astro';
   </AuthForm>
 
   <SocialDivider />
-  
-  <GoogleButton 
-    id="google-signup" 
-    text="Sign up with Google"
-  />
+
+  <GoogleButton id="google-signup" text="Sign up with Google" />
 </AuthCard>
 
 <script>
@@ -63,9 +60,15 @@ import GoogleButton from './GoogleButton.astro';
 
   const form = document.getElementById('signup-form') as HTMLFormElement;
   const errorDiv = document.getElementById('error-message') as HTMLDivElement;
-  const successDiv = document.getElementById('success-message') as HTMLDivElement;
-  const googleBtn = document.getElementById('google-signup') as HTMLButtonElement;
-  const submitBtn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+  const successDiv = document.getElementById(
+    'success-message',
+  ) as HTMLDivElement;
+  const googleBtn = document.getElementById(
+    'google-signup',
+  ) as HTMLButtonElement;
+  const submitBtn = form.querySelector(
+    'button[type="submit"]',
+  ) as HTMLButtonElement;
 
   function showError(message: string) {
     errorDiv.classList.remove('hidden');
@@ -105,7 +108,7 @@ import GoogleButton from './GoogleButton.astro';
       const result = await authAPI.signup({
         email,
         password,
-        confirm_password: confirmPassword
+        confirm_password: confirmPassword,
       });
 
       // Show success message
@@ -113,7 +116,10 @@ import GoogleButton from './GoogleButton.astro';
       form.reset();
 
       // Development logging
-      if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+      if (
+        window.location.hostname === 'localhost' ||
+        window.location.hostname === '127.0.0.1'
+      ) {
         console.group('🚀 DEV: Signup Success');
         console.log('📧 Email:', email);
         console.log('👤 User Data:', result.user);
@@ -134,12 +140,11 @@ import GoogleButton from './GoogleButton.astro';
       } catch (error) {
         console.error('Failed to wait for auth state:', error);
       }
-      
+
       // Redirect to dashboard after brief success display
       setTimeout(() => {
         window.location.href = '/dashboard';
       }, 1500);
-      
     } catch (error: any) {
       // Handle API client errors
       if (error instanceof ApiClientError) {
@@ -154,13 +159,12 @@ import GoogleButton from './GoogleButton.astro';
   googleBtn.addEventListener('click', async () => {
     try {
       setLoading(true);
-      
+
       const { error } = await signInWithOAuth('google', {
-        redirectTo: `${window.location.origin}/auth/callback`
+        redirectTo: `${window.location.origin}/auth/callback`,
       });
 
       if (error) throw error;
-      
     } catch (error: any) {
       showError(error.message || 'An error occurred with Google signup');
       setLoading(false);
@@ -169,7 +173,9 @@ import GoogleButton from './GoogleButton.astro';
 
   // Real-time password validation
   const passwordInput = document.getElementById('password') as HTMLInputElement;
-  const confirmPasswordInput = document.getElementById('confirm-password') as HTMLInputElement;
+  const confirmPasswordInput = document.getElementById(
+    'confirm-password',
+  ) as HTMLInputElement;
 
   function validatePasswords() {
     const password = passwordInput.value;

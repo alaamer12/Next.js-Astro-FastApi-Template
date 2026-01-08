@@ -1,9 +1,9 @@
 /**
  * Authentication utilities for Astro applications
  */
+import type { Session, User } from '@supabase/supabase-js';
 
-import type { User, Session } from '@supabase/supabase-js';
-import { createServerClient, createBrowserClient } from './client';
+import { createBrowserClient, createServerClient } from './client';
 
 /**
  * Get current user session on the server
@@ -14,15 +14,18 @@ export async function getServerSession(): Promise<{
   session: Session | null;
 }> {
   const supabase = createServerClient();
-  
+
   try {
-    const { data: { session }, error } = await supabase.auth.getSession();
-    
+    const {
+      data: { session },
+      error,
+    } = await supabase.auth.getSession();
+
     if (error) {
       console.error('Error getting session:', error);
       return { user: null, session: null };
     }
-    
+
     return {
       user: session?.user || null,
       session,
@@ -39,16 +42,16 @@ export async function getServerSession(): Promise<{
  */
 export async function signInWithPassword(email: string, password: string) {
   const supabase = createBrowserClient();
-  
+
   const { data, error } = await supabase.auth.signInWithPassword({
     email,
     password,
   });
-  
+
   if (error) {
     throw error;
   }
-  
+
   return data;
 }
 
@@ -58,16 +61,16 @@ export async function signInWithPassword(email: string, password: string) {
  */
 export async function signUpWithPassword(email: string, password: string) {
   const supabase = createBrowserClient();
-  
+
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
   });
-  
+
   if (error) {
     throw error;
   }
-  
+
   return data;
 }
 
@@ -77,9 +80,9 @@ export async function signUpWithPassword(email: string, password: string) {
  */
 export async function signOut() {
   const supabase = createBrowserClient();
-  
+
   const { error } = await supabase.auth.signOut();
-  
+
   if (error) {
     throw error;
   }
@@ -91,15 +94,15 @@ export async function signOut() {
  */
 export async function resetPassword(email: string, redirectTo?: string) {
   const supabase = createBrowserClient();
-  
+
   const { data, error } = await supabase.auth.resetPasswordForEmail(email, {
     redirectTo,
   });
-  
+
   if (error) {
     throw error;
   }
-  
+
   return data;
 }
 
@@ -107,8 +110,10 @@ export async function resetPassword(email: string, redirectTo?: string) {
  * Listen to auth state changes
  * Use this on the client side
  */
-export function onAuthStateChange(callback: (event: string, session: Session | null) => void) {
+export function onAuthStateChange(
+  callback: (event: string, session: Session | null) => void,
+) {
   const supabase = createBrowserClient();
-  
+
   return supabase.auth.onAuthStateChange(callback);
 }

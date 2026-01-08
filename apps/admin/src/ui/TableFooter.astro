@@ -1,31 +1,26 @@
 ---
-import {clsx} from 'clsx';
-import type {HTMLAttributes} from 'astro/types';
+import { clsx } from 'clsx';
+import type { HTMLAttributes } from 'astro/types';
 
 export interface Props extends HTMLAttributes<'tfoot'> {
-	id?: string;
-	variant?: 'default' | 'none';
-	class?: string;
+  id?: string;
+  variant?: 'default' | 'none';
+  class?: string;
 }
 
-const {
-	id,
-	variant = 'default',
-	class: className,
-	...restProps
-} = Astro.props;
+const { id, variant = 'default', class: className, ...restProps } = Astro.props;
 
 const classes = clsx(
-	variant !== 'none' && [
-		'bg-bg-secondary',
-		'border-t',
-		'border-border-default',
-		'font-medium',
-	],
-	className
+  variant !== 'none' && [
+    'bg-bg-secondary',
+    'border-t',
+    'border-border-default',
+    'font-medium',
+  ],
+  className,
 );
 ---
 
 <tfoot id={id} class={classes} {...restProps}>
-	<slot />
+  <slot />
 </tfoot>

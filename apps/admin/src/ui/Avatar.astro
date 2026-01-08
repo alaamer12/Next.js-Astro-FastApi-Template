@@ -1,49 +1,58 @@
 ---
-import {clsx} from 'clsx';
-import type {HTMLAttributes} from 'astro/types';
+import { clsx } from 'clsx';
+import type { HTMLAttributes } from 'astro/types';
 import Image from './Image.astro';
 
 export interface Props extends Omit<HTMLAttributes<'div'>, 'size' | 'loading'> {
-    id?: string;
-    src?: string;
-    alt: string;
-    size?: 'sm' | 'md' | 'lg' | 'xl';
-    variant?: 'default' | 'none';
-    fallback?: string;
-    class?: string;
-    loading?: 'lazy' | 'eager';
+  id?: string;
+  src?: string;
+  alt: string;
+  size?: 'sm' | 'md' | 'lg' | 'xl';
+  variant?: 'default' | 'none';
+  fallback?: string;
+  class?: string;
+  loading?: 'lazy' | 'eager';
 }
 
 const {
-    id,
-    src,
-    alt,
-    size = 'md',
-    variant = 'default',
-    fallback,
-    class: className,
-    loading = 'eager',
+  id,
+  src,
+  alt,
+  size = 'md',
+  variant = 'default',
+  fallback,
+  class: className,
+  loading = 'eager',
 } = Astro.props;
 
 const sizeStyles = {
-    sm: 'h-8 w-8 text-xs',
-    md: 'h-10 w-10 text-sm',
-    lg: 'h-12 w-12 text-base',
-    xl: 'h-16 w-16 text-lg',
+  sm: 'h-8 w-8 text-xs',
+  md: 'h-10 w-10 text-sm',
+  lg: 'h-12 w-12 text-base',
+  xl: 'h-16 w-16 text-lg',
 };
 
 const classes = clsx(
-    variant !== 'none' && 'relative inline-flex items-center justify-center rounded-full overflow-hidden',
-    variant !== 'none' && 'bg-bg-tertiary text-text-primary font-medium',
-    variant !== 'none' && sizeStyles[size],
-    className
+  variant !== 'none' &&
+    'relative inline-flex items-center justify-center overflow-hidden rounded-full',
+  variant !== 'none' && 'bg-bg-tertiary text-text-primary font-medium',
+  variant !== 'none' && sizeStyles[size],
+  className,
 );
 ---
 
 <div id={id} class={classes} data-avatar>
-    {src ? (
-            <Image src={src} alt={alt} loading={loading} decoding="async" class="h-full w-full object-cover"/>
+  {
+    src ? (
+      <Image
+        src={src}
+        alt={alt}
+        loading={loading}
+        decoding="async"
+        class="h-full w-full object-cover"
+      />
     ) : (
-            <span aria-label={alt}>{fallback || alt.charAt(0).toUpperCase()}</span>
-    )}
+      <span aria-label={alt}>{fallback || alt.charAt(0).toUpperCase()}</span>
+    )
+  }
 </div>

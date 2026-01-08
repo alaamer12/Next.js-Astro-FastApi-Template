@@ -29,35 +29,25 @@ import Button from '../ui/Button.astro';
 ---
 
 <!-- Primary button -->
-<Button variant="primary" size="md">
-  Click me
-</Button>
+<Button variant="primary" size="md"> Click me </Button>
 
 <!-- Button with icon -->
-<Button variant="primary" icon="add" iconPosition="left">
-  Add Item
-</Button>
+<Button variant="primary" icon="add" iconPosition="left"> Add Item </Button>
 
 <!-- Icon-only button (replaces IconButton) -->
 <Button icon="settings" iconOnly aria-label="Settings" variant="ghost" />
 
 <!-- Rounded button -->
-<Button variant="primary" rounded>
-  Rounded Button
-</Button>
+<Button variant="primary" rounded> Rounded Button </Button>
 
 <!-- Link as button -->
-<Button href="/download" variant="secondary">
-  Download
-</Button>
+<Button href="/download" variant="secondary"> Download </Button>
 
 <!-- Icon component -->
-<Button icon="star" variant="primary">
-  Favorite
-</Button>
+<Button icon="star" variant="primary"> Favorite </Button>
 
 <!-- Icon component with IconProps -->
-<Button 
+<Button
   icon={{ name: 'mdi:github', size: 'md', variant: 'primary' }}
   variant="outline"
 >
@@ -65,9 +55,7 @@ import Button from '../ui/Button.astro';
 </Button>
 
 <!-- Unstyled button -->
-<Button variant="none" class="custom-styles">
-  Custom Styled
-</Button>
+<Button variant="none" class="custom-styles"> Custom Styled </Button>
 ```
 
 **Props:**
@@ -95,9 +83,9 @@ import Label from '../ui/Label.astro';
 ---
 
 <Label for="email" required>Email</Label>
-<Input 
-  type="email" 
-  id="email" 
+<Input
+  type="email"
+  id="email"
   name="email"
   placeholder="you@example.com"
   required
@@ -145,9 +133,7 @@ Accessible label for form inputs.
 import Label from '../ui/Label.astro';
 ---
 
-<Label for="username" required size="md">
-  Username
-</Label>
+<Label for="username" required size="md"> Username </Label>
 ```
 
 **Props:**
@@ -194,6 +180,7 @@ import Icon from '../ui/Icon.astro';
 - `class`: string (additional classes)
 
 **Supported Icon Sets:**
+
 - Material Design Icons (`mdi:*`)
 - Heroicons (`heroicons:*`)
 - Lucide Icons (`lucide:*`)
@@ -219,10 +206,10 @@ import Image from '../ui/Image.astro';
 <Image src="/icon.svg" alt="Icon" width={24} height={24} />
 
 <!-- Above-the-fold image (use priority for LCP optimization) -->
-<Image 
-  src="/hero.jpg" 
-  alt="Hero" 
-  width={1200} 
+<Image
+  src="/hero.jpg"
+  alt="Hero"
+  width={1200}
   height={600}
   rounded="lg"
   aspectRatio="16/9"
@@ -231,10 +218,10 @@ import Image from '../ui/Image.astro';
 />
 
 <!-- Below-the-fold image (explicit lazy loading) -->
-<Image 
-  src="/footer-logo.png" 
-  alt="Footer Logo" 
-  width={200} 
+<Image
+  src="/footer-logo.png"
+  alt="Footer Logo"
+  width={200}
   height={100}
   loading="lazy"
 />
@@ -271,14 +258,10 @@ Small status or category indicator.
 import Badge from '../ui/Badge.astro';
 ---
 
-<Badge variant="primary" size="md">
-  POPULAR
-</Badge>
+<Badge variant="primary" size="md"> POPULAR </Badge>
 
 <!-- Unstyled badge -->
-<Badge variant="none" class="custom-badge">
-  Custom
-</Badge>
+<Badge variant="none" class="custom-badge"> Custom </Badge>
 ```
 
 **Props:**
@@ -316,9 +299,7 @@ Semantic heading with gradient support.
 import Heading from '../ui/Heading.astro';
 ---
 
-<Heading level={1} size="3xl" gradient>
-  Symphony IDE
-</Heading>
+<Heading level={1} size="3xl" gradient> Symphony IDE </Heading>
 ```
 
 **Props:**
@@ -337,9 +318,7 @@ Flexible text component with variants.
 import Text from '../ui/Text.astro';
 ---
 
-<Text variant="secondary" size="lg" weight="medium">
-  Description text
-</Text>
+<Text variant="secondary" size="lg" weight="medium"> Description text </Text>
 ```
 
 **Props:**
@@ -364,7 +343,7 @@ import { SChart } from '../ui';
   type="line"
   data={{
     labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
-    series: [[12, 9, 7, 8, 5]]
+    series: [[12, 9, 7, 8, 5]],
   }}
   variant="default"
   aria-label="Weekly activity chart"
@@ -375,7 +354,7 @@ import { SChart } from '../ui';
   type="bar"
   data={{
     labels: ['Q1', 'Q2', 'Q3', 'Q4'],
-    series: [[800, 1200, 1400, 1300]]
+    series: [[800, 1200, 1400, 1300]],
   }}
   variant="bordered"
 />
@@ -385,7 +364,7 @@ import { SChart } from '../ui';
   type="pie"
   data={{
     labels: ['Chrome', 'Firefox', 'Safari'],
-    series: [45, 30, 25]
+    series: [45, 30, 25],
   }}
 />
 
@@ -394,7 +373,7 @@ import { SChart } from '../ui';
   type="donut"
   data={{
     labels: ['Desktop', 'Mobile', 'Tablet'],
-    series: [60, 30, 10]
+    series: [60, 30, 10],
   }}
 />
 ```
@@ -409,6 +388,7 @@ import { SChart } from '../ui';
 - ARIA attributes: `aria-label`
 
 **Features:**
+
 - ✅ Static rendering (no hydration)
 - ✅ Automatic animations
 - ✅ Design system colors
@@ -421,15 +401,20 @@ Responsive, accessible table component with composable parts. See [Table.example
 
 ```astro
 ---
-import { 
-  Table, TableHead, TableBody, TableRow, 
-  TableHeader, TableCell, TableCaption 
+import {
+  Table,
+  TableHead,
+  TableBody,
+  TableRow,
+  TableHeader,
+  TableCell,
+  TableCaption,
 } from '../ui';
 ---
 
 <Table variant="striped" size="md" hoverable>
   <TableCaption>User Activity Report</TableCaption>
-  
+
   <TableHead>
     <TableRow>
       <TableHeader sortable>Name</TableHeader>
@@ -437,7 +422,7 @@ import {
       <TableHeader sortable align="right">Score</TableHeader>
     </TableRow>
   </TableHead>
-  
+
   <TableBody>
     <TableRow>
       <TableCell>John Doe</TableCell>
@@ -465,6 +450,7 @@ import {
 - `align`: 'left' | 'center' | 'right'
 
 **Features:**
+
 - ✅ Composable parts (Head, Body, Row, Header, Cell, Footer, Caption)
 - ✅ Sortable columns with events
 - ✅ Multiple variants and sizes
@@ -485,6 +471,7 @@ All UI components now support `variant="none"` for unstyled, semantic HTML outpu
 ```
 
 **Benefits:**
+
 - ✅ Semantic HTML preserved
 - ✅ ARIA attributes maintained
 - ✅ Accessibility intact
@@ -512,12 +499,18 @@ import { Button, Card, Heading, Text, Badge, Icon } from '../ui';
     </div>
     <Badge variant="primary">NEW</Badge>
   </div>
-  
+
   <Text variant="secondary" size="base" class="mb-6">
     Feature description goes here
   </Text>
-  
-  <Button variant="primary" size="md" icon="arrow-forward" iconPosition="right" href="/learn-more">
+
+  <Button
+    variant="primary"
+    size="md"
+    icon="arrow-forward"
+    iconPosition="right"
+    href="/learn-more"
+  >
     Learn More
   </Button>
 </Card>
@@ -540,7 +533,10 @@ All components accept a `class` prop for additional Tailwind classes:
 For complete control, use `variant="none"` and apply all styling via `class`:
 
 ```astro
-<Button variant="none" class="px-6 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600">
+<Button
+  variant="none"
+  class="px-6 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600"
+>
   Fully custom button
 </Button>
 ```
@@ -561,24 +557,26 @@ All components follow WCAG 2.1 guidelines:
 ### Setup
 
 1. **Install dependencies:**
+
 ```bash
 bun add astro-icon
 bun add -D @iconify-json/mdi @iconify-json/heroicons @iconify-json/lucide @iconify-json/tabler
 ```
 
 2. **Configure in `astro.config.mjs`:**
+
 ```js
 import icon from 'astro-icon';
 
 export default defineConfig({
   integrations: [
     icon({
-      iconDir: "src/icons",
+      iconDir: 'src/icons',
       include: {
-        mdi: ["*"],
-        heroicons: ["*"],
-        lucide: ["*"],
-        tabler: ["*"],
+        mdi: ['*'],
+        heroicons: ['*'],
+        lucide: ['*'],
+        tabler: ['*'],
       },
     }),
   ],
@@ -586,6 +584,7 @@ export default defineConfig({
 ```
 
 3. **Use icons:**
+
 ```astro
 <!-- Iconify icons -->
 <Icon name="mdi:home" />

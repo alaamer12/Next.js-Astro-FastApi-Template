@@ -1,26 +1,26 @@
 ---
-import {clsx} from 'clsx';
-import type {HTMLAttributes} from 'astro/types';
+import { clsx } from 'clsx';
+import type { HTMLAttributes } from 'astro/types';
 
 export interface Props extends Omit<HTMLAttributes<'div'>, 'size'> {
-	id?: string;
-	variant?: 'default' | 'bordered' | 'striped' | 'minimal';
-	size?: 'sm' | 'md' | 'lg';
-	hoverable?: boolean;
-	responsive?: boolean;
-	class?: string;
-	'aria-label'?: string;
-	'aria-describedby'?: string;
+  id?: string;
+  variant?: 'default' | 'bordered' | 'striped' | 'minimal';
+  size?: 'sm' | 'md' | 'lg';
+  hoverable?: boolean;
+  responsive?: boolean;
+  class?: string;
+  'aria-label'?: string;
+  'aria-describedby'?: string;
 }
 
 const {
-	id,
-	variant = 'default',
-	size = 'md',
-	hoverable = false,
-	responsive = true,
-	class: className,
-	...ariaProps
+  id,
+  variant = 'default',
+  size = 'md',
+  hoverable = false,
+  responsive = true,
+  class: className,
+  ...ariaProps
 } = Astro.props;
 
 // Base styles
@@ -28,75 +28,75 @@ const baseStyles = 'w-full border-collapse';
 
 // Variant styles
 const variantStyles = {
-	default: 'border border-border-subtle rounded-xl overflow-hidden',
-	bordered: 'border-2 border-border-default rounded-xl overflow-hidden',
-	striped: 'border border-border-subtle rounded-xl overflow-hidden',
-	minimal: '',
+  default: 'border border-border-subtle rounded-xl overflow-hidden',
+  bordered: 'border-2 border-border-default rounded-xl overflow-hidden',
+  striped: 'border border-border-subtle rounded-xl overflow-hidden',
+  minimal: '',
 };
 
 // Size styles
 const sizeStyles = {
-	sm: '[&_th]:px-3 [&_th]:py-2 [&_td]:px-3 [&_td]:py-2 [&_th]:text-xs [&_td]:text-xs',
-	md: '[&_th]:px-4 [&_th]:py-3 [&_td]:px-4 [&_td]:py-3 [&_th]:text-sm [&_td]:text-sm',
-	lg: '[&_th]:px-6 [&_th]:py-4 [&_td]:px-6 [&_td]:py-4 [&_th]:text-base [&_td]:text-base',
+  sm: '[&_th]:px-3 [&_th]:py-2 [&_td]:px-3 [&_td]:py-2 [&_th]:text-xs [&_td]:text-xs',
+  md: '[&_th]:px-4 [&_th]:py-3 [&_td]:px-4 [&_td]:py-3 [&_th]:text-sm [&_td]:text-sm',
+  lg: '[&_th]:px-6 [&_th]:py-4 [&_td]:px-6 [&_td]:py-4 [&_th]:text-base [&_td]:text-base',
 };
 
 // Hoverable styles
 const hoverStyles = hoverable
-	? '[&_tbody_tr]:transition-colors [&_tbody_tr]:duration-200 [&_tbody_tr:hover]:bg-bg-tertiary [&_tbody_tr]:cursor-pointer'
-	: '';
+  ? '[&_tbody_tr]:transition-colors [&_tbody_tr]:duration-200 [&_tbody_tr:hover]:bg-bg-tertiary [&_tbody_tr]:cursor-pointer'
+  : '';
 
 // Striped styles
 const stripedStyles =
-	variant === 'striped' ? '[&_tbody_tr:nth-child(even)]:bg-bg-secondary' : '';
+  variant === 'striped' ? '[&_tbody_tr:nth-child(even)]:bg-bg-secondary' : '';
 
 const containerClasses = clsx(
-	responsive && 'overflow-x-auto',
-	variant !== 'minimal' && 'rounded-xl',
-	className
+  responsive && 'overflow-x-auto',
+  variant !== 'minimal' && 'rounded-xl',
+  className,
 );
 
 const tableClasses = clsx(
-	baseStyles,
-	sizeStyles[size],
-	hoverStyles,
-	stripedStyles,
-	'[&_thead]:bg-bg-secondary',
-	'[&_thead_th]:text-left',
-	'[&_thead_th]:font-semibold',
-	'[&_thead_th]:text-text-primary',
-	'[&_thead_th]:border-b',
-	'[&_thead_th]:border-border-default',
-	'[&_tbody_td]:text-text-secondary',
-	'[&_tbody_td]:border-b',
-	'[&_tbody_td]:border-border-subtle',
-	'[&_tbody_tr:last-child_td]:border-b-0'
+  baseStyles,
+  sizeStyles[size],
+  hoverStyles,
+  stripedStyles,
+  '[&_thead]:bg-bg-secondary',
+  '[&_thead_th]:text-left',
+  '[&_thead_th]:font-semibold',
+  '[&_thead_th]:text-text-primary',
+  '[&_thead_th]:border-b',
+  '[&_thead_th]:border-border-default',
+  '[&_tbody_td]:text-text-secondary',
+  '[&_tbody_td]:border-b',
+  '[&_tbody_td]:border-border-subtle',
+  '[&_tbody_tr:last-child_td]:border-b-0',
 );
 ---
 
 <div class={containerClasses}>
-	<div class={variantStyles[variant]}>
-		<table id={id} class={tableClasses} {...ariaProps}>
-			<slot />
-		</table>
-	</div>
+  <div class={variantStyles[variant]}>
+    <table id={id} class={tableClasses} {...ariaProps}>
+      <slot />
+    </table>
+  </div>
 </div>
 
 <style>
-	/* Ensure table is responsive */
-	table {
-		min-width: 100%;
-		table-layout: auto;
-	}
+  /* Ensure table is responsive */
+  table {
+    min-width: 100%;
+    table-layout: auto;
+  }
 
-	/* Smooth transitions */
-	tbody tr {
-		transition: background-color 0.2s ease;
-	}
+  /* Smooth transitions */
+  tbody tr {
+    transition: background-color 0.2s ease;
+  }
 
-	/* Focus styles for accessibility */
-	tbody tr:focus-within {
-		outline: 2px solid hsl(var(--symphony-primary));
-		outline-offset: -2px;
-	}
+  /* Focus styles for accessibility */
+  tbody tr:focus-within {
+    outline: 2px solid hsl(var(--symphony-primary));
+    outline-offset: -2px;
+  }
 </style>

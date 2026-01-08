@@ -17,12 +17,12 @@ declare namespace App {
 /// <reference path="./types/auth.ts" />
 
 interface ImportMetaEnv {
-    // Note: Supabase configuration is now managed by @kit/shared package
-    // No need to define Supabase environment variables here
+  // Note: Supabase configuration is now managed by @kit/shared package
+  // No need to define Supabase environment variables here
 }
 
 interface ImportMeta {
-    readonly env: ImportMetaEnv;
+  readonly env: ImportMetaEnv;
 }
 
 // Global window extensions for auth

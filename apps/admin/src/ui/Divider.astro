@@ -1,6 +1,6 @@
 ---
 import { clsx } from 'clsx';
-import type {HTMLAttributes} from 'astro/types';
+import type { HTMLAttributes } from 'astro/types';
 
 export interface Props extends HTMLAttributes<'div'> {
   orientation?: 'horizontal' | 'vertical';
@@ -39,10 +39,11 @@ const spacingClasses = {
 };
 
 const classes = clsx(
-  variant !== 'none' && (orientation === 'horizontal' ? 'w-full h-px' : 'h-full w-px'),
+  variant !== 'none' &&
+    (orientation === 'horizontal' ? 'h-px w-full' : 'h-full w-px'),
   variantClasses[variant],
   variant !== 'none' && spacingClasses[orientation][spacing],
-  className
+  className,
 );
 ---
 

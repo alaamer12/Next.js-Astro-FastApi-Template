@@ -1,26 +1,21 @@
 ---
-import {clsx} from 'clsx';
-import type {HTMLAttributes} from 'astro/types';
+import { clsx } from 'clsx';
+import type { HTMLAttributes } from 'astro/types';
 
 export interface Props extends HTMLAttributes<'tr'> {
-	id?: string;
-	variant?: 'default' | 'none';
-	class?: string;
+  id?: string;
+  variant?: 'default' | 'none';
+  class?: string;
 }
 
-const {
-	id,
-	variant = 'default',
-	class: className,
-	...restProps
-} = Astro.props;
+const { id, variant = 'default', class: className, ...restProps } = Astro.props;
 
 const classes = clsx(
-	variant !== 'none' && 'border-b border-border-subtle last:border-b-0',
-	className
+  variant !== 'none' && 'border-border-subtle border-b last:border-b-0',
+  className,
 );
 ---
 
 <tr id={id} class={classes} {...restProps}>
-	<slot />
+  <slot />
 </tr>

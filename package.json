@@ -32,16 +32,19 @@
     "format:fix": "turbo format --cache-dir=.turbo --continue -- --write --cache --cache-location='node_modules/.cache/.prettiercache' --ignore-path='../../.gitignore'",
     "typecheck": "turbo typecheck --cache-dir=.turbo",
     "test": "turbo test --cache-dir=.turbo",
-    "syncpack:list": "pnpm dlx syncpack list-mismatches",
-    "syncpack:fix": "pnpm dlx syncpack fix-mismatches"
+    "sp:list": "bunx syncpack list-mismatches",
+    "sp:fix": "bunx syncpack fix-mismatches"
   },
   "prettier": "@kit/prettier-config",
   "devDependencies": {
     "@manypkg/cli": "^0.25.1",
+    "@trivago/prettier-plugin-sort-imports": "^6.0.2",
     "@turbo/gen": "^2.5.8",
     "cross-env": "^10.1.0",
     "prettier": "^3.6.2",
-    "turbo": "2.5.8",
+    "prettier-plugin-astro": "^0.14.1",
+    "prettier-plugin-tailwindcss": "^0.7.2",
+    "turbo": "2.7.3",
     "typescript": "^5.9.3"
   },
   "author": "SNDUK",

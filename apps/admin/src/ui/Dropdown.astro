@@ -1,12 +1,24 @@
 ---
 import { clsx } from 'clsx';
-import type {HTMLAttributes} from 'astro/types';
+import type { HTMLAttributes } from 'astro/types';
 import 'tippy.js/dist/tippy.css';
 
 export interface Props extends HTMLAttributes<'div'> {
   id?: string;
   trigger?: 'click' | 'hover' | 'focus';
-  placement?: 'top' | 'bottom' | 'left' | 'right' | 'top-start' | 'top-end' | 'bottom-start' | 'bottom-end' | 'left-start' | 'left-end' | 'right-start' | 'right-end';
+  placement?:
+    | 'top'
+    | 'bottom'
+    | 'left'
+    | 'right'
+    | 'top-start'
+    | 'top-end'
+    | 'bottom-start'
+    | 'bottom-end'
+    | 'left-start'
+    | 'left-end'
+    | 'right-start'
+    | 'right-end';
   offset?: [number, number];
   interactive?: boolean;
   arrow?: boolean;
@@ -32,21 +44,21 @@ const {
 const triggerClasses = clsx(
   'dropdown-trigger',
   'inline-flex items-center justify-center',
-  'focus:outline-none focus-visible:ring-2 focus-visible:ring-symphony-primary/50',
-  className
+  'focus-visible:ring-symphony-primary/50 focus:outline-none focus-visible:ring-2',
+  className,
 );
 
 const contentClasses = clsx(
   'dropdown-content',
-  'bg-bg-secondary border border-border-default rounded-lg shadow-lg',
-  'py-1 min-w-[12rem]',
+  'bg-bg-secondary border-border-default rounded-lg border shadow-lg',
+  'min-w-[12rem] py-1',
   'transform-gpu',
-  contentClass
+  contentClass,
 );
 ---
 
-<div 
-  class="dropdown-wrapper" 
+<div
+  class="dropdown-wrapper"
   data-dropdown-id={id}
   data-trigger={trigger}
   data-placement={placement}
@@ -75,7 +87,7 @@ const contentClasses = clsx(
   function initDropdowns() {
     // Find all dropdown wrappers
     const dropdowns = document.querySelectorAll('[data-dropdown-id]');
-    
+
     dropdowns.forEach((wrapper) => {
       const id = wrapper.getAttribute('data-dropdown-id');
       const trigger = wrapper.getAttribute('data-trigger') || 'click';
@@ -88,8 +100,10 @@ const contentClasses = clsx(
       const theme = wrapper.getAttribute('data-theme') || 'auto';
 
       const triggerEl = wrapper.querySelector('[data-dropdown-trigger]');
-      const template = wrapper.querySelector('[data-dropdown-content]') as HTMLTemplateElement;
-      
+      const template = wrapper.querySelector(
+        '[data-dropdown-content]',
+      ) as HTMLTemplateElement;
+
       if (!triggerEl || !template) {
         console.warn(`Dropdown ${id}: Missing trigger or content`);
         return;
@@ -103,7 +117,7 @@ const contentClasses = clsx(
       // Get content from template
       const content = template.content.cloneNode(true) as DocumentFragment;
       const contentEl = content.firstElementChild as Element;
-      
+
       if (!contentEl) {
         console.warn(`Dropdown ${id}: No content element found`);
         return;
@@ -112,7 +126,9 @@ const contentClasses = clsx(
       // Determine theme based on setting
       let effectiveTheme = theme;
       if (theme === 'auto') {
-        effectiveTheme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+        effectiveTheme = document.documentElement.classList.contains('dark')
+          ? 'dark'
+          : 'light';
       }
 
       try {
@@ -134,9 +150,10 @@ const contentClasses = clsx(
           onShow(instance) {
             // Update theme on show in case it changed
             if (theme === 'auto') {
-              const isDark = document.documentElement.classList.contains('dark');
+              const isDark =
+                document.documentElement.classList.contains('dark');
               instance.setProps({
-                theme: isDark ? 'symphony-dark' : 'symphony-light'
+                theme: isDark ? 'symphony-dark' : 'symphony-light',
               });
             }
           },
@@ -150,15 +167,15 @@ const contentClasses = clsx(
           const observer = new MutationObserver(() => {
             const isDark = document.documentElement.classList.contains('dark');
             instance.setProps({
-              theme: isDark ? 'symphony-dark' : 'symphony-light'
+              theme: isDark ? 'symphony-dark' : 'symphony-light',
             });
           });
-          
+
           observer.observe(document.documentElement, {
             attributes: true,
-            attributeFilter: ['class']
+            attributeFilter: ['class'],
           });
-          
+
           // Store observer for cleanup
           (triggerEl as any)._themeObserver = observer;
         }
@@ -190,7 +207,7 @@ const contentClasses = clsx(
           (triggerEl as any)._tippyInstance.destroy();
           delete (triggerEl as any)._tippyInstance;
         }
-        
+
         if ((triggerEl as any)._themeObserver) {
           (triggerEl as any)._themeObserver.disconnect();
           delete (triggerEl as any)._themeObserver;
@@ -229,16 +246,16 @@ const contentClasses = clsx(
     background-color: rgb(var(--bg-secondary));
     border: 1px solid rgb(var(--border-default));
     color: rgb(var(--text-primary));
-    
+
     /* Shadow for depth */
-    box-shadow: 
+    box-shadow:
       0 10px 15px -3px rgba(0, 0, 0, 0.1),
       0 4px 6px -2px rgba(0, 0, 0, 0.05);
   }
 
   /* Dark mode adjustments */
   .dark .dropdown-content {
-    box-shadow: 
+    box-shadow:
       0 10px 15px -3px rgba(0, 0, 0, 0.3),
       0 4px 6px -2px rgba(0, 0, 0, 0.2);
   }

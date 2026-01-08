@@ -18,8 +18,8 @@ const { title, subtitle, linkText, linkHref, linkLabel } = Astro.props;
       <Heading level={1} size="lg">{title}</Heading>
       <p class="mt-2 text-sm text-text-secondary">
         {subtitle}
-        <Link 
-          href={linkHref} 
+        <Link
+          href={linkHref}
           variant="none"
           class="font-medium text-symphony-primary hover:text-symphony-light transition-colors"
           aria-label={linkLabel}
@@ -28,7 +28,7 @@ const { title, subtitle, linkText, linkHref, linkLabel } = Astro.props;
         </Link>
       </p>
     </div>
-    
+
     <slot />
   </div>
 </Container>

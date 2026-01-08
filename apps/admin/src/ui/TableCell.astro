@@ -1,37 +1,34 @@
 ---
-import {clsx} from 'clsx';
-import type {HTMLAttributes} from 'astro/types';
+import { clsx } from 'clsx';
+import type { HTMLAttributes } from 'astro/types';
 
 export interface Props extends Omit<HTMLAttributes<'td'>, 'align'> {
-	id?: string;
-	align?: 'left' | 'center' | 'right';
-	variant?: 'default' | 'none';
-	class?: string;
+  id?: string;
+  align?: 'left' | 'center' | 'right';
+  variant?: 'default' | 'none';
+  class?: string;
 }
 
 const {
-	id,
-	align = 'left',
-	variant = 'default',
-	class: className,
-	...restProps
+  id,
+  align = 'left',
+  variant = 'default',
+  class: className,
+  ...restProps
 } = Astro.props;
 
 const alignStyles = {
-	left: 'text-left',
-	center: 'text-center',
-	right: 'text-right',
+  left: 'text-left',
+  center: 'text-center',
+  right: 'text-right',
 };
 
 const classes = clsx(
-	variant !== 'none' && [
-		'text-text-secondary',
-		alignStyles[align],
-	],
-	className
+  variant !== 'none' && ['text-text-secondary', alignStyles[align]],
+  className,
 );
 ---
 
 <td id={id} class={classes} {...restProps}>
-	<slot />
+  <slot />
 </td>

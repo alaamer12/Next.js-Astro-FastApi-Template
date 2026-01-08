@@ -19,19 +19,21 @@
 
       // Subscribe to auth state changes
       subscribeToAuth((state) => {
-        console.log('🔐 AuthProvider - State change:', { 
-          user: state.user?.email || null, 
+        console.log('🔐 AuthProvider - State change:', {
+          user: state.user?.email || null,
           loading: state.loading,
-          error: state.error 
+          error: state.error,
         });
-        
+
         // Update global auth state
         window.authState = state;
-        
+
         // Dispatch custom event for components to listen to
-        window.dispatchEvent(new CustomEvent('authStateChange', {
-          detail: state
-        }));
+        window.dispatchEvent(
+          new CustomEvent('authStateChange', {
+            detail: state,
+          }),
+        );
 
         // Handle redirects based on auth state
         this.handleAuthRedirects(state);
@@ -42,7 +44,7 @@
 
     private handleAuthRedirects(state: any) {
       const currentPath = window.location.pathname;
-      
+
       // Don't redirect during initial load or if already redirecting
       if (state.loading || window.location.search.includes('redirect=')) {
         return;
@@ -50,8 +52,8 @@
 
       // Handle authentication-required pages
       const protectedRoutes = ['/dashboard', '/profile', '/settings'];
-      const isProtectedRoute = protectedRoutes.some(route => 
-        currentPath === route || currentPath.startsWith(route + '/')
+      const isProtectedRoute = protectedRoutes.some(
+        (route) => currentPath === route || currentPath.startsWith(route + '/'),
       );
 
       if (isProtectedRoute && !state.user) {
@@ -63,9 +65,16 @@
 
       // Handle email verification requirement
       if (state.user && !state.user.email_confirmed_at && !isDevMode()) {
-        const publicRoutes = ['/', '/features', '/pricing', '/about', '/contact'];
-        const isPublicRoute = publicRoutes.includes(currentPath) || 
-                             currentPath.startsWith('/auth/');
+        const publicRoutes = [
+          '/',
+          '/features',
+          '/pricing',
+          '/about',
+          '/contact',
+        ];
+        const isPublicRoute =
+          publicRoutes.includes(currentPath) ||
+          currentPath.startsWith('/auth/');
 
         if (!isPublicRoute && currentPath !== '/auth/verify-email') {
           window.location.href = '/auth/verify-email';
@@ -78,7 +87,8 @@
       const isAuthRoute = authRoutes.includes(currentPath);
 
       if (isAuthRoute && state.user && state.session) {
-        const redirectPath = sessionStorage.getItem('auth_redirect') || '/dashboard';
+        const redirectPath =
+          sessionStorage.getItem('auth_redirect') || '/dashboard';
         sessionStorage.removeItem('auth_redirect');
         window.location.href = redirectPath;
         return;
@@ -92,8 +102,14 @@
   });
 
   // Global auth utilities
-  window.getAuthState = () => window.authState || { user: null, session: null, loading: false, error: null };
-  
+  window.getAuthState = () =>
+    window.authState || {
+      user: null,
+      session: null,
+      loading: false,
+      error: null,
+    };
+
   window.isAuthenticated = () => {
     const state = window.getAuthState();
     return !!state.user && !!state.session;

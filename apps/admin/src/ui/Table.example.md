@@ -3,6 +3,7 @@
 ## Features
 
 ### ✅ Core Features
+
 - **Composable Parts**: Head, Body, Row, Header, Cell, Footer, Caption
 - **Multiple Variants**: Default, bordered, striped, minimal
 - **Responsive Design**: Automatic horizontal scroll on overflow
@@ -16,9 +17,13 @@
 
 ```astro
 ---
-import { 
-  Table, TableHead, TableBody, TableRow, 
-  TableHeader, TableCell 
+import {
+  Table,
+  TableHead,
+  TableBody,
+  TableRow,
+  TableHeader,
+  TableCell,
 } from '../ui';
 ---
 
@@ -30,7 +35,7 @@ import {
       <TableHeader>Role</TableHeader>
     </TableRow>
   </TableHead>
-  
+
   <TableBody>
     <TableRow>
       <TableCell>John Doe</TableCell>
@@ -262,42 +267,42 @@ import {
 <script>
   // Listen for sort events
   const table = document.getElementById('sortable-table');
-  
+
   table?.addEventListener('table-sort', ((event: CustomEvent) => {
     const { column, direction, header } = event.detail;
-    
+
     console.log('Sort triggered:', { column, direction });
-    
+
     if (direction === 'none') {
       // Reset to original order
       return;
     }
-    
+
     // Get table body and rows
     const tbody = table.querySelector('tbody');
     const rows = Array.from(tbody?.querySelectorAll('tr') || []);
-    
+
     // Sort rows
     rows.sort((a, b) => {
       const aCell = a.cells[column]?.textContent?.trim() || '';
       const bCell = b.cells[column]?.textContent?.trim() || '';
-      
+
       // Try numeric comparison first
       const aNum = parseFloat(aCell);
       const bNum = parseFloat(bCell);
-      
+
       if (!isNaN(aNum) && !isNaN(bNum)) {
         return direction === 'asc' ? aNum - bNum : bNum - aNum;
       }
-      
+
       // Fall back to string comparison
-      return direction === 'asc' 
+      return direction === 'asc'
         ? aCell.localeCompare(bCell)
         : bCell.localeCompare(aCell);
     });
-    
+
     // Re-append sorted rows
-    rows.forEach(row => tbody?.appendChild(row));
+    rows.forEach((row) => tbody?.appendChild(row));
   }) as EventListener);
 </script>
 ```
@@ -306,17 +311,15 @@ import {
 
 ```astro
 <Table variant="default">
-  <TableCaption>
-    User Activity Report - Last 30 Days
-  </TableCaption>
-  
+  <TableCaption> User Activity Report - Last 30 Days </TableCaption>
+
   <TableHead>
     <TableRow>
       <TableHeader>User</TableHeader>
       <TableHeader align="right">Sessions</TableHeader>
     </TableRow>
   </TableHead>
-  
+
   <TableBody>
     <TableRow>
       <TableCell>John Doe</TableCell>
@@ -333,17 +336,15 @@ import {
       <TableHeader>Value</TableHeader>
     </TableRow>
   </TableHead>
-  
+
   <TableBody>
     <TableRow>
       <TableCell>Total Users</TableCell>
       <TableCell>1,234</TableCell>
     </TableRow>
   </TableBody>
-  
-  <TableCaption position="bottom">
-    Data as of January 2024
-  </TableCaption>
+
+  <TableCaption position="bottom"> Data as of January 2024 </TableCaption>
 </Table>
 ```
 
@@ -358,7 +359,7 @@ import {
       <TableHeader align="right">Price</TableHeader>
     </TableRow>
   </TableHead>
-  
+
   <TableBody>
     <TableRow>
       <TableCell>Widget</TableCell>
@@ -371,7 +372,7 @@ import {
       <TableCell align="right">$149.97</TableCell>
     </TableRow>
   </TableBody>
-  
+
   <TableFooter>
     <TableRow>
       <TableCell>Total</TableCell>
@@ -386,7 +387,16 @@ import {
 
 ```astro
 ---
-import { Table, TableHead, TableBody, TableRow, TableHeader, TableCell, Button, Badge } from '../ui';
+import {
+  Table,
+  TableHead,
+  TableBody,
+  TableRow,
+  TableHeader,
+  TableCell,
+  Button,
+  Badge,
+} from '../ui';
 ---
 
 <Table variant="default" size="md" hoverable>
@@ -398,12 +408,14 @@ import { Table, TableHead, TableBody, TableRow, TableHeader, TableCell, Button, 
       <TableHeader align="right">Actions</TableHeader>
     </TableRow>
   </TableHead>
-  
+
   <TableBody>
     <TableRow>
       <TableCell>
         <div class="flex items-center gap-3">
-          <div class="w-8 h-8 rounded-full bg-symphony-primary/20 flex items-center justify-center">
+          <div
+            class="w-8 h-8 rounded-full bg-symphony-primary/20 flex items-center justify-center"
+          >
             <span class="text-sm font-medium">JD</span>
           </div>
           <div>
@@ -425,11 +437,13 @@ import { Table, TableHead, TableBody, TableRow, TableHeader, TableCell, Button, 
         </div>
       </TableCell>
     </TableRow>
-    
+
     <TableRow>
       <TableCell>
         <div class="flex items-center gap-3">
-          <div class="w-8 h-8 rounded-full bg-symphony-secondary/20 flex items-center justify-center">
+          <div
+            class="w-8 h-8 rounded-full bg-symphony-secondary/20 flex items-center justify-center"
+          >
             <span class="text-sm font-medium">JS</span>
           </div>
           <div>
@@ -491,7 +505,15 @@ import { Table, TableHead, TableBody, TableRow, TableHeader, TableCell, Button, 
 
 ```astro
 ---
-import { Table, TableHead, TableBody, TableRow, TableHeader, TableCell, EmptyState } from '../ui';
+import {
+  Table,
+  TableHead,
+  TableBody,
+  TableRow,
+  TableHeader,
+  TableCell,
+  EmptyState,
+} from '../ui';
 ---
 
 <Table variant="default">
@@ -519,38 +541,38 @@ import { Table, TableHead, TableBody, TableRow, TableHeader, TableCell, EmptySta
 
 ### Table Props
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `id` | `string` | `undefined` | Unique table identifier |
-| `variant` | `'default' \| 'bordered' \| 'striped' \| 'minimal'` | `'default'` | Table style variant |
-| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Table size |
-| `hoverable` | `boolean` | `false` | Enable row hover effects |
-| `responsive` | `boolean` | `true` | Enable responsive overflow |
-| `class` | `string` | `undefined` | Additional CSS classes |
-| `aria-label` | `string` | `undefined` | Accessibility label |
-| `aria-describedby` | `string` | `undefined` | Accessibility description |
+| Prop               | Type                                                | Default     | Description                |
+| ------------------ | --------------------------------------------------- | ----------- | -------------------------- |
+| `id`               | `string`                                            | `undefined` | Unique table identifier    |
+| `variant`          | `'default' \| 'bordered' \| 'striped' \| 'minimal'` | `'default'` | Table style variant        |
+| `size`             | `'sm' \| 'md' \| 'lg'`                              | `'md'`      | Table size                 |
+| `hoverable`        | `boolean`                                           | `false`     | Enable row hover effects   |
+| `responsive`       | `boolean`                                           | `true`      | Enable responsive overflow |
+| `class`            | `string`                                            | `undefined` | Additional CSS classes     |
+| `aria-label`       | `string`                                            | `undefined` | Accessibility label        |
+| `aria-describedby` | `string`                                            | `undefined` | Accessibility description  |
 
 ### TableHeader Props
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `align` | `'left' \| 'center' \| 'right'` | `'left'` | Text alignment |
-| `sortable` | `boolean` | `false` | Enable sorting |
-| `variant` | `'default' \| 'none'` | `'default'` | Style variant |
+| Prop       | Type                            | Default     | Description    |
+| ---------- | ------------------------------- | ----------- | -------------- |
+| `align`    | `'left' \| 'center' \| 'right'` | `'left'`    | Text alignment |
+| `sortable` | `boolean`                       | `false`     | Enable sorting |
+| `variant`  | `'default' \| 'none'`           | `'default'` | Style variant  |
 
 ### TableCell Props
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `align` | `'left' \| 'center' \| 'right'` | `'left'` | Text alignment |
-| `variant` | `'default' \| 'none'` | `'default'` | Style variant |
+| Prop      | Type                            | Default     | Description    |
+| --------- | ------------------------------- | ----------- | -------------- |
+| `align`   | `'left' \| 'center' \| 'right'` | `'left'`    | Text alignment |
+| `variant` | `'default' \| 'none'`           | `'default'` | Style variant  |
 
 ### TableCaption Props
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `position` | `'top' \| 'bottom'` | `'top'` | Caption position |
-| `variant` | `'default' \| 'none'` | `'default'` | Style variant |
+| Prop       | Type                  | Default     | Description      |
+| ---------- | --------------------- | ----------- | ---------------- |
+| `position` | `'top' \| 'bottom'`   | `'top'`     | Caption position |
+| `variant`  | `'default' \| 'none'` | `'default'` | Style variant    |
 
 ## Events
 
@@ -560,9 +582,9 @@ Dispatched when a sortable column header is clicked.
 
 ```typescript
 interface TableSortEvent {
-  column: number;        // Column index
-  direction: 'asc' | 'desc' | 'none';  // Sort direction
-  header: HTMLElement;   // Header element
+  column: number; // Column index
+  direction: 'asc' | 'desc' | 'none'; // Sort direction
+  header: HTMLElement; // Header element
 }
 ```
 
@@ -570,10 +592,12 @@ interface TableSortEvent {
 
 ```astro
 <script>
-  document.getElementById('my-table')?.addEventListener('table-sort', (event) => {
-    const { column, direction, header } = event.detail;
-    // Implement custom sorting logic
-  });
+  document
+    .getElementById('my-table')
+    ?.addEventListener('table-sort', (event) => {
+      const { column, direction, header } = event.detail;
+      // Implement custom sorting logic
+    });
 </script>
 ```
 

@@ -22,7 +22,7 @@ const {
   required = false,
   autocomplete,
   helpText,
-  class: className
+  class: className,
 } = Astro.props;
 ---
 
@@ -39,9 +39,11 @@ const {
     autocomplete={autocomplete}
     aria-describedby={helpText ? `${id}-help` : undefined}
   />
-  {helpText && (
-    <p id={`${id}-help`} class="mt-1 text-xs text-text-tertiary">
-      {helpText}
-    </p>
-  )}
+  {
+    helpText && (
+      <p id={`${id}-help`} class="mt-1 text-xs text-text-tertiary">
+        {helpText}
+      </p>
+    )
+  }
 </div>

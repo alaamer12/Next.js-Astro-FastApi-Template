@@ -2,11 +2,11 @@
  * Centralized environment configuration for SNDUK
  * This module manages all environment variables across all apps
  * Supports both new Supabase key naming (publishable, secret) and legacy keys (anon, service_role)
- * 
+ *
  * @deprecated Use @kit/shared/env instead for type-safe environment variables
  */
-
 import { z } from 'zod';
+
 import { baseEnv, getSupabaseKeys } from '../env';
 
 // Re-export the new environment configuration
@@ -34,7 +34,7 @@ export function validateEnv() {
   try {
     const supabase = getSupabaseKeys(baseEnv);
     const app = getAppEnv();
-    
+
     return {
       supabase,
       app,

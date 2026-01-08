@@ -9,29 +9,42 @@ const { class: className } = Astro.props;
 
 <div id="loading-provider" class={className}>
   <slot />
-  
+
   <!-- Global loading overlay -->
-  <div 
-    id="global-loading-overlay" 
+  <div
+    id="global-loading-overlay"
     class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center"
-    role="dialog" 
-    aria-modal="true" 
+    role="dialog"
+    aria-modal="true"
     aria-label="Loading"
   >
-    <div class="bg-bg-primary rounded-2xl p-8 shadow-2xl border border-border-default">
+    <div
+      class="bg-bg-primary rounded-2xl p-8 shadow-2xl border border-border-default"
+    >
       <div class="flex items-center space-x-3">
-        <svg 
-          class="animate-spin h-6 w-6 text-symphony-primary" 
-          xmlns="http://www.w3.org/2000/svg" 
+        <svg
+          class="animate-spin h-6 w-6 text-symphony-primary"
+          xmlns="http://www.w3.org/2000/svg"
           fill="none"
           viewBox="0 0 24 24"
           aria-hidden="true"
         >
-          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-          <path class="opacity-75" fill="currentColor"
-                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          <circle
+            class="opacity-25"
+            cx="12"
+            cy="12"
+            r="10"
+            stroke="currentColor"
+            stroke-width="4"></circle>
+          <path
+            class="opacity-75"
+            fill="currentColor"
+            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+          ></path>
         </svg>
-        <span id="loading-text" class="text-text-primary font-medium">Loading...</span>
+        <span id="loading-text" class="text-text-primary font-medium"
+          >Loading...</span
+        >
       </div>
     </div>
   </div>
@@ -43,35 +56,47 @@ const { class: className } = Astro.props;
     private loadingStates = new Map<string, boolean>();
     private overlay: HTMLElement;
     private loadingText: HTMLElement;
-    
+
     constructor() {
       this.overlay = document.getElementById('global-loading-overlay')!;
       this.loadingText = document.getElementById('loading-text')!;
-      
+
       // Listen for custom loading events
-      document.addEventListener('loading:start', this.handleLoadingStart.bind(this));
-      document.addEventListener('loading:stop', this.handleLoadingStop.bind(this));
-      document.addEventListener('loading:clear', this.handleLoadingClear.bind(this));
+      document.addEventListener(
+        'loading:start',
+        this.handleLoadingStart.bind(this),
+      );
+      document.addEventListener(
+        'loading:stop',
+        this.handleLoadingStop.bind(this),
+      );
+      document.addEventListener(
+        'loading:clear',
+        this.handleLoadingClear.bind(this),
+      );
     }
-    
+
     private handleLoadingStart(event: CustomEvent) {
       const { key, text } = event.detail;
       this.setLoading(key, true, text);
     }
-    
+
     private handleLoadingStop(event: CustomEvent) {
       const { key } = event.detail;
       this.setLoading(key, false);
     }
-    
+
     private handleLoadingClear() {
       this.loadingStates.clear();
       this.updateOverlay();
     }
-    
+
     setLoading(key: string, isLoading: boolean, text?: string) {
-      console.log(`🔄 Loading ${isLoading ? 'START' : 'STOP'}: ${key}`, text || '');
-      
+      console.log(
+        `🔄 Loading ${isLoading ? 'START' : 'STOP'}: ${key}`,
+        text || '',
+      );
+
       if (isLoading) {
         this.loadingStates.set(key, true);
         if (text) {
@@ -80,13 +105,13 @@ const { class: className } = Astro.props;
       } else {
         this.loadingStates.delete(key);
       }
-      
+
       this.updateOverlay();
     }
-    
+
     private updateOverlay() {
       const hasAnyLoading = this.loadingStates.size > 0;
-      
+
       if (hasAnyLoading) {
         this.overlay.classList.remove('hidden');
         document.body.style.overflow = 'hidden';
@@ -116,23 +141,25 @@ const { class: className } = Astro.props;
   // noinspection TypeScriptUnresolvedReference
   window.loading = {
     start: (key: string, text?: string) => {
-      document.dispatchEvent(new CustomEvent('loading:start', { 
-        detail: { key, text } 
-      }));
+      document.dispatchEvent(
+        new CustomEvent('loading:start', {
+          detail: { key, text },
+        }),
+      );
     },
 
     stop: (key: string) => {
-      document.dispatchEvent(new CustomEvent('loading:stop', {
-        detail: { key }
-      }));
+      document.dispatchEvent(
+        new CustomEvent('loading:stop', {
+          detail: { key },
+        }),
+      );
     },
-    
+
     clear: () => {
       document.dispatchEvent(new CustomEvent('loading:clear'));
     },
   };
-  
-
 </script>
 
 <style>
@@ -147,11 +174,11 @@ const { class: className } = Astro.props;
   // Global type declarations
   if (typeof window !== 'undefined') {
     window.LOADING_KEYS = window.LOADING_KEYS || {};
-    
+
     window.loading = window.loading || {
       start: () => {},
       stop: () => {},
-      clear: () => {}
+      clear: () => {},
     };
   }
 </script>

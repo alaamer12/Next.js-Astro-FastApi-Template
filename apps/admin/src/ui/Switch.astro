@@ -1,70 +1,73 @@
 ---
-import {clsx} from 'clsx';
-import type {HTMLAttributes} from 'astro/types';
+import { clsx } from 'clsx';
+import type { HTMLAttributes } from 'astro/types';
 import Input from './Input.astro';
 import Label from './Label.astro';
 
 export interface Props extends Omit<HTMLAttributes<'label'>, 'size'> {
-    name?: string;
-    id?: string;
-    checked?: boolean;
-    disabled?: boolean;
-    required?: boolean;
-    size?: 'sm' | 'md' | 'lg';
-    variant?: 'default' | 'none';
-    class?: string;
-    'aria-label'?: string;
-    'aria-describedby'?: string;
+  name?: string;
+  id?: string;
+  checked?: boolean;
+  disabled?: boolean;
+  required?: boolean;
+  size?: 'sm' | 'md' | 'lg';
+  variant?: 'default' | 'none';
+  class?: string;
+  'aria-label'?: string;
+  'aria-describedby'?: string;
 }
 
 const {
-    name,
-    id,
-    checked = false,
-    disabled = false,
-    required = false,
-    size = 'md',
-    variant = 'default',
-    class: className,
-    ...ariaProps
+  name,
+  id,
+  checked = false,
+  disabled = false,
+  required = false,
+  size = 'md',
+  variant = 'default',
+  class: className,
+  ...ariaProps
 } = Astro.props;
 
 const sizeStyles = {
-    sm: {container: 'h-5 w-9', thumb: 'h-4 w-4', translate: 'translate-x-4'},
-    md: {container: 'h-6 w-11', thumb: 'h-5 w-5', translate: 'translate-x-5'},
-    lg: {container: 'h-7 w-14', thumb: 'h-6 w-6', translate: 'translate-x-7'},
+  sm: { container: 'h-5 w-9', thumb: 'h-4 w-4', translate: 'translate-x-4' },
+  md: { container: 'h-6 w-11', thumb: 'h-5 w-5', translate: 'translate-x-5' },
+  lg: { container: 'h-7 w-14', thumb: 'h-6 w-6', translate: 'translate-x-7' },
 };
 
 const containerClasses = clsx(
-    variant !== 'none' && 'relative inline-flex shrink-0 cursor-pointer rounded-full border-2 border-transparent',
-    variant !== 'none' && 'transition-colors focus:outline-none focus:ring-2 focus:ring-symphony-primary focus:ring-offset-2',
-    variant !== 'none' && 'bg-bg-tertiary peer-checked:bg-symphony-primary',
-    variant !== 'none' && 'disabled:cursor-not-allowed disabled:opacity-50',
-    variant !== 'none' && sizeStyles[size].container,
-    className
+  variant !== 'none' &&
+    'relative inline-flex shrink-0 cursor-pointer rounded-full border-2 border-transparent',
+  variant !== 'none' &&
+    'focus:ring-symphony-primary transition-colors focus:ring-2 focus:ring-offset-2 focus:outline-none',
+  variant !== 'none' && 'bg-bg-tertiary peer-checked:bg-symphony-primary',
+  variant !== 'none' && 'disabled:cursor-not-allowed disabled:opacity-50',
+  variant !== 'none' && sizeStyles[size].container,
+  className,
 );
 
 const thumbClasses = clsx(
-    variant !== 'none' && 'pointer-events-none inline-block rounded-full bg-white shadow-lg ring-0 transition-transform',
-    variant !== 'none' && ('peer-checked:' + sizeStyles[size].translate),
-    variant !== 'none' && sizeStyles[size].thumb
+  variant !== 'none' &&
+    'pointer-events-none inline-block rounded-full bg-white shadow-lg ring-0 transition-transform',
+  variant !== 'none' && 'peer-checked:' + sizeStyles[size].translate,
+  variant !== 'none' && sizeStyles[size].thumb,
 );
 ---
 
 <Label variant="none" class="inline-flex items-center cursor-pointer">
-    <Input
-            type="checkbox"
-            role="switch"
-            name={name}
-            id={id}
-            checked={checked}
-            disabled={disabled}
-            required={required}
-            class="peer sr-only"
-            variant="none"
-            {...ariaProps}
-    />
-    <span class={containerClasses}>
-		<span class={thumbClasses}></span>
-	</span>
+  <Input
+    type="checkbox"
+    role="switch"
+    name={name}
+    id={id}
+    checked={checked}
+    disabled={disabled}
+    required={required}
+    class="peer sr-only"
+    variant="none"
+    {...ariaProps}
+  />
+  <span class={containerClasses}>
+    <span class={thumbClasses}></span>
+  </span>
 </Label>

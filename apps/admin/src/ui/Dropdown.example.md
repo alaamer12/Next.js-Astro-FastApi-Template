@@ -16,25 +16,23 @@ A professional, accessible dropdown menu component built with Tippy.js for posit
 
 ```astro
 ---
-import { Button, Dropdown, DropdownItem, DropdownSeparator, DropdownLabel } from '../ui';
+import {
+  Button,
+  Dropdown,
+  DropdownItem,
+  DropdownSeparator,
+  DropdownLabel,
+} from '../ui';
 ---
 
 <Dropdown>
-  <Button slot="trigger" variant="none">
-    Open Menu
-  </Button>
-  
+  <Button slot="trigger" variant="none"> Open Menu </Button>
+
   <div slot="content">
-    <DropdownItem href="/profile" icon="person">
-      Profile
-    </DropdownItem>
-    <DropdownItem href="/settings" icon="settings">
-      Settings
-    </DropdownItem>
+    <DropdownItem href="/profile" icon="person"> Profile </DropdownItem>
+    <DropdownItem href="/settings" icon="settings"> Settings </DropdownItem>
     <DropdownSeparator />
-    <DropdownItem icon="logout" variant="danger">
-      Sign Out
-    </DropdownItem>
+    <DropdownItem icon="logout" variant="danger"> Sign Out </DropdownItem>
   </div>
 </Dropdown>
 ```
@@ -51,30 +49,22 @@ import { Avatar, Dropdown, DropdownItem, DropdownSeparator } from '../ui';
     <Avatar alt="User" size="sm" fallback="JD" />
     <span class="material-icons text-sm">expand_more</span>
   </div>
-  
+
   <div slot="content">
     <!-- User Info -->
     <div class="px-4 py-3 border-b border-border-subtle">
       <p class="text-sm font-medium">john@example.com</p>
       <p class="text-xs text-text-tertiary">Signed in</p>
     </div>
-    
+
     <!-- Menu Items -->
-    <DropdownItem href="/dashboard" icon="dashboard">
-      Dashboard
-    </DropdownItem>
-    <DropdownItem href="/profile" icon="person">
-      Profile
-    </DropdownItem>
-    <DropdownItem href="/settings" icon="settings">
-      Settings
-    </DropdownItem>
-    
+    <DropdownItem href="/dashboard" icon="dashboard"> Dashboard </DropdownItem>
+    <DropdownItem href="/profile" icon="person"> Profile </DropdownItem>
+    <DropdownItem href="/settings" icon="settings"> Settings </DropdownItem>
+
     <DropdownSeparator />
-    
-    <DropdownItem icon="logout" variant="danger">
-      Sign Out
-    </DropdownItem>
+
+    <DropdownItem icon="logout" variant="danger"> Sign Out </DropdownItem>
   </div>
 </Dropdown>
 ```
@@ -83,45 +73,45 @@ import { Avatar, Dropdown, DropdownItem, DropdownSeparator } from '../ui';
 
 ### Dropdown
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `id` | `string` | auto-generated | Unique identifier for the dropdown |
-| `trigger` | `'click' \| 'hover' \| 'focus'` | `'click'` | How to trigger the dropdown |
-| `placement` | `string` | `'bottom-end'` | Dropdown position (see placements below) |
-| `offset` | `[number, number]` | `[0, 8]` | Offset from trigger [skidding, distance] |
-| `interactive` | `boolean` | `true` | Allow interaction with dropdown content |
-| `arrow` | `boolean` | `true` | Show arrow pointing to trigger |
-| `animation` | `string` | `'shift-away'` | Animation style |
-| `theme` | `'light' \| 'dark' \| 'auto'` | `'auto'` | Color theme |
-| `class` | `string` | - | Additional CSS classes for trigger |
-| `contentClass` | `string` | - | Additional CSS classes for content |
+| Prop           | Type                            | Default        | Description                              |
+| -------------- | ------------------------------- | -------------- | ---------------------------------------- |
+| `id`           | `string`                        | auto-generated | Unique identifier for the dropdown       |
+| `trigger`      | `'click' \| 'hover' \| 'focus'` | `'click'`      | How to trigger the dropdown              |
+| `placement`    | `string`                        | `'bottom-end'` | Dropdown position (see placements below) |
+| `offset`       | `[number, number]`              | `[0, 8]`       | Offset from trigger [skidding, distance] |
+| `interactive`  | `boolean`                       | `true`         | Allow interaction with dropdown content  |
+| `arrow`        | `boolean`                       | `true`         | Show arrow pointing to trigger           |
+| `animation`    | `string`                        | `'shift-away'` | Animation style                          |
+| `theme`        | `'light' \| 'dark' \| 'auto'`   | `'auto'`       | Color theme                              |
+| `class`        | `string`                        | -              | Additional CSS classes for trigger       |
+| `contentClass` | `string`                        | -              | Additional CSS classes for content       |
 
 ### DropdownItem
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `href` | `string` | - | Link URL (renders as `<a>`) |
-| `icon` | `string` | - | Material Icons icon name (left side) |
-| `iconRight` | `string` | - | Material Icons icon name (right side) |
-| `variant` | `'default' \| 'danger' \| 'success' \| 'warning' \| 'primary'` | `'default'` | Visual style |
-| `disabled` | `boolean` | `false` | Disable interaction |
-| `active` | `boolean` | `false` | Show active/selected state |
-| `kbd` | `string` | - | Keyboard shortcut to display |
-| `class` | `string` | - | Additional CSS classes |
+| Prop        | Type                                                           | Default     | Description                           |
+| ----------- | -------------------------------------------------------------- | ----------- | ------------------------------------- |
+| `href`      | `string`                                                       | -           | Link URL (renders as `<a>`)           |
+| `icon`      | `string`                                                       | -           | Material Icons icon name (left side)  |
+| `iconRight` | `string`                                                       | -           | Material Icons icon name (right side) |
+| `variant`   | `'default' \| 'danger' \| 'success' \| 'warning' \| 'primary'` | `'default'` | Visual style                          |
+| `disabled`  | `boolean`                                                      | `false`     | Disable interaction                   |
+| `active`    | `boolean`                                                      | `false`     | Show active/selected state            |
+| `kbd`       | `string`                                                       | -           | Keyboard shortcut to display          |
+| `class`     | `string`                                                       | -           | Additional CSS classes                |
 
 ### DropdownSeparator
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `variant` | `'solid' \| 'dashed' \| 'dotted' \| 'invisible' \| 'gradient'` | `'solid'` | Separator style |
-| `spacing` | `'sm' \| 'md' \| 'lg'` | `'md'` | Vertical spacing around separator |
-| `class` | `string` | - | Additional CSS classes |
+| Prop      | Type                                                           | Default   | Description                       |
+| --------- | -------------------------------------------------------------- | --------- | --------------------------------- |
+| `variant` | `'solid' \| 'dashed' \| 'dotted' \| 'invisible' \| 'gradient'` | `'solid'` | Separator style                   |
+| `spacing` | `'sm' \| 'md' \| 'lg'`                                         | `'md'`    | Vertical spacing around separator |
+| `class`   | `string`                                                       | -         | Additional CSS classes            |
 
 ### DropdownLabel
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `class` | `string` | - | Additional CSS classes |
+| Prop    | Type     | Default | Description            |
+| ------- | -------- | ------- | ---------------------- |
+| `class` | `string` | -       | Additional CSS classes |
 
 ## Placement Options
 
@@ -140,23 +130,21 @@ bottom-start bottom      bottom-end
 ```astro
 <Dropdown>
   <Button slot="trigger" variant="none">Actions</Button>
-  
+
   <div slot="content">
     <DropdownLabel>Account</DropdownLabel>
     <DropdownItem icon="person">Profile</DropdownItem>
     <DropdownItem icon="settings">Settings</DropdownItem>
-    
+
     <DropdownSeparator />
-    
+
     <DropdownLabel>Workspace</DropdownLabel>
     <DropdownItem icon="group">Team</DropdownItem>
     <DropdownItem icon="business">Organization</DropdownItem>
-    
+
     <DropdownSeparator />
-    
-    <DropdownItem icon="logout" variant="danger">
-      Sign Out
-    </DropdownItem>
+
+    <DropdownItem icon="logout" variant="danger"> Sign Out </DropdownItem>
   </div>
 </Dropdown>
 ```
@@ -166,7 +154,7 @@ bottom-start bottom      bottom-end
 ```astro
 <Dropdown trigger="hover" placement="bottom">
   <Button slot="trigger" variant="none">Hover Me</Button>
-  
+
   <div slot="content">
     <DropdownItem>Quick Action 1</DropdownItem>
     <DropdownItem>Quick Action 2</DropdownItem>
@@ -177,20 +165,15 @@ bottom-start bottom      bottom-end
 ### Custom Styling
 
 ```astro
-<Dropdown 
-  contentClass="min-w-[20rem] max-w-md"
-  class="custom-trigger"
->
+<Dropdown contentClass="min-w-[20rem] max-w-md" class="custom-trigger">
   <div slot="trigger" class="p-4 bg-symphony-primary text-white rounded-lg">
     Custom Trigger
   </div>
-  
+
   <div slot="content">
     <div class="p-4">
       <Heading level={3} class="font-bold mb-2">Custom Content</Heading>
-      <p class="text-sm text-text-secondary">
-        You can put any content here!
-      </p>
+      <p class="text-sm text-text-secondary">You can put any content here!</p>
     </div>
   </div>
 </Dropdown>
@@ -201,7 +184,7 @@ bottom-start bottom      bottom-end
 ```astro
 <Dropdown id="my-dropdown">
   <Button slot="trigger" variant="none">Open</Button>
-  
+
   <div slot="content">
     <DropdownItem id="action-1">Action 1</DropdownItem>
     <DropdownItem id="action-2">Action 2</DropdownItem>
@@ -212,7 +195,7 @@ bottom-start bottom      bottom-end
   document.getElementById('action-1')?.addEventListener('click', () => {
     console.log('Action 1 clicked');
   });
-  
+
   document.getElementById('action-2')?.addEventListener('click', () => {
     console.log('Action 2 clicked');
   });
@@ -224,32 +207,22 @@ bottom-start bottom      bottom-end
 ```astro
 <Dropdown>
   <Button slot="trigger" variant="none">All Variants</Button>
-  
+
   <div slot="content">
-    <DropdownItem icon="home" variant="default">
-      Default Item
-    </DropdownItem>
-    <DropdownItem icon="star" variant="primary">
-      Primary Item
-    </DropdownItem>
+    <DropdownItem icon="home" variant="default"> Default Item </DropdownItem>
+    <DropdownItem icon="star" variant="primary"> Primary Item </DropdownItem>
     <DropdownItem icon="check_circle" variant="success">
       Success Item
     </DropdownItem>
-    <DropdownItem icon="warning" variant="warning">
-      Warning Item
-    </DropdownItem>
-    <DropdownItem icon="delete" variant="danger">
-      Danger Item
-    </DropdownItem>
-    
+    <DropdownItem icon="warning" variant="warning"> Warning Item </DropdownItem>
+    <DropdownItem icon="delete" variant="danger"> Danger Item </DropdownItem>
+
     <DropdownSeparator />
-    
+
     <DropdownItem icon="radio_button_checked" active>
       Active Item
     </DropdownItem>
-    <DropdownItem icon="block" disabled>
-      Disabled Item
-    </DropdownItem>
+    <DropdownItem icon="block" disabled> Disabled Item </DropdownItem>
   </div>
 </Dropdown>
 ```
@@ -259,26 +232,16 @@ bottom-start bottom      bottom-end
 ```astro
 <Dropdown>
   <Button slot="trigger" variant="none">File Menu</Button>
-  
+
   <div slot="content">
-    <DropdownItem icon="add" kbd="⌘N">
-      New File
-    </DropdownItem>
-    <DropdownItem icon="folder_open" kbd="⌘O">
-      Open
-    </DropdownItem>
-    <DropdownItem icon="save" kbd="⌘S">
-      Save
-    </DropdownItem>
-    <DropdownItem icon="save_as" kbd="⌘⇧S">
-      Save As...
-    </DropdownItem>
-    
+    <DropdownItem icon="add" kbd="⌘N"> New File </DropdownItem>
+    <DropdownItem icon="folder_open" kbd="⌘O"> Open </DropdownItem>
+    <DropdownItem icon="save" kbd="⌘S"> Save </DropdownItem>
+    <DropdownItem icon="save_as" kbd="⌘⇧S"> Save As... </DropdownItem>
+
     <DropdownSeparator />
-    
-    <DropdownItem icon="close" kbd="⌘W" variant="danger">
-      Close
-    </DropdownItem>
+
+    <DropdownItem icon="close" kbd="⌘W" variant="danger"> Close </DropdownItem>
   </div>
 </Dropdown>
 ```
@@ -288,7 +251,7 @@ bottom-start bottom      bottom-end
 ```astro
 <Dropdown>
   <Button slot="trigger" variant="none">Navigation</Button>
-  
+
   <div slot="content">
     <DropdownItem icon="dashboard" iconRight="arrow_forward">
       Dashboard
@@ -296,15 +259,13 @@ bottom-start bottom      bottom-end
     <DropdownItem icon="settings" iconRight="arrow_forward">
       Settings
     </DropdownItem>
-    
+
     <DropdownSeparator />
-    
+
     <DropdownItem icon="language" iconRight="expand_more">
       Language
     </DropdownItem>
-    <DropdownItem icon="palette" iconRight="expand_more">
-      Theme
-    </DropdownItem>
+    <DropdownItem icon="palette" iconRight="expand_more"> Theme </DropdownItem>
   </div>
 </Dropdown>
 ```
@@ -314,32 +275,24 @@ bottom-start bottom      bottom-end
 ```astro
 <Dropdown placement="bottom-start">
   <Button slot="trigger" variant="none">Actions</Button>
-  
+
   <div slot="content" class="min-w-[16rem]">
     <DropdownLabel>Quick Actions</DropdownLabel>
     <DropdownItem icon="add" variant="primary" kbd="⌘K">
       Create New
     </DropdownItem>
-    <DropdownItem icon="upload" variant="success">
-      Upload File
-    </DropdownItem>
-    
+    <DropdownItem icon="upload" variant="success"> Upload File </DropdownItem>
+
     <DropdownSeparator />
-    
+
     <DropdownLabel>Edit</DropdownLabel>
-    <DropdownItem icon="edit" kbd="⌘E">
-      Edit
-    </DropdownItem>
-    <DropdownItem icon="content_copy" kbd="⌘C">
-      Duplicate
-    </DropdownItem>
-    
+    <DropdownItem icon="edit" kbd="⌘E"> Edit </DropdownItem>
+    <DropdownItem icon="content_copy" kbd="⌘C"> Duplicate </DropdownItem>
+
     <DropdownSeparator />
-    
+
     <DropdownLabel>Danger Zone</DropdownLabel>
-    <DropdownItem icon="archive" variant="warning">
-      Archive
-    </DropdownItem>
+    <DropdownItem icon="archive" variant="warning"> Archive </DropdownItem>
     <DropdownItem icon="delete_forever" variant="danger" kbd="⌘⌫">
       Delete
     </DropdownItem>
@@ -352,28 +305,28 @@ bottom-start bottom      bottom-end
 ```astro
 <Dropdown>
   <Button slot="trigger" variant="none">Separator Styles</Button>
-  
+
   <div slot="content">
     <DropdownLabel>Solid (Default)</DropdownLabel>
     <DropdownItem>Item 1</DropdownItem>
     <DropdownItem>Item 2</DropdownItem>
     <DropdownSeparator variant="solid" />
-    
+
     <DropdownLabel>Dashed Line</DropdownLabel>
     <DropdownItem>Item 3</DropdownItem>
     <DropdownItem>Item 4</DropdownItem>
     <DropdownSeparator variant="dashed" />
-    
+
     <DropdownLabel>Dotted Line</DropdownLabel>
     <DropdownItem>Item 5</DropdownItem>
     <DropdownItem>Item 6</DropdownItem>
     <DropdownSeparator variant="dotted" />
-    
+
     <DropdownLabel>Gradient Fade</DropdownLabel>
     <DropdownItem>Item 7</DropdownItem>
     <DropdownItem>Item 8</DropdownItem>
     <DropdownSeparator variant="gradient" />
-    
+
     <DropdownLabel>Invisible (Spacing Only)</DropdownLabel>
     <DropdownItem>Item 9</DropdownItem>
     <DropdownItem>Item 10</DropdownItem>
@@ -386,23 +339,23 @@ bottom-start bottom      bottom-end
 ```astro
 <Dropdown>
   <Button slot="trigger" variant="none">Spacing Options</Button>
-  
+
   <div slot="content">
     <!-- Small spacing - compact -->
     <DropdownItem>Compact Item 1</DropdownItem>
     <DropdownItem>Compact Item 2</DropdownItem>
     <DropdownSeparator spacing="sm" />
-    
+
     <!-- Medium spacing - default -->
     <DropdownItem>Normal Item 1</DropdownItem>
     <DropdownItem>Normal Item 2</DropdownItem>
     <DropdownSeparator spacing="md" />
-    
+
     <!-- Large spacing - spacious -->
     <DropdownItem>Spacious Item 1</DropdownItem>
     <DropdownItem>Spacious Item 2</DropdownItem>
     <DropdownSeparator spacing="lg" />
-    
+
     <DropdownItem>Final Item</DropdownItem>
   </div>
 </Dropdown>
@@ -413,21 +366,21 @@ bottom-start bottom      bottom-end
 ```astro
 <Dropdown>
   <Button slot="trigger" variant="none">Professional Menu</Button>
-  
+
   <div slot="content">
     <DropdownLabel>Recent Files</DropdownLabel>
     <DropdownItem icon="description">Document.pdf</DropdownItem>
     <DropdownItem icon="image">Photo.jpg</DropdownItem>
     <DropdownSeparator variant="gradient" spacing="md" />
-    
+
     <DropdownLabel>Actions</DropdownLabel>
     <DropdownItem icon="folder_open">Open</DropdownItem>
     <DropdownItem icon="share" variant="primary">Share</DropdownItem>
     <DropdownSeparator variant="dashed" spacing="sm" />
-    
+
     <DropdownItem icon="info">Properties</DropdownItem>
     <DropdownSeparator variant="invisible" />
-    
+
     <DropdownItem icon="delete" variant="danger">Delete</DropdownItem>
   </div>
 </Dropdown>
@@ -437,7 +390,7 @@ bottom-start bottom      bottom-end
 
 The dropdown component follows WAI-ARIA best practices:
 
-- **Keyboard Navigation**: 
+- **Keyboard Navigation**:
   - `Enter`/`Space` - Open/close dropdown
   - `Escape` - Close dropdown
   - `Tab` - Navigate through items
@@ -485,7 +438,7 @@ The dropdown automatically adapts to your site's theme:
 const observer = new MutationObserver(() => {
   const isDark = document.documentElement.classList.contains('dark');
   instance.setProps({
-    theme: isDark ? 'symphony-dark' : 'symphony-light'
+    theme: isDark ? 'symphony-dark' : 'symphony-light',
   });
 });
 ```

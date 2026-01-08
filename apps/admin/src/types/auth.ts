@@ -1,5 +1,9 @@
 // Authentication type definitions
-import type { User as SupabaseUser, Session as SupabaseSession } from '@supabase/supabase-js';
+import type {
+  Session as SupabaseSession,
+  User as SupabaseUser,
+} from '@supabase/supabase-js';
+
 import type { UserResponse } from '../lib/api/types';
 
 // Dev user type that matches Supabase User interface
@@ -40,7 +44,12 @@ export interface AuthState {
 }
 
 // Route protection types
-export type AuthRequirement = 'public' | 'guest' | 'auth' | 'verified' | 'admin';
+export type AuthRequirement =
+  | 'public'
+  | 'guest'
+  | 'auth'
+  | 'verified'
+  | 'admin';
 
 export interface AuthGuardResult {
   isAuthenticated: boolean;

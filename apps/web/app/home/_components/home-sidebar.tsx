@@ -12,9 +12,7 @@ import { AppLogo } from '~/components/app-logo';
 import { ProfileAccountDropdownContainer } from '~/components/personal-account-dropdown-container';
 import { navigationConfig } from '~/config/navigation.config';
 
-export function HomeSidebar(props: {
-  user: JwtPayload;
-}) {
+export function HomeSidebar(props: { user: JwtPayload }) {
   return (
     <Sidebar collapsible={'icon'}>
       <SidebarHeader className={'h-16 justify-center'}>
@@ -30,9 +28,7 @@ export function HomeSidebar(props: {
       </SidebarContent>
 
       <SidebarFooter>
-        <ProfileAccountDropdownContainer
-          user={props.user}
-        />
+        <ProfileAccountDropdownContainer user={props.user} />
       </SidebarFooter>
     </Sidebar>
   );

@@ -1,7 +1,8 @@
 import { createBrowserClient } from '@supabase/ssr';
 
-import { Database } from '../database.types';
 import { getNextjsSupabaseConfig } from '@kit/shared/env/nextjs';
+
+import { Database } from '../database.types';
 
 /**
  * @name getSupabaseBrowserClient

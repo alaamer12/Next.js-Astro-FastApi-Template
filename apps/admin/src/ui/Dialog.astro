@@ -1,111 +1,118 @@
 ---
-import {clsx} from 'clsx';
-import type {HTMLAttributes} from 'astro/types';
+import { clsx } from 'clsx';
+import type { HTMLAttributes } from 'astro/types';
 
 export interface Props extends Omit<HTMLAttributes<'div'>, 'size'> {
-    id?: string;
-    open?: boolean;
-    size?: 'sm' | 'md' | 'lg' | 'xl' | 'full';
-    variant?: 'default' | 'none';
-    class?: string;
-    'aria-labelledby'?: string;
-    'aria-describedby'?: string;
+  id?: string;
+  open?: boolean;
+  size?: 'sm' | 'md' | 'lg' | 'xl' | 'full';
+  variant?: 'default' | 'none';
+  class?: string;
+  'aria-labelledby'?: string;
+  'aria-describedby'?: string;
 }
 
 const {
-    id,
-    open = false,
-    size = 'md',
-    variant = 'default',
-    class: className,
-    ...ariaProps
+  id,
+  open = false,
+  size = 'md',
+  variant = 'default',
+  class: className,
+  ...ariaProps
 } = Astro.props;
 
 const sizeStyles = {
-    sm: 'max-w-sm',
-    md: 'max-w-md',
-    lg: 'max-w-lg',
-    xl: 'max-w-xl',
-    full: 'max-w-full',
+  sm: 'max-w-sm',
+  md: 'max-w-md',
+  lg: 'max-w-lg',
+  xl: 'max-w-xl',
+  full: 'max-w-full',
 };
 
 const dialogClasses = clsx(
-    variant !== 'none' && 'fixed inset-0 z-50 flex items-center justify-center p-4',
-    !open && 'hidden'
+  variant !== 'none' &&
+    'fixed inset-0 z-50 flex items-center justify-center p-4',
+  !open && 'hidden',
 );
 
 const contentClasses = clsx(
-    variant !== 'none' && 'relative glass rounded-2xl p-6 w-full shadow-2xl',
-    variant !== 'none' && sizeStyles[size],
-    className
+  variant !== 'none' && 'glass relative w-full rounded-2xl p-6 shadow-2xl',
+  variant !== 'none' && sizeStyles[size],
+  className,
 );
 ---
 
 <div
-        id={id}
-        class={dialogClasses}
-        role="dialog"
-        aria-modal="true"
-        data-state={open ? 'open' : 'closed'}
-        {...ariaProps}
+  id={id}
+  class={dialogClasses}
+  role="dialog"
+  aria-modal="true"
+  data-state={open ? 'open' : 'closed'}
+  {...ariaProps}
 >
-    <!-- Backdrop -->
-    <div
-            class="fixed inset-0 bg-black/50 backdrop-blur-sm"
-            data-dialog-overlay
-            aria-hidden="true"
-    ></div>
+  <!-- Backdrop -->
+  <div
+    class="fixed inset-0 bg-black/50 backdrop-blur-sm"
+    data-dialog-overlay
+    aria-hidden="true"
+  >
+  </div>
 
-    <!-- Content -->
-    <div class={contentClasses} data-dialog-content>
-        <slot/>
-    </div>
+  <!-- Content -->
+  <div class={contentClasses} data-dialog-content>
+    <slot />
+  </div>
 </div>
 
 <script>
-    // Keyboard navigation and focus management
-    document.addEventListener('DOMContentLoaded', () => {
-        const dialogs = document.querySelectorAll('[role="dialog"]');
+  // Keyboard navigation and focus management
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialogs = document.querySelectorAll('[role="dialog"]');
 
-        dialogs.forEach(dialog => {
-            const overlay = dialog.querySelector('[data-dialog-overlay]');
-            const content = dialog.querySelector('[data-dialog-content]');
+    dialogs.forEach((dialog) => {
+      const overlay = dialog.querySelector('[data-dialog-overlay]');
+      const content = dialog.querySelector('[data-dialog-content]');
 
-            // Close on Escape key
-            dialog.addEventListener('keydown', ((e: KeyboardEvent) => {
-                if (e.key === 'Escape' && dialog.getAttribute('data-state') === 'open') {
-                    dialog.setAttribute('data-state', 'closed');
-                    dialog.classList.add('hidden');
-                }
-            }) as EventListener);
+      // Close on Escape key
+      dialog.addEventListener('keydown', ((e: KeyboardEvent) => {
+        if (
+          e.key === 'Escape' &&
+          dialog.getAttribute('data-state') === 'open'
+        ) {
+          dialog.setAttribute('data-state', 'closed');
+          dialog.classList.add('hidden');
+        }
+      }) as EventListener);
 
-            // Close on overlay click
-            overlay?.addEventListener('click', () => {
-                dialog.setAttribute('data-state', 'closed');
-                dialog.classList.add('hidden');
-            });
+      // Close on overlay click
+      overlay?.addEventListener('click', () => {
+        dialog.setAttribute('data-state', 'closed');
+        dialog.classList.add('hidden');
+      });
 
-            // Focus trap
-            const focusableElements = content?.querySelectorAll(
-                'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-            );
+      // Focus trap
+      const focusableElements = content?.querySelectorAll(
+        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+      );
 
-            if (focusableElements && focusableElements.length > 0) {
-                const firstElement = focusableElements[0] as HTMLElement;
-                const lastElement = focusableElements[focusableElements.length - 1] as HTMLElement;
+      if (focusableElements && focusableElements.length > 0) {
+        const firstElement = focusableElements[0] as HTMLElement;
+        const lastElement = focusableElements[
+          focusableElements.length - 1
+        ] as HTMLElement;
 
-                dialog.addEventListener('keydown', ((e: KeyboardEvent) => {
-                    if (e.key === 'Tab') {
-                        if (e.shiftKey && document.activeElement === firstElement) {
-                            e.preventDefault();
-                            lastElement.focus();
-                        } else if (!e.shiftKey && document.activeElement === lastElement) {
-                            e.preventDefault();
-                            firstElement.focus();
-                        }
-                    }
-                }) as EventListener);
+        dialog.addEventListener('keydown', ((e: KeyboardEvent) => {
+          if (e.key === 'Tab') {
+            if (e.shiftKey && document.activeElement === firstElement) {
+              e.preventDefault();
+              lastElement.focus();
+            } else if (!e.shiftKey && document.activeElement === lastElement) {
+              e.preventDefault();
+              firstElement.focus();
             }
-        });
+          }
+        }) as EventListener);
+      }
     });
+  });
 </script>

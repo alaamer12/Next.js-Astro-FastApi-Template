@@ -1,86 +1,99 @@
 ---
-import {clsx} from 'clsx';
-import type {HTMLAttributes, AriaRole} from 'astro/types';
+import { clsx } from 'clsx';
+import type { HTMLAttributes, AriaRole } from 'astro/types';
 
 export interface Props extends HTMLAttributes<'input'> {
-    type?: 'text' | 'email' | 'password' | 'number' | 'tel' | 'url' | 'search' | 'date' | 'time' | 'checkbox' | 'radio';
-    name?: string;
-    id?: string;
-    value?: string;
-    placeholder?: string;
-    disabled?: boolean;
-    required?: boolean;
-    readonly?: boolean;
-    autocomplete?: string;
-    size?: 'sm' | 'md' | 'lg';
-    variant?: 'default' | 'error' | 'none';
-    class?: string;
-    checked?: boolean;
-    role?: AriaRole | string;
-    'data-indeterminate'?: boolean;
-    'aria-label'?: string;
-    'aria-describedby'?: string;
-    'aria-invalid'?: boolean;
-    'aria-required'?: boolean;
+  type?:
+    | 'text'
+    | 'email'
+    | 'password'
+    | 'number'
+    | 'tel'
+    | 'url'
+    | 'search'
+    | 'date'
+    | 'time'
+    | 'checkbox'
+    | 'radio';
+  name?: string;
+  id?: string;
+  value?: string;
+  placeholder?: string;
+  disabled?: boolean;
+  required?: boolean;
+  readonly?: boolean;
+  autocomplete?: string;
+  size?: 'sm' | 'md' | 'lg';
+  variant?: 'default' | 'error' | 'none';
+  class?: string;
+  checked?: boolean;
+  role?: AriaRole | string;
+  'data-indeterminate'?: boolean;
+  'aria-label'?: string;
+  'aria-describedby'?: string;
+  'aria-invalid'?: boolean;
+  'aria-required'?: boolean;
 }
 
 const {
-    type = 'text',
-    name,
-    id,
-    value,
-    placeholder,
-    disabled = false,
-    required = false,
-    readonly = false,
-    autocomplete,
-    size = 'md',
-    variant = 'default',
-    class: className,
-    checked,
-    role,
-    'data-indeterminate': dataIndeterminate,
-    ...ariaProps
+  type = 'text',
+  name,
+  id,
+  value,
+  placeholder,
+  disabled = false,
+  required = false,
+  readonly = false,
+  autocomplete,
+  size = 'md',
+  variant = 'default',
+  class: className,
+  checked,
+  role,
+  'data-indeterminate': dataIndeterminate,
+  ...ariaProps
 } = Astro.props;
 
 // Base styles
-const baseStyles = 'w-full rounded-lg bg-bg-primary border text-text-primary transition-all focus:outline-none focus:ring-2 focus:ring-offset-0 disabled:opacity-50 disabled:cursor-not-allowed placeholder:text-text-tertiary';
+const baseStyles =
+  'w-full rounded-lg bg-bg-primary border text-text-primary transition-all focus:outline-none focus:ring-2 focus:ring-offset-0 disabled:opacity-50 disabled:cursor-not-allowed placeholder:text-text-tertiary';
 
 // Variant styles
 const variantStyles = {
-    default: 'border-border-default focus:border-symphony-primary focus:ring-symphony-primary',
-    error: 'border-red-500 focus:border-red-600 focus:ring-red-500',
-    none: '',
+  default:
+    'border-border-default focus:border-symphony-primary focus:ring-symphony-primary',
+  error: 'border-red-500 focus:border-red-600 focus:ring-red-500',
+  none: '',
 };
 
 // Size styles
 const sizeStyles = {
-    sm: 'px-3 py-2 text-sm',
-    md: 'px-4 py-3 text-base',
-    lg: 'px-5 py-4 text-lg',
+  sm: 'px-3 py-2 text-sm',
+  md: 'px-4 py-3 text-base',
+  lg: 'px-5 py-4 text-lg',
 };
 
 const classes = clsx(
-    variant !== 'none' && baseStyles,
-    variantStyles[variant],
-    variant !== 'none' && sizeStyles[size],
-    className
+  variant !== 'none' && baseStyles,
+  variantStyles[variant],
+  variant !== 'none' && sizeStyles[size],
+  className,
 );
 ---
 
 <input
-        type={type}
-        name={name}
-        id={id}
-        value={value}
-        placeholder={placeholder}
-        disabled={disabled}
-        required={required}
-        readonly={readonly}
-        autocomplete={autocomplete}
-        checked={checked}
-        role={role}
-        data-indeterminate={dataIndeterminate}
-        class={classes}
-        {...ariaProps}
+  type={type}
+  name={name}
+  id={id}
+  value={value}
+  placeholder={placeholder}
+  disabled={disabled}
+  required={required}
+  readonly={readonly}
+  autocomplete={autocomplete}
+  checked={checked}
+  role={role}
+  data-indeterminate={dataIndeterminate}
+  class={classes}
+  {...ariaProps}
 />

@@ -1,37 +1,32 @@
 ---
-import {clsx} from 'clsx';
-import type {HTMLAttributes} from 'astro/types';
+import { clsx } from 'clsx';
+import type { HTMLAttributes } from 'astro/types';
 
 export interface Props extends Omit<HTMLAttributes<'div'>, 'value'> {
-    id?: string;
-    value: string;
-    variant?: 'default' | 'none';
-    class?: string;
+  id?: string;
+  value: string;
+  variant?: 'default' | 'none';
+  class?: string;
 }
 
-const {
-    id,
-    value,
-    variant = 'default',
-    class: className,
-} = Astro.props;
+const { id, value, variant = 'default', class: className } = Astro.props;
 
 const classes = clsx(
-    variant !== 'none' && 'mt-4 focus:outline-none',
-    variant !== 'none' && 'data-[state=inactive]:hidden',
-    className
+  variant !== 'none' && 'mt-4 focus:outline-none',
+  variant !== 'none' && 'data-[state=inactive]:hidden',
+  className,
 );
 ---
 
 <div
-        id={id}
-        role="tabpanel"
-        class={classes}
-        data-tabs-content
-        data-value={value}
-        data-state="inactive"
-        tabindex="0"
-        hidden
+  id={id}
+  role="tabpanel"
+  class={classes}
+  data-tabs-content
+  data-value={value}
+  data-state="inactive"
+  tabindex="0"
+  hidden
 >
-    <slot/>
+  <slot />
 </div>
