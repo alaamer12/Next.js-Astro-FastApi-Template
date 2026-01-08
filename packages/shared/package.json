@@ -5,9 +5,13 @@
   "type": "module",
   "scripts": {
     "format": "prettier --check \"**/*.{ts,tsx}\"",
-    "typecheck": "tsc --noEmit",
-    "validate-env": "tsx scripts/validate-env.ts",
-    "test-env": "tsx scripts/test-env-config.ts"
+    "typecheck": "cross-env NODE_ENV=development tsc --noEmit",
+    "validate-env": "cross-env NODE_ENV=development tsx scripts/validate-env.ts",
+    "validate-env:prod": "cross-env NODE_ENV=production tsx scripts/validate-env.ts",
+    "test-env": "cross-env NODE_ENV=development tsx scripts/test-env-config.ts",
+    "test-env:prod": "cross-env NODE_ENV=production tsx scripts/test-env-config.ts",
+    "test": "cross-env NODE_ENV=test vitest run",
+    "test:watch": "cross-env NODE_ENV=test vitest"
   },
   "prettier": "@kit/prettier-config",
   "exports": {
