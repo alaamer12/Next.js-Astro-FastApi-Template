@@ -1,6 +1,6 @@
 import 'server-only';
 
-import { getSupabaseServiceRoleKey, warnServiceRoleKeyUsage as envWarnUsage } from './env';
+import { getNextjsSupabaseConfig } from '@kit/shared/env/nextjs';
 
 /**
  * @name getServiceRoleKey
@@ -12,7 +12,8 @@ import { getSupabaseServiceRoleKey, warnServiceRoleKeyUsage as envWarnUsage } fr
  */
 export function getServiceRoleKey() {
   try {
-    return getSupabaseServiceRoleKey();
+    const config = getNextjsSupabaseConfig();
+    return config.serviceRoleKey;
   } catch (error) {
     const message = 'Invalid Supabase Service Role/Secret Key. Please add the appropriate environment variable:\n' +
       '- For legacy keys: SUPABASE_SERVICE_ROLE_KEY\n' +
@@ -26,5 +27,11 @@ export function getServiceRoleKey() {
  * Displays a warning message if the Supabase Service Role is being used.
  */
 export function warnServiceRoleKeyUsage() {
-  envWarnUsage();
+  if (process.env.NODE_ENV !== 'production') {
+    const config = getNextjsSupabaseConfig();
+    const keyType = config.keyType === 'new' ? 'Secret Key' : 'Service Role Key';
+    console.warn(
+      `[Dev Only] This is a simple warning to let you know you are using the Supabase ${keyType}. Make sure it's the right call.`,
+    );
+  }
 }

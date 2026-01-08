@@ -5,7 +5,7 @@
  * (anon, service_role) to the new naming convention (publishable, secret).
  */
 
-import { getSupabaseEnv } from './env';
+import { baseEnv, getSupabaseKeys } from '../env';
 
 export interface KeyMigrationInfo {
   isLegacyKeysDisabled: boolean;
@@ -19,8 +19,8 @@ export interface KeyMigrationInfo {
  * Get information about the current key configuration and migration status
  */
 export function getKeyMigrationInfo(): KeyMigrationInfo {
-  const env = getSupabaseEnv();
-  const isLegacyDisabled = env.isLegacyKeysDisabled;
+  const keys = getSupabaseKeys(baseEnv);
+  const isLegacyDisabled = baseEnv.IS_LEGACY_KEYS_DISABLED;
   
   const recommendations: string[] = [];
   
@@ -40,9 +40,9 @@ export function getKeyMigrationInfo(): KeyMigrationInfo {
 
   return {
     isLegacyKeysDisabled: isLegacyDisabled,
-    keyType: isLegacyDisabled ? 'new' : 'legacy',
-    publicKeyName: isLegacyDisabled ? 'publishable' : 'anon',
-    secretKeyName: isLegacyDisabled ? 'secret' : 'service_role',
+    keyType: keys.keyType,
+    publicKeyName: keys.keyType === 'new' ? 'publishable' : 'anon',
+    secretKeyName: keys.keyType === 'new' ? 'secret' : 'service_role',
     recommendations,
   };
 }
@@ -59,8 +59,8 @@ export function validateKeyConfiguration(): {
   const warnings: string[] = [];
   
   try {
-    const env = getSupabaseEnv();
-    const isLegacyDisabled = env.isLegacyKeysDisabled;
+    const keys = getSupabaseKeys(baseEnv);
+    const isLegacyDisabled = baseEnv.IS_LEGACY_KEYS_DISABLED;
     
     if (isLegacyDisabled) {
       // Check for new key naming

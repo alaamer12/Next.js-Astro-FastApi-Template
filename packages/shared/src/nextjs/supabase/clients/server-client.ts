@@ -5,14 +5,14 @@ import { cookies } from 'next/headers';
 import { createServerClient } from '@supabase/ssr';
 
 import { Database } from '../database.types';
-import { getSupabaseClientConfig } from '@kit/shared/env';
+import { getNextjsSupabaseConfig } from '@kit/shared/env/nextjs';
 
 /**
  * @name getSupabaseServerClient
  * @description Creates a Supabase client for use in the Server.
  */
 export function getSupabaseServerClient<GenericSchema = Database>() {
-  const config = getSupabaseClientConfig();
+  const config = getNextjsSupabaseConfig();
 
   return createServerClient<GenericSchema>(config.url, config.anonKey, {
     cookies: {

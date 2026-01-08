@@ -1,12 +1,12 @@
-import { getSupabaseClientKeys as getEnvKeys } from './env';
+import { getNextjsSupabaseConfig } from '@kit/shared/env/nextjs';
 
 /**
  * Returns and validates the Supabase client keys from the centralized environment configuration.
  */
 export function getSupabaseClientKeys() {
-  const env = getEnvKeys();
+  const config = getNextjsSupabaseConfig();
   return {
-    url: env.url,
-    anonKey: env.anonKey,
+    url: config.clientUrl,
+    anonKey: config.anonKey,
   };
 }

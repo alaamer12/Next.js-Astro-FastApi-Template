@@ -5,7 +5,7 @@ import { type NextRequest, NextResponse } from 'next/server';
 import { createServerClient } from '@supabase/ssr';
 
 import { Database } from '../database.types';
-import { getSupabaseClientConfig } from '@kit/shared/env';
+import { getNextjsSupabaseConfig } from '@kit/shared/env/nextjs';
 
 /**
  * Creates a middleware client for Supabase.
@@ -17,7 +17,7 @@ export function createMiddlewareClient<GenericSchema = Database>(
   request: NextRequest,
   response: NextResponse,
 ) {
-  const config = getSupabaseClientConfig();
+  const config = getNextjsSupabaseConfig();
 
   return createServerClient<GenericSchema>(config.url, config.anonKey, {
     cookies: {

@@ -3,7 +3,7 @@ import 'server-only';
 import { createClient } from '@supabase/supabase-js';
 
 import { Database } from '../database.types';
-import { getSupabaseClientConfig, getSupabaseServiceRoleKey } from '@kit/shared/env';
+import { getNextjsSupabaseConfig } from '@kit/shared/env/nextjs';
 
 /**
  * @name getSupabaseServerAdminClient
@@ -16,9 +16,9 @@ export function getSupabaseServerAdminClient<GenericSchema = Database>() {
     );
   }
 
-  const config = getSupabaseClientConfig();
+  const config = getNextjsSupabaseConfig();
 
-  return createClient<GenericSchema>(config.url, getSupabaseServiceRoleKey(), {
+  return createClient<GenericSchema>(config.url, config.serviceRoleKey, {
     auth: {
       persistSession: false,
       detectSessionInUrl: false,

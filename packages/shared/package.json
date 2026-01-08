@@ -5,17 +5,21 @@
   "type": "module",
   "scripts": {
     "format": "prettier --check \"**/*.{ts,tsx}\"",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "validate-env": "tsx scripts/validate-env.ts",
+    "test-env": "tsx scripts/test-env-config.ts"
   },
   "prettier": "@kit/prettier-config",
   "exports": {
     "./logger": "./src/common/logger/index.ts",
     "./utils": "./src/utils.ts",
-    "./env": "./src/common/env.ts",
+    "./env": "./src/env/index.ts",
+    "./env/nextjs": "./src/env/nextjs.ts",
+    "./env/astro": "./src/env/astro.ts",
+    "./env/legacy": "./src/common/env.ts",
     "./supabase-key-migration": "./src/common/supabase-key-migration.ts",
     "./hooks": "./src/nextjs/hooks/index.ts",
     "./events": "./src/nextjs/events/index.tsx",
-    "./supabase/env": "./src/nextjs/supabase/env.ts",
     "./supabase/server-client": "./src/nextjs/supabase/clients/server-client.ts",
     "./supabase/server-admin-client": "./src/nextjs/supabase/clients/server-admin-client.ts",
     "./supabase/middleware-client": "./src/nextjs/supabase/clients/middleware-client.ts",
@@ -38,11 +42,14 @@
     "next": "16.1.1",
     "react": "19.2.3",
     "server-only": "^0.0.1",
-    "zod": "^3.25.32"
+    "tsx": "^4.21.0",
+    "zod": "^4.3.5"
   },
   "dependencies": {
     "@supabase/ssr": "^0.7.0",
     "@supabase/supabase-js": "2.75.0",
+    "@t3-oss/env-core": "^0.13.10",
+    "dotenv": "^17.2.3",
     "pino": "^10.0.0"
   },
   "typesVersions": {

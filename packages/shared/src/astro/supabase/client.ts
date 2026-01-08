@@ -5,7 +5,7 @@
  */
 
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
-import { getSupabaseClientConfig, getSupabaseServiceRoleKey } from '@kit/shared/env';
+import { getAstroSupabaseConfig } from '@kit/shared/env/astro';
 import type { Database } from '../database.types';
 
 // Client-side Supabase instance (browser)
@@ -20,9 +20,9 @@ export function createBrowserClient(): SupabaseClient<Database> {
     return browserClient;
   }
 
-  const config = getSupabaseClientConfig();
+  const config = getAstroSupabaseConfig();
   
-  browserClient = createClient<Database>(config.url, config.anonKey, {
+  browserClient = createClient<Database>(config.clientUrl, config.anonKey, {
     auth: {
       persistSession: true,
       autoRefreshToken: true,
@@ -38,7 +38,7 @@ export function createBrowserClient(): SupabaseClient<Database> {
  * This client uses the anon/publishable key and respects RLS
  */
 export function createServerClient(): SupabaseClient<Database> {
-  const config = getSupabaseClientConfig();
+  const config = getAstroSupabaseConfig();
   
   return createClient<Database>(config.url, config.anonKey, {
     auth: {
@@ -54,10 +54,9 @@ export function createServerClient(): SupabaseClient<Database> {
  * This client bypasses RLS - use with caution!
  */
 export function createAdminClient(): SupabaseClient<Database> {
-  const config = getSupabaseClientConfig();
-  const serviceRoleKey = getSupabaseServiceRoleKey();
+  const config = getAstroSupabaseConfig();
   
-  return createClient<Database>(config.url, serviceRoleKey, {
+  return createClient<Database>(config.url, config.serviceRoleKey, {
     auth: {
       persistSession: false,
       autoRefreshToken: false,

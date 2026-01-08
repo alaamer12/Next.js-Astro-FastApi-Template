@@ -2,17 +2,15 @@
  * Centralized environment configuration for SNDUK
  * This module manages all environment variables across all apps
  * Supports both new Supabase key naming (publishable, secret) and legacy keys (anon, service_role)
+ * 
+ * @deprecated Use @kit/shared/env instead for type-safe environment variables
  */
 
 import { z } from 'zod';
+import { baseEnv, getSupabaseKeys } from '../env';
 
-// Supabase environment schema
-const supabaseEnvSchema = z.object({
-  url: z.string().url('Invalid Supabase URL'),
-  anonKey: z.string().min(1, 'Supabase anon/publishable key is required'),
-  serviceRoleKey: z.string().min(1, 'Supabase service role/secret key is required'),
-  isLegacyKeysDisabled: z.boolean().default(false),
-});
+// Re-export the new environment configuration
+export { baseEnv as env, getSupabaseKeys } from '../env';
 
 // App environment schema
 const appEnvSchema = z.object({
@@ -20,57 +18,11 @@ const appEnvSchema = z.object({
   appName: z.string().default('SNDUK'),
 });
 
-/**
- * Check if legacy keys are disabled
- */
-function isLegacyKeysDisabled(): boolean {
-  const flag = process.env.IS_LEGACY_KEYS_DISABLED;
-  return flag === 'true' || flag === '1';
-}
-
-/**
- * Get Supabase configuration from environment variables
- * Works in both Node.js and browser environments
- * Supports both new and legacy key naming conventions
- */
+// Legacy functions for backward compatibility
 export function getSupabaseEnv() {
-  const url = process.env.SUPABASE_URL || process.env.PUBLIC_SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const legacyDisabled = isLegacyKeysDisabled();
-  
-  let anonKey: string | undefined;
-  let serviceRoleKey: string | undefined;
-
-  if (legacyDisabled) {
-    // Use new key naming convention
-    anonKey = process.env.SUPABASE_PUBLISHABLE_KEY || 
-              process.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY || 
-              process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-    
-    serviceRoleKey = process.env.SUPABASE_SECRET_KEY;
-  } else {
-    // Use legacy key naming convention with fallback to new names
-    anonKey = process.env.SUPABASE_ANON_KEY || 
-              process.env.PUBLIC_SUPABASE_ANON_KEY || 
-              process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
-              process.env.SUPABASE_PUBLISHABLE_KEY || 
-              process.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY || 
-              process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-    
-    serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY || 
-                     process.env.SUPABASE_SECRET_KEY;
-  }
-
-  return supabaseEnvSchema.parse({
-    url,
-    anonKey,
-    serviceRoleKey,
-    isLegacyKeysDisabled: legacyDisabled,
-  });
+  return getSupabaseKeys(baseEnv);
 }
 
-/**
- * Get app configuration from environment variables
- */
 export function getAppEnv() {
   return appEnvSchema.parse({
     nodeEnv: process.env.NODE_ENV,
@@ -80,7 +32,7 @@ export function getAppEnv() {
 
 export function validateEnv() {
   try {
-    const supabase = getSupabaseEnv();
+    const supabase = getSupabaseKeys(baseEnv);
     const app = getAppEnv();
     
     return {
@@ -103,10 +55,10 @@ export function validateEnv() {
  * Get Supabase client configuration for public use
  */
 export function getSupabaseClientConfig() {
-  const env = getSupabaseEnv();
+  const keys = getSupabaseKeys(baseEnv);
   return {
-    url: env.url,
-    anonKey: env.anonKey,
+    url: keys.url,
+    anonKey: keys.anonKey,
   };
 }
 
@@ -115,6 +67,6 @@ export function getSupabaseClientConfig() {
  * Use with caution - this key bypasses RLS
  */
 export function getSupabaseServiceRoleKey(): string {
-  const env = getSupabaseEnv();
-  return env.serviceRoleKey;
+  const keys = getSupabaseKeys(baseEnv);
+  return keys.serviceRoleKey;
 }
