@@ -23,14 +23,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </nav>
 
     <main class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
-      <div id="loading" class="flex justify-center items-center py-12">
-        <div
-          class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"
-        >
-        </div>
-      </div>
-
-      <div id="content" class="hidden">
+      <div id="content">
         <div class="px-4 py-6 sm:px-0">
           <div
             class="bg-white overflow-hidden shadow-sm rounded-lg border border-gray-200"
@@ -42,18 +35,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               <dl class="space-y-4">
                 <div>
                   <dt class="text-sm font-medium text-gray-500">Email</dt>
-                  <dd id="user-email" class="mt-1 text-sm text-gray-900"></dd>
+                  <dd id="user-email" class="mt-1 text-sm text-gray-900">Loading...</dd>
                 </div>
                 <div>
                   <dt class="text-sm font-medium text-gray-500">User ID</dt>
                   <dd id="user-id" class="mt-1 text-sm text-gray-900 font-mono">
+                    Loading...
                   </dd>
                 </div>
                 <div>
                   <dt class="text-sm font-medium text-gray-500">
                     Last Sign In
                   </dt>
-                  <dd id="last-signin" class="mt-1 text-sm text-gray-900"></dd>
+                  <dd id="last-signin" class="mt-1 text-sm text-gray-900">Loading...</dd>
                 </div>
               </dl>
             </div>
@@ -91,7 +85,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <script>
     import { supabase } from '../lib/supabase';
 
-    const loading = document.getElementById('loading') as HTMLDivElement;
     const content = document.getElementById('content') as HTMLDivElement;
     const error = document.getElementById('error') as HTMLDivElement;
     const logoutBtn = document.getElementById(
@@ -106,7 +99,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         } = await supabase.auth.getUser();
 
         if (authError || !user) {
-          loading.classList.add('hidden');
+          content.classList.add('hidden');
           error.classList.remove('hidden');
           return;
         }
@@ -120,11 +113,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             ? new Date(user.last_sign_in_at).toLocaleString()
             : 'N/A';
 
-        loading.classList.add('hidden');
         content.classList.remove('hidden');
+        error.classList.add('hidden');
       } catch (err) {
         console.error('Error checking auth:', err);
-        loading.classList.add('hidden');
+        content.classList.add('hidden');
         error.classList.remove('hidden');
       }
     }

@@ -5,12 +5,32 @@
  */
 import { type SupabaseClient, createClient } from '@supabase/supabase-js';
 
-import { getAstroSupabaseConfig } from '@kit/shared/env/astro';
-
 import type { Database } from '../database.types';
 
 // Client-side Supabase instance (browser)
 let browserClient: SupabaseClient<Database> | null = null;
+
+/**
+ * Get Supabase configuration safely for both client and server
+ */
+function getSupabaseConfig() {
+  if (typeof window !== 'undefined') {
+    // Client-side: Use import.meta.env (PUBLIC_ variables only)
+    // Cast to any to avoid TypeScript issues in shared package
+    const env = (import.meta as any).env;
+    return {
+      url: env?.PUBLIC_SUPABASE_URL || '',
+      clientUrl: env?.PUBLIC_SUPABASE_URL || '',
+      anonKey: env?.PUBLIC_SUPABASE_ANON_KEY || env?.PUBLIC_SUPABASE_PUBLISHABLE_KEY || '',
+      serviceRoleKey: '', // Not available on client side
+      keyType: 'legacy' as const,
+    };
+  } else {
+    // Server-side: Import T3-Env configuration
+    const { getAstroSupabaseConfig } = require('@kit/shared/env/astro');
+    return getAstroSupabaseConfig();
+  }
+}
 
 /**
  * Get Supabase client for browser use
@@ -21,7 +41,7 @@ export function createBrowserClient(): SupabaseClient<Database> {
     return browserClient;
   }
 
-  const config = getAstroSupabaseConfig();
+  const config = getSupabaseConfig();
 
   browserClient = createClient<Database>(config.clientUrl, config.anonKey, {
     auth: {
@@ -39,7 +59,7 @@ export function createBrowserClient(): SupabaseClient<Database> {
  * This client uses the anon/publishable key and respects RLS
  */
 export function createServerClient(): SupabaseClient<Database> {
-  const config = getAstroSupabaseConfig();
+  const config = getSupabaseConfig();
 
   return createClient<Database>(config.url, config.anonKey, {
     auth: {
@@ -55,7 +75,11 @@ export function createServerClient(): SupabaseClient<Database> {
  * This client bypasses RLS - use with caution!
  */
 export function createAdminClient(): SupabaseClient<Database> {
-  const config = getAstroSupabaseConfig();
+  const config = getSupabaseConfig();
+
+  if (!config.serviceRoleKey) {
+    throw new Error('Service role key not available. Admin client can only be used on server side.');
+  }
 
   return createClient<Database>(config.url, config.serviceRoleKey, {
     auth: {

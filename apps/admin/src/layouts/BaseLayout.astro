@@ -1,12 +1,11 @@
 ---
 // noinspection TypeScriptCheckImport
 import { ClientRouter } from 'astro:transitions';
-import LoadingProvider from '../components/Loading/LoadingProvider.astro';
 import AuthProvider from '../components/Auth/AuthProvider.astro';
 
 // noinspection ES6UnusedImports
 import { Head } from 'astro-capo';
-import '../styles/global.css';
+import '@snduk/style/globals.css';
 
 interface Props {
   title: string;
@@ -173,13 +172,11 @@ const {
     </style>
   </Head>
   <body class="font-sans antialiased">
-    <LoadingProvider>
-      <!-- Auth Provider - Initialize authentication state -->
-      <AuthProvider />
+    <!-- Auth Provider - Initialize authentication state -->
+    <AuthProvider />
 
-      <!-- Page Content -->
-      <slot />
-    </LoadingProvider>
+    <!-- Page Content -->
+    <slot />
 
     <script>
       function initGlobalNavigation() {

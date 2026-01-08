@@ -1,6 +1,6 @@
 ---
 import { clsx } from 'clsx';
-import type { HTMLAttributes, AriaRole } from 'astro/types';
+import type { HTMLAttributes } from 'astro/types';
 
 export interface Props extends HTMLAttributes<'input'> {
   type?:
@@ -27,7 +27,7 @@ export interface Props extends HTMLAttributes<'input'> {
   variant?: 'default' | 'error' | 'none';
   class?: string;
   checked?: boolean;
-  role?: AriaRole | string;
+  role?: string;
   'data-indeterminate'?: boolean;
   'aria-label'?: string;
   'aria-describedby'?: string;

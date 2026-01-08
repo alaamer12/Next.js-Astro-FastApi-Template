@@ -32,6 +32,7 @@
   "devDependencies": {
     "@kit/prettier-config": "workspace:*",
     "@kit/tsconfig": "workspace:*",
+    "@tailwindcss/postcss": "^4.1.18",
     "@types/node": "^20.17.10",
     "autoprefixer": "^10.4.21",
     "prettier": "^3.6.2",

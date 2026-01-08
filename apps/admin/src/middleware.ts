@@ -1,6 +1,5 @@
 import { defineMiddleware } from 'astro:middleware';
 
-import { getRouteAuthRequirement } from './lib/auth/guards';
 import { getDevUser, isDevMode } from './lib/dev-utils';
 
 export const onRequest = defineMiddleware(async (context, next) => {
@@ -146,20 +145,17 @@ export const onRequest = defineMiddleware(async (context, next) => {
     const devUser = getDevUser();
     locals.user = devUser;
     locals.session = {
-      access_token: 'dev-access-token',
-      refresh_token: 'dev-refresh-token',
-      expires_in: 3600,
-      expires_at: Math.floor(Date.now() / 1000) + 3600,
-      token_type: 'bearer',
-      user: devUser,
+      id: 'dev-session-id',
+      userId: devUser.id,
+      expiresAt: new Date(Date.now() + 3600 * 1000), // 1 hour from now
     };
     return next();
   }
 
   // Skip auth check during static build (no API available)
   // For static sites, auth must be handled client-side after page load
-  locals.user = null;
-  locals.session = null;
+  locals.user = undefined;
+  locals.session = undefined;
 
   // For static sites, skip server-side auth redirects
   // Client-side JavaScript will handle authentication and redirects
