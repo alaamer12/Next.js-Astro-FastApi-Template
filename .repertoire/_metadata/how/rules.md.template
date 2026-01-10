@@ -1,0 +1,147 @@
+
+### rules.md Template (Per Frontend App):
+
+```markdown
+# System Rules: [App Name]
+
+**Frontend App**: [app-name]
+**Framework**: [Next.js/Astro/.. {Version}/etc.]
+**Created**: [Date]
+**Last Updated**: [Date]
+
+---
+
+## Framework Version DetailS
+[Ask the user to mention THIS Version Details or Search on web for THIS version Details, Recommended to ALWAYS use Latest Version]
+
+
+## System Traits
+
+### Internationalization (i18n)
+- **Supported Languages**: [List of languages, e.g., English, Arabic, French]
+- **Default Language**: [Default language code, e.g., 'en']
+- **RTL Support**: [Yes/No - for right-to-left languages]
+- **Translation System**: [e.g., i18next, react-i18next, ..]
+- **Translation Function**: [e.g., `t()`, `useTranslation()`, `$t()`]
+
+### Technical Constraints
+- **Browser Support**: [Minimum browser versions]
+- **Mobile Support**: [Responsive requirements, PWA features]
+- **Framework Version**: [Specific framework version constraints]
+
+---
+
+## Implementation Rules
+
+### Text and Content Rules
+- **❌ FORBIDDEN**: Hardcoded text strings in components
+- **✅ REQUIRED**: All text must use translation function: `t('key.path')`
+- **✅ REQUIRED**: All text keys must be defined in translation JSON files
+- **✅ REQUIRED**: Meaningful key names (e.g., `button.submit` not `btn1`)
+- **✅ REQUIRED**: Fallback text for missing translations
+
+**Example:**
+```typescript
+// ❌ Wrong - hardcoded text
+<button>Submit Form</button>
+
+// ✅ Correct - using translation
+<button>{t('form.submit.button')}</button>
+```
+
+### Component Rules
+- **✅ REQUIRED**: All interactive elements must have `cursor-pointer`
+- **✅ REQUIRED**: All action components must have loading states
+- **✅ REQUIRED**: All form inputs must have validation feedback
+- **✅ REQUIRED**: All data components must have empty states
+- **✅ REQUIRED**: All components must handle error states gracefully
+
+### Styling Rules
+- **✅ REQUIRED**: Use design system tokens from `@x/y`
+- **✅ REQUIRED**: Follow responsive breakpoints defined in system
+- **❌ FORBIDDEN**: Inline styles (use Tailwind classes or CSS modules)
+- **✅ REQUIRED**: RTL-compatible layouts (if RTL support enabled)
+- **✅ REQUIRED**: Dark/light mode support (if theming enabled)
+
+### Data Handling Rules
+- **✅ REQUIRED**: Loading states for all async operations
+- **✅ REQUIRED**: Error boundaries for component error handling
+- **✅ REQUIRED**: Retry mechanisms for failed API calls
+- **✅ REQUIRED**: Optimistic updates where appropriate
+- **❌ FORBIDDEN**: Blocking UI during data operations
+
+### Asset Rules
+- **✅ REQUIRED**: Optimized images (WebP, AVIF when supported)
+- **✅ REQUIRED**: Lazy loading for images below the fold
+- **✅ REQUIRED**: Alt text for all images
+- **✅ REQUIRED**: Icon consistency (use approved icon library)
+- **❌ FORBIDDEN**: Large unoptimized assets
+
+### Accessibility Rules
+- **✅ REQUIRED**: Semantic HTML elements
+- **✅ REQUIRED**: ARIA labels for complex interactions
+- **✅ REQUIRED**: Keyboard navigation support
+- **✅ REQUIRED**: Focus indicators visible and consistent
+- **✅ REQUIRED**: Screen reader announcements for dynamic content
+
+### Form Rules
+- **✅ REQUIRED**: Client-side validation with server-side backup
+- **✅ REQUIRED**: Clear error messages with recovery guidance
+- **✅ REQUIRED**: Required field indicators
+- **✅ REQUIRED**: Form submission loading states
+- **✅ REQUIRED**: Success confirmation after form submission
+
+### Navigation Rules
+- **✅ REQUIRED**: Current page/section highlighting
+- **✅ REQUIRED**: Mobile-friendly navigation patterns
+- **✅ REQUIRED**: Loading indicators during page transitions
+- **❌ FORBIDDEN**: Navigation that breaks browser back button
+
+---
+
+## Code Patterns
+
+### Translation Usage
+```typescript
+// Component with translations
+import { useTranslation } from '@kit/i18n';
+
+function MyComponent() {
+  const { t } = useTranslation();
+  
+  return (
+    <div>
+      <h1>{t('page.title')}</h1>
+      <p>{t('page.description')}</p>
+      <button>{t('actions.save')}</button>
+    </div>
+  );
+}
+
+```
+
+### Loading State Pattern
+```typescript
+// Component with loading state
+...[AND So]
+```
+
+...
+
+---
+
+## Quality Checklist
+
+Before any component or page is considered complete, verify:
+
+### Content Compliance
+[List of Content Compliance]
+
+
+---
+
+## Notes
+
+[Additional app-specific rules and considerations]
+
+```
