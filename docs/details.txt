@@ -1,0 +1,1016 @@
+# SNDUK Platform - Combined Documentation
+
+**Generated:** 2026-01-12 16:06:54  
+**Directory:** E:\Freelance\Projects\Snduk\Snduk
+
+---
+
+## 01 - explaination.pdf
+
+### نظرة عامة على المشروع (Project Overview)
+
+A specialized digital platform for:
+- Displaying and analyzing investment funds
+- Comparing funds with each other (comparison page based on fixed data for each fund)
+- Helping investors make appropriate decisions based on (smart and interactive recommendation system):
+  - Performance
+  - Risks
+  - Cost
+  - Investment duration
+  - Investor personality
+
+The platform is not a news website, but an investment decision platform (Decision Support Platform).
+
+### أهداف المنصة (Objectives)
+
+- Simplifying complex information for investors
+- Providing comparison between funds
+- Recommending the most suitable funds for each investor
+- Building trust through explaining "Why this fund?"
+- Membership system linked to permissions
+- Multiple countries: eg/fund/xx, sa/fund/xx/, tr/fund/xx
+
+### أنواع المحتوى الأساسية (Core Entities)
+
+#### 3.1 صناديق الاستثمار (Funds)
+
+Each fund contains:
+- Fund name
+- Fund type (Stocks - Fixed Income - Balanced - etc.) (Independent page when clicking on fund type and category displays all funds of the same type)
+- Fund country
+- Fund currency
+- Inception date
+- Fund manager (Independent page when clicking on fund manager automatically displays all funds managed by them)
+- Today's unit price
+- Historical performance (Historical price record - date and price table + chart 1w, 1m, 3m, 6m, 1y, 5y)
+- Risk level
+- Management fees
+- Diversification degree
+- Stability degree
+- Overall Score
+
+#### 3.2 مديرو الصناديق / شركات إدارة الأصول (Asset Managers)
+
+For each manager:
+- Name
+- Brief description
+- Company country
+- Number of managed funds
+- Average performance
+- Independent page displaying all funds belonging to them
+
+#### 3.3 البيانات التاريخية (Historical Data)
+
+- Daily/periodic prices
+- Monthly/yearly returns
+- Performance changes
+- Used in:
+  - Charts
+  - Comparisons
+  - Score calculations
+
+### الصفحات الأساسية في المنصة (Pages)
+
+#### 4.1 الصفحة الرئيسية (Home Page)
+
+- Market overview
+- Best performing funds
+- Most stable funds
+- Quick comparison tools
+- "What if you invested 1000 pounds" (List of choices determined from dashboard showing performance over fixed time periods for some funds or assets with their profits)
+
+#### 4.2 صفحة الصندوق (Fund Profile Page)
+
+Includes:
+- Fund identity card
+- Fund name + Fund manager (Manager name is clickable)
+- Today's fund price
+- Performance indicators
+- Charts
+- Rating scores
+- "Add to Comparison" button
+- Simplified explanation of fund performance
+- Explanation and content about the fund and investment strategy
+
+#### 4.3 صفحة مدير الصندوق (Fund Manager Page)
+
+- Fund manager data
+- Automatic list of all funds belonging to them
+- Comparison between their funds
+- General statistics
+
+#### 4.4 صفحة المقارنة (Comparison Page)
+
+- Comparison between 2 to 5 funds maximum
+- Unified data table
+- Highlighting differences with colors
+- Sorting by overall score
+- Ability to re-sort and filter
+
+#### 4.5 صفحة الترشيحات (Recommendations)
+
+- Simple form for investor:
+  - Investment duration
+  - Risk level
+  - Goal (Growth - Income - Balance)
+- System suggests the most suitable funds
+- Display reason for recommendation for each fund
+
+### عقل المنصة (Business Logic / Engine)
+
+#### 5.1 نظام التقييم (Scoring System)
+
+For each fund, the following is calculated:
+- Performance Score
+- Risk Score
+- Cost Score
+- Stability Score
+- Diversification Score
+- Overall Score (Weighted)
+
+Weights are adjustable according to investor type.
+
+#### 5.2 محرك المقارنة (Comparison Engine)
+
+- Unifying data between funds
+- Comparison is done on the same criteria
+- Highlighting best and worst
+- Preventing illogical comparisons
+
+#### 5.3 محرك الترشيح (Recommendation Engine)
+
+Depends on:
+- Fund data
+- Investor data
+
+Produces:
+- Fund ranking
+- Suitability score
+- Decision explanation
+
+#### 5.4 الشرح الذكي (Explainability)
+
+For each recommendation:
+- Why this fund?
+- Strengths
+- Weaknesses
+- Suitable for whom? And not suitable for whom?
+
+### تجربة المستخدم (UX Requirements)
+
+- Clean and simple interface
+- Clear Cards
+- Responsive design (Desktop / Mobile)
+- High loading speed
+
+### قابلية التوسع المستقبلية (Future Scalability)
+
+The platform must be ready for:
+- Adding ETFs
+- Adding ready portfolios
+- Adding new markets
+- Opening external API
+- Paid membership system
+- Custom reports for users
+
+### ما لا نريده في المشروع (Out of Scope)
+
+- News website
+- Manual input only for everything
+- Solutions based on interface only
+- Logic hidden inside design
+- Unnecessary complexity for user
+
+### مخرجات المشروع المتوقعة (Deliverables)
+
+- Fully functional platform
+- Comparison system
+- Recommendation system
+- Fund and manager pages
+- Scalable structure
+- Simple internal documentation
+
+### المتطلبات الأساسية (Basic Requirements)
+
+#### 1) صفحة الصندوق (Fund Profile)
+
+Each fund has an independent page that includes:
+
+**أ) Page header + quick actions**
+- Fund code + Full name + Management company + Logo
+- "Compare" button to add fund to comparison list
+- (Optional) "Favorite/Follow" button
+
+**ب) Quick indicator cards**
+- Today's price/unit + Change percentage + Last update date
+- Total fund assets value (AUM / Toplam Değer)
+- Number of investors
+- Net flows (cash in/out)
+- (When available) Market share + number of units/documents + occupancy rate
+
+**ج) Interactive price chart**
+- Time frames: week/month/3 months/YTD/year/5 years (customizable)
+- Comparison option within chart with indicators/currencies/commodities (such as: stock index, USDTRY, EURTRY, gold/gram, Brent... etc.)
+- Data export CSV (preferred)
+
+**د) Tabs/sections within fund page**
+- Summary
+- Smart analysis (AI Analizi)
+- Portfolio distribution (Portföy Dağılımı)
+- Similar funds (Benzer Fonlar)
+- Fund positions/holdings (Fon Pozisyonları)
+- Historical data (Geçmiş Veriler)
+- Comments/community (Yorumlar)
+
+**هـ) Holdings analysis**
+- Top holdings by weights %
+- List of positions that were increased/decreased
+- Distribution report date + "Show history/Geçmişi Gör" option to track portfolio changes
+
+**و) Performance and risk tools**
+- "If you invested 1000... what happened?" for periods (1 month/3 months/6 months/year...)
+- Volatility/risk indicators (such as: historical volatility)
+- (Optional) Maximum drawdown
+
+**ز) Fund fact sheet**
+- Fund code, Founder/Management company, Category, Currency, Inception date
+- Annual management fees
+- Tax/Withholding (Stopaj)
+- Risk level
+- Settlement periods (Alış/Satış Valörü)
+- Is it available for trading via TEFAS
+- "Compatible/incompatible with participation/Islamic principles" mark
+
+### محرك توصيات ذكي (Smart Recommendation Engine - Rules now + AI-capable later)
+
+- User inputs: Risk level, investment duration, goal (growth/income/hedging), currency preference, Islamic compliance, fee sensitivity, drawdown tolerance
+- Outputs: Ranked list of most suitable funds + reason for selection
+- First version: Scoring and rules system
+- Architectural design ready to integrate AI later without rebuilding
+
+### "عقل المنصة" إلدارة البيانات والأسعار (Historical Data Engine)
+
+**أ) Organized storage**
+- Save daily prices/units for each fund
+- Save portfolio distribution snapshots by report date
+- Save fixed fund data (fees/risks/taxes/Valör...)
+- Log of update operations and errors (Logs)
+
+**ب) Customizable price sources**
+
+From dashboard I should be able to:
+- Add/modify/stop "data source" (API or Scraping or CSV)
+- Create "Mapping" between source fields and platform fields
+- Set update schedule for each source (WP-Cron)
+- Manual input and manual modification of prices/holdings with edit log
+- Import CSV/Excel according to clear template
+
+**ج) Data quality rules**
+- Handling missing data
+- Detecting outliers
+- Tracking who modified data, when and why
+
+### صفحة/أداة مقارنة الصناديق (Funds Comparison Page/Tool)
+
+- Compare 2 to 10 funds
+- Comparison includes: Return by periods, Volatility, Fees, Risks, AUM, Number of investors, Net flows
+- Performance comparison chart (normalized curves)
+- Filters + Sorting + Highlighting best within category
+
+---
+
+## 02 - SNDUK – Conversion & Monetization Logic Plan.pdf
+
+### الهدف (Goal)
+
+**Increase:**
+- Sign-up rate
+- Paid Conversion rate
+- User Retention
+
+**Without:**
+- Annoying user
+- Crude content blocking
+- Ruining browsing experience
+
+### مثال 1 (Example 1):
+
+**حفظ المقارنة (Save Comparison)**
+
+**Location:**
+Comparison page between funds
+
+**Expected behavior:**
+User:
+- Selected 2-5 funds
+- Compared data
+- Exerted mental effort
+
+**CTA:**
+Button: Save Comparison
+🔒 Save this comparison to refer to it later
+
+**Behavior:**
+- Free registered (limited by number): Unlimited comparison saves for premium membership
+
+### مثال 2 (Example 2):
+
+**التحليل الذكي (Explainability Engine)**
+
+**Location:**
+- Comparison page
+- Fund page
+
+**Segmentation:**
+
+| User Type | What Appears |
+|-----------|--------------|
+| Visitor | Analysis title only |
+| Free | Brief explanation (2-3 lines) |
+| Paid | Full analysis + reasons + scenarios |
+
+**Important note:** What's required in dashboard is ability to modify this, meaning possibly at the beginning it opens for visitor the ability to view completely.
+
+Like 3 options (close/open) - once closed, a message appears like: You must register a free account to view full XX
+Or for example for paid membership: This feature is available for pro membership only at price XXX pounds monthly
+
+**Clarification:** There must be ability to close page content completely for visitor / part of content / specific feature with directing to register on platform
+
+---
+
+## 03 - user-journey.pdf
+
+### رحلة المستخدم الكاملة (Complete User Journey):
+
+From first entry ← registers ← searches for fund ← adds it to comparison ← requests recommendation ← views technical analyses
+
+**Data sources:** Where will prices come from? (Ready API? Excel files? Manual input?)
+
+### الزائر (Visitor)
+
+User journey doesn't require registration to view the following:
+
+**1- Homepage displays:**
+- Multi-filter search engine to search for specific fund among published funds on platform
+- Filters (such as fund type - minimum investment amount - investment manager - ...)
+
+Homepage also displays:
+- A) Special section for news from blog - most suitable category is determined from dashboard
+- B) List of featured funds - selected manually from dashboard
+- C) What if you invested 1000 pounds (explained previously and shows results like following image)
+- D) Advertising space or more
+- E) Introduction to platform and invitation to free and paid subscription with display of features and benefits
+
+**2- Entering a fund page and exploring all data and details specific to it**
+
+But here some data will be hidden under title (Register free account now - to view part of internal details)
+And some other data shows its widget but content is hidden under title (Available only for premium subscribers at price *** pounds monthly)
+
+Example: [Section locked with lock icon when clicked without account registration shows the following]
+
+**3- Access to comparisons page is available for visitor**
+
+But stops after number of uses determined from dashboard and shows pop-up | free registration
+Then after number of uses determined from dashboard requires paid registration
+
+**4- Access to platform intelligence and choosing optimal fund and recommendations**
+
+Will be available for visitor the form that collects user data and when displaying results requires free registration || Then after number of uses determined from dashboard requires paid registration
+
+**Note:** This number is automatically renewed monthly and shows user "You have XX free comparisons remaining" and so on
+
+**Data sources will be from 3 sources:**
+Manual - and import from csv or excel - and ability to pull from site like bank or company site for example (not sure what the best technical solution will be) that company or bank has regular table they update prices in daily
+
+**Most important point regarding data** is it will be kept historically to manage recommendation and smart suggestions formula and view historical price record in any period and display monthly and yearly performance data and charts
+
+In form similar to intelligence that can execute required imagination for project
+And any subsequent developments we'll work on together God willing
+
+Example comparing two funds from fintables
+
+---
+
+## 04 - الصفحات التعريفية و القانونية.pdf
+
+### Note:
+All these pages must have ability to edit and update their content from editor inside dashboard
+- With ability to add new page / delete page
+- All content must be indexable SEO / SCHEMA
+- Confirmation: Footer and Header menu is capable of adding, deleting and modifying these pages and others
+
+**الصفحات التعريفية (Informational Pages):**
+- About Us
+- Why SNDUK
+- How We Work
+
+**الصفحات القانونية (Legal Pages):**
+- Disclaimer
+- Terms and Conditions
+- Privacy Policy
+- Data Usage Policy
+
+**التواصل والدعم (Contact and Support):**
+- Contact Us
+- FAQ
+- Help Center
+
+---
+
+## 05 - الصفحة الرئيسية.pdf
+
+### In addition to previously discussed matters, just confirmation:
+
+- Homepage displays multi-filter search engine to search for specific fund among published funds on platform
+- Filters (such as fund type - minimum investment amount - investment manager - ... - ....)
+
+**Homepage also displays:**
+- A) Special section for news from blog - most suitable category is determined from dashboard
+- B) List of featured funds - selected manually from dashboard
+- C) What if you invested 1000 (pounds) - explained previously
+- D) Cards displaying most searched & most compared & best performance - 3 separate adjacent cards
+- E) Advertising space or more
+- F) Introduction to platform and invitation to free and paid subscription with display of features and benefits
+
+**Core phrases in platform and CTA:**
+Should be editable from dashboard
+
+---
+
+## 06 - صفحة الاخبار.pdf
+
+### صفحة كل الأخبار (All News Page)
+
+Includes all published news with:
+- News title
+- Publication date
+- Icon showing impact type (Positive / Negative / Neutral)
+
+===
+
+### صفحة الخبر الواحد (Single News Page)
+
+**1- Displays news content**
+
+**2- CARD Affected funds includes:**
+- List of funds affected by news
+- Impact type (Positive / Negative / Neutral)
+- Why this impact? "Entered manually with entering affected funds"
+
+Example:
+This news may affect performance of following funds due to their concentration in sector...
+
+---
+
+## 07 - صفحة الاسهم + صفحة السهم الواحد.pdf
+
+### صفحة (كل الأسهم) تعرض (All Stocks Page Displays):
+
+**1- Search filter:**
+- Stock name
+- Country dropdown list
+- Index
+- Sector
+
+**2- Table displays:**
+- Stock name
+- Stock price
+- Last price update date
+- Sector
+- Number of funds
+- Average weight in funds
+
+### صفحة (السهم) الفردية (Individual Stock Page)
+
+**1- Header:**
+- Company name
+- Stock symbol
+- Price and last update date
+- Iconic image next to stock for company
+- Sector
+
+**2- Performance chart appears** for stock same principle as funds (1w / 1m / 3m / 6m / 1y) and under each period performance as percentage
+
+**3- Company information:**
+- Year of establishment
+- Chairman of board
+- Capital
+- Index
+- Text content
+
+**4- Funds investing in this stock:**
+- Fund name
+- Stock weight within fund
+
+**5- News related to fund**
+
+**Important notes:**
+- Linking content in dashboard with ability to close and open according to membership type or registered and unregistered (visitor) like other features
+- Stocks are linked to funds and serve them to support investor decision
+- Linked to alerts linked to funds
+
+---
+
+## 08 - صفحة التنبيهات.pdf
+
+### صفحة التنبيهات (Alerts Page):
+
+Linked to platform intelligence and at same time to each user because it depends on their portfolio and search and comparison operations but can appear for visitor as CTA so they're asked to register
+
+**4 cards:**
+- Important to me now
+- Potential opportunities
+- Warnings
+- General information
+
+A fund is displayed in each one with reason for alert reaching them
+
+**System learns from:**
+- Funds you visit
+- Comparisons you save
+- Time you spend on specific page
+
+**Example:**
+The fund you saved in comparison became less attractive than another alternative
+Reason: Change in flows/risks/relative performance
+Suggestion: Open updated comparison
+
+---
+
+## 09 & 14 - صفحة الصندوق الواحد - single fund.pdf
+
+### Required Content:
+
+**1. Fund data panel (displayed at top of page fixed with tab changes)**
+
+- Contains fund short name and small image - full fund name appears below
+- Compare fund button
+- Add fund to favorites icon
+- Fund price according to last update (and below price shows last update date)
+- Percentage change from immediately previous date like (+0.9%)
+
+============
+
+**2. Fund tabs panel:**
+(Fund details - Related news - Fund components - Competing funds - Historical performance)
+
+- Please note it opens in same frame but makes modification inside page and suffix is added to URL like:
+  eg/fund/misr4 then becomes eg/fund/misr4/news
+
+**Confirmation:** Content inside each part of content inside each TAB is opened and closed viewing permissions whether completely or partially inside it according to member level or visitor and paid and free
+And if permission doesn't match shows invitation to free or paid registration according to case
+
+Example: Register your free account now to view this advanced content
+Example: This advanced content is available for premium membership only at X (country currency)
+
+============
+
+### 2.1 Fund Details (TAB)
+
+Considered main interface when opening any individual fund page and includes:
+
+**2.1.1 Performance chart:**
+- Chart showing multiple time periods 1w/1m/3m/6m/1Y/5Y/All data
+- With clarification of percentage as total number for each period (16%) (example last month performance 29% last 3 months performance) under time period and so on
+- And ability to make comparison on CHART with fixed suggestions example fund performance vs dollar / gold / any tool added to suggestions as featured fund for example and is option within dashboard (attached example)
+
+**2.1.2 - Fund information card includes:**
+- Fund type (such as: stocks / cash / balanced / ..... / .......)
+- Fund owner entity (clickable opens page showing all funds for same owner entity (will be detailed internally later in separate explanation))
+- Fund manager (clickable opens page showing all funds for same fund manager (will be detailed internally later in separate explanation))
+- Management fees
+- Inception date
+- Fund code
+- Fund assets size (can be number or phrase "Not Disclosed")
+- Fund country
+
+============
+
+**2.1.3 Fund details and strategy:**
+Text content will be entered manually completely from dashboard (This is most important part in SEO point) - Certainly all other pages must be indexed
+
+============
+
+**2.1.4 Smart fund analysis:**
+Explainability Engine - Smart explanation + display of factors like (investment duration suitability + investor personality suitability) + maximum fund decline in one day + highest fund performance in one day (displays daily percentage for highest and lowest value occurred)
+
+============
+
+**2.1.5 Risk level:**
+Simple PIE CHART that is one color - green - yellow - orange
+With phrase low risk - medium risk - high risk
+With fixed explanation under each type
+From sentence added from dashboard (Example: High risk fund doesn't mean it's bad or dangerous level means nature of tools fund invests in are high risk... but with professional investment manager methods risks are managed efficiently and highest profitability achieved)
+
+============
+
+**2.1.6 Purchase and redemption:**
+- Purchase: Days (Saturday / ---- / ----)
+- Sale: Days (Saturday / ---- / ----)
+- How can I buy the fund?
+
+(This part displays names of platforms providing purchase as feature within dashboard and within each fund selecting from company list to be displayed in user interface as LOGO linked to link
+Besides these companies can possibly have page showing automatically available funds via this platform with text content like other features added from dashboard)
+
+============
+
+**2.1.7 What happened if you invested 1000 X (according to country currency fund belongs to)?**
+
+With display of time periods + fund display + alternatives options average performance of funds same type and gold and dollar and this part is capable of adding assets or deleting other assets from dashboard and their data is automatically pulled from databases)
+
+### Regarding other TABS:
+
+**2.2: Related news**
+Page displays news linked to fund directly or to fund category + news date
+
+============
+
+**2.3: Fund components**
+Page displays fund components whether stocks or other products
+In case components are unclear must enable adding them as percentages not affecting platform intelligence formulas and SCORING
+
+Example 1: (70% EGX33 index stocks + 30%) (sukuk / treasury bills)
+Example 2: (Stock X = 10% and Y = 20% and stock Z) % .. =
+
+============
+
+**2.4 Competing funds**
+This page displays all funds from same fund category and appears as table with return comparison as percentages only
+1W / 1M / 3M / 6M / 1Y
+
+============
+
+**2.5 Historical performance**
+This page displays table showing date and fund price and change rate compared to previous day only
+
+**Confirmation:** Content inside each part of content inside each TAB is opened and closed viewing permissions whether completely or partially inside it according to member level or visitor and paid and free
+And if permission doesn't match shows invitation to free or paid registration according to case
+
+Example: Register your free account now to view this advanced content
+Example: This advanced content is available for premium membership only at X (country currency)
+
+---
+
+## 10 - صفحة الفيديوهات و المحتوي التعليمي.pdf
+
+Page allows adding simple articles - video thumbnail appears outside
+And simple content + embed from YouTube
+
+---
+
+## 11 - صفحة المقارنة.pdf
+
+### صفحة المقارنة (Comparison Page):
+
+**Part One:**
+Comparison table between funds (2-5) maximum
+Remove fund - Add new fund
+
++ Save comparison button "Requires registration on platform or login"
+🔒 Save this comparison to refer to it later and benefit from investment alerts and analyses
+
+**Behavior:**
+- Not registered → Registration
+- Free registered → Save (limited number from dashboard) only
+- Paid → Unlimited save + automatic update
+
+**Important UX note:** Fix site Header when Scroll and keep fund names always visible
+
+**Comparison fields in table:**
+
+| Comparison Factor | Fund #1 | Fund #2 | Fund #3 |
+|---|---|---|---|
+| Last price | 000 EGP (shows last price date) | | |
+| Fund type (category) | | | |
+| Investment manager | | | |
+| Management fees | | | |
+| Assets size | | | |
+| Fund investment tools | | | |
+| Risk level | | | |
+| 1 year return | | | |
+
+**Must highlight best fund in green + worst in red**
+
+**Part Two: Smart Analysis (Explainability Engine)**
+
+Depends on platform intelligence and displays results in form of 4 widgets next to each other:
+
+🟢 Most suitable fund to achieve highest profitability
+🟡 Most suitable fund for stability - least risk
+🔵 Most suitable fund for short term
+🟣 Most suitable fund for long term
+
+And under each choice appears simple clarification because......... is explanation generated automatically from platform intelligence
+
+**Then another table:**
+Comparison elements for each fund:
+- Why superior?
+- (Investor Fit) displays: Who is this fund for? Who is it not suitable for?
+
+Examples:
+- "This fund achieved higher return due to its high concentration in stocks"
+- "This fund is more stable due to broader diversification"
+
+📌 This section:
+- Smart text
+- Built on formulas
+- Not human opinion
+
+**Part Three:**
+Chart
+Displays funds performance graphically in addition to other assets like gold and dollar
+
+---
+
+## 12 - صفحة مالك الصندوق.pdf
+
+### صفحة كل مالكي الصناديق (All Fund Owners Page)
+
+List of fund managers
+
+### صفحة مالك صندوق فردي (Individual Fund Owner Page)
+
+Example: Bank Misr funds
+
+HEADER displays entity name with identification image LOGO - THUMBNAIL
+Includes part of introductory content about owning entity
+Then table displays all owned funds and shows last year performance as percentage for each fund
+
+---
+
+## 13 - صفحة مدير الاستثمار.pdf
+
+### صفحة كل مديري الاستثمار (All Investment Managers Page)
+
+List of fund managers:
+- Company name
+- Number of owned funds
+
+Each company when clicked transfers to individual page
+
+### صفحة مدير استثمار فردي (Individual Investment Manager Page)
+
+Example: Misr Capital Asset Management funds
+
+HEADER displays investment manager name with identification image LOGO - THUMBNAIL
+Includes part of introductory content about owning entity
+Then table displays all owned funds and shows last year performance as percentage for each fund
+
+**Confirmation:** When clicking on any fund name transfers to individual fund page specific to fund
+
+---
+
+## 15 - عقل-المنصة-مطور.pdf
+
+# Platform Intelligence
+# Platform Intelligence & Decision Engine
+
+## أولاً: الفلسفة العامة للمنصة (First: Platform General Philosophy)
+
+The platform doesn't just answer the question "How much did this fund profit?" but asks:
+Is this fund good? And why? And does it suit this investor now?
+
+**Platform Golden Rule:**
+- No absolute number
+- No single judgment
+- No decision without explanation
+
+**Everything within platform is:**
+- Relative
+- Comparative
+- Explainable
+- Fully controllable from Dashboard
+
+## ثانياً: العوامل الأساسية (Second: Basic Factors - Scoring Factors)
+
+These are platform intelligence pillars.... Every investment fund is evaluated according to these factors and other factors that can be added:
+
+| Factor | Arabic Name | English Name | Mental Role |
+|---|---|---|---|
+| Performance | Historical Performance | Historical Performance | Does fund create real value? |
+| Risks | Risk Level | Risk Level | How much potential pain? |
+| Cost | Management Fees | Management Cost | Is return net and real? |
+| Stability | Performance Stability | Stability | Does it withstand during crises? |
+| Diversification | Portfolio Diversification | Diversification | Are risks smart or concentrated? |
+| Time | Investment Duration Suitability | Time Horizon Fit | Is timing appropriate? |
+| Behavior | Investor Personality Suitability | Investor Profile Fit | Will investor psychologically withstand it? |
+| News | Negative and Positive Related News Analysis | RELATED NEWS ANALYSIS | Are fund's upcoming expectations in upward or downward direction? |
+
+📌 Each factor produces Score from 0 to 100
+📌 Not entered manually
+
+## ثالثاً: كيف نحسب أي عامل؟ (Third: How Do We Calculate Any Factor?)
+
+1. Choose appropriate comparison group (Peer Group) from same category for example
+2. Extract real value from data
+3. Convert value to relative ranking (Rank)
+4. Convert ranking to Score from 0 to 100
+
+**General formula (for all factors):**
+```
+Score = 100 - Percentile(Value Within Peer Group)
+```
+
+Or in case of positive indicators:
+```
+Score = Percentile(Positive Metric)
+```
+
+📌 Percentile = Relative ranking within group
+📌 Absolute number doesn't matter, what matters is fund's position among its peers
+
+## رابعاً: شرح كل عامل بالتفصيل (Fourth: Detailed Explanation of Each Factor)
+
+### 1- Historical Performance
+
+**Intelligence question:**
+Does fund create value consistently or depend on luck?
+
+**Data used (automatically):**
+- Historical NAV prices
+- Benchmark NAV
+- Number of operating years
+
+**Derived values:**
+- CAGR
+- Alpha
+- Consistency Ratio
+
+**Formula:**
+```
+Performance Raw = (CAGR × 0.5) + (Alpha × 0.3) + (Consistency × 0.2)
+
+Then:
+Performance Score = Percentile(Performance Raw)
+```
+
+📌 Comparison only done with funds from same category and same country
+
+### 2- Risk Level
+
+**Intelligence question:**
+How much loss can investor bear before psychological collapse?
+
+**Data:**
+- Daily Returns
+- Drawdowns
+
+**Values:**
+- Volatility
+- Max Drawdown
+
+**Formula:**
+```
+Risk Raw = (Volatility × 0.6) + (Max Drawdown × 0.4)
+
+Risk Score = 100 - Percentile(Risk Raw)
+```
+
+📌 Higher risk = lower Score
+
+### 3- Management Cost
+
+**Intelligence question:**
+Does fund quietly consume investor's profits?
+
+**Data:**
+- Expense Ratio
+
+**Formula:**
+```
+Cost Score = 100 - Percentile(Expense Ratio)
+```
+
+📌 Relatively cheaper = more investment-smart
+
+### 4- Stability
+
+**Intelligence question:**
+How does fund behave in crises?
+
+**Data:**
+- Recovery Time
+- Return Variance
+
+**Formula:**
+```
+Stability Raw = (Recovery Time × 0.5) + (Volatility × 0.5)
+
+Stability Score = 100 - Percentile(Stability Raw)
+```
+
+### 5- Diversification
+
+**Intelligence question:**
+Are risks distributed or concentrated?
+
+**Data:**
+- Top Holdings %
+- Sector Weights
+
+**Formula:**
+```
+Concentration Index = Top Holdings %
+Diversification Score = 100 - Concentration Index
+```
+
+### 6- Time Horizon Fit
+
+**Intelligence question:**
+Is this fund suitable for chosen investment duration?
+
+**Rules-based logic:**
+```
+IF Investor Horizon < Fund Minimum Horizon
+→ Time Fit = 0
+ELSE
+→ Time Fit = 100
+```
+
+📌 This is more filtering factor than number
+
+### 7- Investor Profile Fit
+
+**Intelligence question:**
+Is investor psychologically capable of continuing?
+
+**Formula:**
+```
+Behavior Fit Score = 100 - ABS(Investor Risk - Fund Risk)
+```
+
+### 8- Related News Analysis
+
+**Idea:**
+Do recent news indicate positive or negative direction?
+
+**Inputs:**
+- News related to fund or its sector
+- News classification (Positive / Negative / Neutral)
+- News date
+
+## خامساً: Rules Engine – قلب الذكاء (Fifth: Rules Engine - Heart of Intelligence)
+
+**Basic rule:**
+Rules = Adjustable human decisions
+- Not fixed code
+- Not rigid logic
+- Fully managed from dashboard
+
+**Types of rules:**
+
+1. **Exclusion rules (Hard Stop):**
+```
+IF Risk Score < X
+→ Exclude Fund
+```
+
+2. **Deduction rules:**
+```
+IF Cost Score < X
+→ Overall Score -= Y
+```
+
+3. **Enhancement rules:**
+```
+IF Stability > X AND Horizon = Long
+→ Overall Score += Y
+```
+
+**Rule characteristics:**
+- Enable / Disable
+- Priority order
+- Scope by country
+- Scope by investor type
+
+## سادساً: Weights Engine – عقل المستثمر (Sixth: Weights Engine - Investor Mind)
+
+**Ready Profiles:**
+
+**Conservative:**
+Likes sleeping comfortably & achieving return without risk
+
+**Balanced:**
+Wants growth with safety & stability
+
+**Aggressive:**
+Accepts high volatility, searches for high return
+
+**Example (Balanced investor):**
+
+| Factor | Weight |
+|---|---|
+| Performance | 30% |
+| Risk | 25% |
+| Cost | 15% |
+| Stability | 15% |
+| Diversification | 15% |
+
+```
+Overall Score = Σ (Factor Score × Weight)
+```
+
+📌 All weights managed from Dashboard
+📌 User when registering chooses best profile describing them from three and controllable later from dashboard
+
+## سابعاً: Explainability Engine – الشرح الذكي (Seventh: Explainability

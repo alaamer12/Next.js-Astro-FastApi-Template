@@ -1,0 +1,145 @@
+# HOOK Mode - Project Architecture
+
+**Project Type**: Monorepo
+**Website Mode**: HOOK
+**Frontend Applications**: Web App (@snduk/web), Admin Panel (@snduk/admin)
+**Created**: January 12, 2026
+
+---
+
+## Project Architecture Overview
+
+### Monorepo Structure
+```
+snduk/
+├── apps/                    # Application layer
+│   ├── web/                 # Next.js user-facing platform (@snduk/web)
+│   ├── admin/               # Astro admin panel (@snduk/admin)
+│   └── backend/             # FastAPI Python backend
+├── packages/                # Shared libraries
+│   ├── features/            # Feature-specific packages
+│   ├── shared/              # Core utilities and configuration
+│   ├── ui/                  # Component library
+│   ├── i18n/                # Internationalization
+│   └── style/               # Design system and global styles
+├── tooling/                 # Development tools
+│   ├── prettier/            # Code formatting configuration
+│   ├── typescript/          # TypeScript configuration
+│   └── supabase-manager/    # Database management utilities
+└── docs/                    # Project documentation
+```
+
+### Frontend Applications
+
+#### Identified Frontend Apps
+- **Web App**: Next.js 16.1.1 user-facing platform for fund discovery and analysis
+- **Admin Panel**: Astro 5.14.4 admin interface for fund and data management
+
+#### Multi-App Design Strategy
+- **Shared Design System**: All frontend apps use `@kit/ui` and `@snduk/style`
+- **App-Specific Adaptations**: Each app can have unique page layouts while maintaining system coherence
+- **Cross-App Consistency**: Core components and design tokens remain consistent
+- **App-Specific Components**: Each app can extend the design system for specific needs
+
+### Page Organization Structure
+```
+.repertoire/
+├── practice/                  # Practice files used by Page Implementer Model Mode
+├── design/                  # System-level design files
+│   ├── design_shell.md
+│   ├── design_methodology.md
+│   ├── design_motion.md
+│   └── design_coherence.md
+└── pages/                   # App-specific page designs
+    ├── web/                 # Pages for Web App
+    │   ├── rules.md         # System rules and traits for web app
+    │   ├── page_001_[name]/
+    │   ├── page_002_[name]/
+    │   └── ...
+    ├── admin/               # Pages for Admin Panel
+    │   ├── rules.md         # System rules and traits for admin app
+    │   ├── page_001_[name]/
+    │   ├── page_002_[name]/
+    │   └── ...
+    └── complementary_pages.md # System-wide meta pages
+```
+
+### System Rules & Traits
+Each frontend application has its own `rules.md` file that defines:
+
+#### System Traits
+- **Internationalization**: Language support, default language, RTL requirements
+- **Content Management**: Translation systems, dynamic content handling
+- **Technical Constraints**: Browser support, framework limitations
+
+#### Implementation Rules
+- **Text Handling**: No hardcoded strings, use translation functions
+- **Component Patterns**: Consistent feedback patterns, loading states
+- **Data Handling**: Error handling strategies, offline support
+- **Styling Rules**: CSS conventions, responsive patterns
+- **Asset Management**: Image optimization, icon usage
+
+### Development Flow
+
+#### Design Implementation Process
+1. **System Design** → Design tokens in `@snduk/style`
+2. **Component Design** → Specifications reference `@kit/ui` components
+3. **Feature Implementation** → Use existing components or extend in `packages/features/`
+4. **App Integration** → Compose features in respective frontend apps
+
+#### Multi-App Design Considerations
+- **Shared Components**: Core UI components work across all frontend apps
+- **App-Specific Styling**: Each app can have unique themes while using same design tokens
+- **Responsive Patterns**: Consistent responsive behavior across all apps
+- **Navigation Patterns**: Each app may have different navigation needs
+
+#### Package Dependencies
+- Apps depend on packages: `@kit/ui`, `@kit/shared`, `@snduk/style`
+- Features depend on shared: `@kit/shared`, `@kit/ui`
+- UI package is foundation for all visual components
+- Style package provides design tokens for entire system
+
+### Build System
+- **Turborepo**: Orchestrates builds across workspace
+- **Bun**: Package manager with workspace support
+
+---
+
+## Design Implementation Guidelines
+
+### Multi-App Design Strategy
+1. **System Coherence**: Maintain consistent design language across all apps
+2. **App Differentiation**: Allow each app to have unique personality within system bounds
+3. **Component Reuse**: Maximize component sharing between apps
+4. **User Experience**: Consider user journeys that span multiple apps
+
+### HOOK Mode Characteristics
+- **Quick Engagement**: Users spend 5 seconds - 10 minutes per session
+- **Visual Impact**: Immediate comprehension of fund performance data
+- **Mobile-First**: Responsive design for on-the-go analysis
+- **Content Clarity**: Clear financial data presentation and insights
+
+### Reference Platform
+- **Inspiration**: Fintables (Turkish financial analysis platform)
+- **Similar Approach**: Fund/stock analysis with quick data discovery
+- **User Pattern**: Quick lookups, performance checks, comparison views
+
+### Import Patterns for Design Specs
+```typescript
+// Base UI primitives (always available)
+import { Button, Card, Input } from '@kit/ui'
+
+// Composed components (business logic)
+import { FundCard, PerformanceChart } from '@kit/features'
+
+// Styling and design tokens
+import '@snduk/style/globals.css'
+```
+
+### Design Token Usage
+- Colors, typography, spacing defined in `@snduk/style`
+- Tailwind classes automatically available across all packages
+- CSS variables for dynamic theming support
+- Consistent design language across all frontend apps
+
+---
