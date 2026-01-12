@@ -2,7 +2,7 @@
 
 **Project Type**: Monorepo
 **Website Mode**: HOOK
-**Frontend Applications**: Web App (@snduk/web), Admin Panel (@snduk/admin)
+**Frontend Applications**: Web App <Nextjs> (@snduk/web), Admin Panel <Astro> (@snduk/admin)
 **Created**: January 12, 2026
 
 ---
@@ -36,13 +36,13 @@ snduk/
 ├── apps/                    # Application layer
 │   ├── web/                 # Next.js user-facing platform (@snduk/web)
 │   ├── admin/               # Astro admin panel (@snduk/admin)
-│   └── backend/             # FastAPI Python backend
-├── packages/                # Shared libraries
-│   ├── features/            # Feature-specific packages
-│   ├── shared/              # Core utilities and configuration
-│   ├── ui/                  # Component library
-│   ├── i18n/                # Internationalization
-│   └── style/               # Design system and global styles
+│   └── backend/             # FastAPI Python backend (@snduk/backend)
+├── packages/                # Shared libraries workspace
+│   ├── features/            # Feature-specific packages workspace
+│   ├── shared/              # Core utilities and configuration (@kit/shared)
+│   ├── ui/                  # Component library (@kit/ui)
+│   ├── i18n/                # Internationalization (@kit/i18n)
+│   └── style/               # Design system and global styles (@snduk/style)
 ├── tooling/                 # Development tools
 │   ├── prettier/            # Code formatting configuration
 │   ├── typescript/          # TypeScript configuration
@@ -53,8 +53,18 @@ snduk/
 ### Frontend Applications
 
 #### Identified Frontend Apps
-- **Web App**: Next.js 16.1.1 user-facing platform for fund discovery and analysis
-- **Admin Panel**: Astro 5.14.4 admin interface for fund and data management
+
+**Web App**: Next.js 16.1.1 user-facing platform for fund discovery and analysis
+- **Purpose**: Primary user interface for SNDUK financial platform
+- **Technology**: Next.js with App Router, React 19.2.3
+- **Focus**: SEO optimization, professional UX, Arabic-first design
+- **Users**: Cautious investors (35-55) seeking fund comparison and analysis
+
+**Admin Panel**: Astro 5.14.4 admin interface for fund and data management
+- **Purpose**: Internal tool for fund managers and platform administrators
+- **Technology**: Astro with vanilla JS/TS, no heavy frameworks
+- **Focus**: Performance, simplicity, efficient data management
+- **Users**: Internal staff managing fund data and platform content
 
 #### Multi-App Design Strategy
 - **Shared Design System**: All frontend apps use `@kit/ui` and `@snduk/style`
@@ -66,19 +76,18 @@ snduk/
 ```
 .repertoire/
 ├── practice/                  # Practice files used by Page Implementer Model Mode
-├── design/                  # System-level design files
+├── design/                    # System-level design files
 │   ├── design_shell.md
 │   ├── design_methodology.md
 │   ├── design_motion.md
+│   ├── design_components.md
 │   └── design_coherence.md
-└── pages/                   # App-specific page designs
-    ├── web/                 # Pages for Web App
-    │   ├── rules.md         # System rules and traits for web app
-    │   ├── page_001_[name]/
-    │   ├── page_002_[name]/
+└── pages/                     # App-specific page designs
+    ├── web/                   # Pages for Next.js web application
+    │   ├── rules.md           # System rules and traits for web app
     │   └── ...
-    ├── admin/               # Pages for Admin Panel
-    │   ├── rules.md         # System rules and traits for admin app
+    ├── admin/                 # Pages for Astro admin panel
+    │   ├── rules.md           # System rules and traits for admin app
     │   ├── page_001_[name]/
     │   ├── page_002_[name]/
     │   └── ...
@@ -99,6 +108,13 @@ Each frontend application has its own `rules.md` file that defines:
 - **Data Handling**: Error handling strategies, offline support
 - **Styling Rules**: CSS conventions, responsive patterns
 - **Asset Management**: Image optimization, icon usage
+
+**Example Rules (SNDUK Project):**
+- All text must use `t()` function for i18n support
+- Web app prioritizes SEO with Server Components by default
+- Admin panel uses Astro + vanilla JS for maximum performance
+- Arabic-first design with respectful cultural messaging
+- Premium subscription visual indicators across both apps
 
 ### Development Flow
 
@@ -151,7 +167,8 @@ Each frontend application has its own `rules.md` file that defines:
 import { Button, Card, Input } from '@kit/ui'
 
 // Composed components (business logic)
-import { FundCard, PerformanceChart } from '@kit/features'
+import { Sidebar, Navigation } from '@kit/features/navigation'
+import { FundCard, ComparisonTable } from '@kit/features/funds'
 
 // Styling and design tokens
 import '@snduk/style/globals.css'
