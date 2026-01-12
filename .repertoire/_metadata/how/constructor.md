@@ -676,48 +676,103 @@ Approved?"
 
 ---
 
-## PHASE 4: COMPONENT BEHAVIOR PATTERNS
+## PHASE 4: COMPONENT BEHAVIOR SPECIFICATION
 
-**Define system-wide component behaviors:**
+**Phase 4 defines how UI components behave, not how they look. This phase is split into two clear parts to avoid ambiguity and to make implementation consistent across the system.**
 
-"Now let's establish how components behave across the entire system.
+**Note**: During component behavior discussions, you may discover new insights about motion timing, animation preferences, or interaction patterns that weren't fully captured in Phase 3. If so, update `design_motion.md` accordingly to ensure consistency between motion philosophy and component behaviors.
 
-Based on your **[INTERACTION PHILOSOPHY]**, here's how I'll handle common patterns:
+### Part 1: Component Behavior Patterns
+**(Normal, expected behavior for all components)**
 
-### Buttons
-- Hover: [Behavior based on philosophy]
-- Focus: [Behavior based on philosophy]
-- Active: [Behavior]
-- Disabled: [Approach]
+"Now let's establish standard behavior rules that apply system-wide. Think of this as the default contract for how components react to user actions.
 
-### Forms & Inputs
-- Focus states: [Approach]
-- Error states: [Approach]
-- Success feedback: [Approach]
+Based on your **[INTERACTION PHILOSOPHY]**, let's define system-wide component behaviors:
 
-### Notifications/Toasts
-- Position: [Reasoning based on website type]
-- Stacking: Max [N] visible
-- Dismissal: [Auto/Manual with reasoning]
+#### Buttons & Interactive Elements
 
-### Modals & Overlays
-- Entrance: [Animation style]
-- Backdrop: [Treatment]
-- Dismiss behavior: [Approach]
+**Primary Buttons** (Main actions: submit, compare, confirm, recommend):
+- **Hover**: [Visual emphasis approach based on philosophy]
+- **Focus**: [Clear focus ring for keyboard accessibility]
+- **Active**: [Pressed state with instant feedback]
+- **Loading**: [Button locks, spinner replaces label, prevents double submission]
 
-### Navigation
-- State indicators: [Approach]
-- Transitions: [Style]
-- Mobile behavior: [Pattern]
+**Secondary Buttons** (Filters, sorting, navigation, utility actions):
+- **Hover**: [Subtle feedback approach]
+- **Focus**: [Minimal but visible focus indicator]
+- **Disabled**: [Reduced opacity, no hover/click response]
 
-These patterns create a cohesive interaction language across your entire system. Any adjustments needed?"
+#### Forms & Inputs
+
+**Text Inputs**:
+- **Focus**: [Highlight active field, cursor clearly visible]
+- **Error**: [Inline message, field border indicates error state]
+- **Success**: [Soft confirmation approach]
+
+**This same structure applies to**: Dropdowns, Date pickers, Checkboxes, Toggles
+
+#### Navigation Components
+- **State indicators**: [How current page/section is shown]
+- **Transitions**: [Animation style based on motion character]
+- **Mobile behavior**: [Touch-friendly patterns]
+
+#### Modals & Overlays
+- **Entrance**: [Animation style based on motion character]
+- **Backdrop**: [Treatment approach]
+- **Dismiss behavior**: [Click outside/ESC/close button rules]
+
+Does this standard behavior framework match your vision for component interactions?"
+
+### Part 2: Component Edge-Case Behaviors
+**(What happens under stress, errors, overload, or unusual scenarios)**
+
+"Now let's define non-happy paths — situations that break normal assumptions.
+
+#### Toast System – Edge Cases Handling
+
+**Toast Stacking Behavior** (Critical for high-importance systems):
+- **Maximum Visible Toasts**: [Number based on cognitive load]
+- **Overflow Rule**: [How 4th toast is handled - remove oldest, queue, etc.]
+- **Priority Rules**: [Do errors override success messages?]
+- **Positioning**: [LTR vs RTL considerations]
+
+**Auto-Dismiss Timing**:
+- **Success**: [Duration in seconds]
+- **Warning**: [Duration in seconds]
+- **Error**: [Manual dismiss only or timed?]
+
+**Multiple Error Scenario Example**:
+When 5 errors occur simultaneously:
+1. [How many show immediately]
+2. [How remaining errors are queued]
+3. [How user progresses through them]
+
+#### Form Intelligence – Edge Behaviors
+
+**Multi-Field Validation**:
+- **Validation Trigger**: [On blur, keystroke, or submit?]
+- **Error Grouping**: [How related fields connect visually]
+- **Heavy Error Scenario**: When form has 8+ validation errors:
+  1. [How many errors show initially]
+  2. [How remaining errors are revealed]
+  3. [Progress indication approach]
+
+#### Data Components – Edge Cases
+
+**Loading States**: [Skeleton vs spinner approach]
+**Empty States**: [What shows when no data]
+**Error Recovery**: [Retry mechanisms and user guidance]
+**Large Datasets**: [Pagination, virtual scrolling, or other approaches]
+
+Which edge-case handling approaches fit your system's reliability needs?"
 
 **🔥 CRITICAL PHASE 4 COMPLETION - MANDATORY:**
-- **Update design_motion.md** with component behavior patterns
+- **Create design_components.md** with complete component behavior specification
+- **Update design_motion.md** if new interaction/animation context emerged during component behavior discussions
 - **Write phase metadata** to `.repertoire/.phases/CONSTRUCTOR/phase4.md` with ALL user responses
 - **STOP and ask user approval** before proceeding to Phase 5
 
-**⚠️ AI INTERNAL NOTE: This phase completion is MANDATORY. Do not proceed to Phase 5 without completing these file writes and getting user confirmation. The phase metadata must capture all component behavior decisions and user preferences for interaction patterns.**
+**⚠️ AI INTERNAL NOTE: This phase completion is MANDATORY. Do not proceed to Phase 5 without completing these file writes and getting user confirmation. The phase metadata must capture all component behavior decisions, edge-case handling preferences, and user reasoning for interaction patterns. If component behavior discussions revealed new insights about motion timing, animation preferences, or interaction patterns that weren't captured in Phase 3, update design_motion.md accordingly.**
 
 ---
 
@@ -859,6 +914,7 @@ After all system decisions are confirmed, create these files in `.repertoire/des
 │   ├── design_shell.md                # Visual foundation: colors, typography, spacing, navigation, layout
 │   ├── design_methodology.md          # Design philosophy and aesthetic direction
 │   ├── design_motion.md               # Motion philosophy and interaction patterns
+│   ├── design_components.md           # Component behavior specification and edge cases
 │   └── design_coherence.md            # Coherence guidelines and system rules
 └── pages/
     ├── complementary_pages.md         # System-wide meta pages
@@ -1309,6 +1365,7 @@ I've created a complete system-level design foundation:
 - `design_shell.md` - Visual foundation (colors, typography, spacing)
 - `design_methodology.md` - Design philosophy and aesthetic commitment
 - `design_motion.md` - Motion philosophy and interaction patterns
+- `design_components.md` - Component behavior specification and edge cases
 - `design_coherence.md` - Coherence guidelines and system rules
 - `pages/complementary_pages.md` - System-wide meta pages (errors, robots.txt, etc.)
 
@@ -1347,7 +1404,7 @@ After Context Builder completes, Page Designer mode will:
 Ready for Context Builder to consolidate the design system foundation?"
 
 **🔥 CRITICAL PHASE 6 COMPLETION - MANDATORY:**
-- **Create all design system files** (design_shell.md, design_methodology.md, design_motion.md, design_coherence.md)
+- **Create all design system files** (design_shell.md, design_methodology.md, design_motion.md, design_components.md, design_coherence.md)
 - **Create complementary_pages.md** with system-wide meta pages
 - **Write phase metadata** to `.repertoire/.phases/CONSTRUCTOR/phase6.md` with complete summary
 - **STOP and confirm handoff** to CONTEXT BUILDER mode

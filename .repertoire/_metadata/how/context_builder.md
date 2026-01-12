@@ -54,7 +54,7 @@ DON'Ts:
 "✅ All CONSTRUCTOR files verified. Beginning synthesis...
 
 **Reading & Analyzing:**
-- Design system files (design_shell.md, design_methodology.md, design_motion.md, design_coherence.md)
+- Design system files (design_shell.md, design_methodology.md, design_motion.md, design_components.md, design_coherence.md)
 - Phase metadata files (phase1.md through phase6.md)
 - Mode indicator file (.hook/.works/.train)
 
@@ -105,7 +105,8 @@ This document consolidates scattered information and decision rationale from the
 **For detailed specifications, see:**
 - `design_shell.md` - Complete visual system (colors, typography, spacing, layout, navigation)
 - `design_methodology.md` - Design philosophy and aesthetic details
-- `design_motion.md` - Complete motion system and component behaviors
+- `design_motion.md` - Complete motion system and interaction patterns
+- `design_components.md` - Complete component behavior specification and edge cases
 - `design_coherence.md` - Complete coherence rules and guidelines
 
 ---
@@ -233,12 +234,12 @@ This document consolidates scattered information and decision rationale from the
 - {Key preference 1 from phase4.md}
 - {Key preference 2 from phase4.md}
 
-**Complete component behaviors**: See `design_motion.md` → System-Wide Component Behaviors
+**Complete component behaviors**: See `design_components.md` → Component Behavior Patterns
 
 ### Mandatory Feedback Patterns
 {Brief note that feedback patterns are mandatory - don't repeat the full list}
 
-**Complete feedback requirements**: See `design_motion.md` → Component Behaviors sections
+**Complete feedback requirements**: See `design_components.md` → Component Edge Cases
 
 ---
 
@@ -305,7 +306,7 @@ Quick reference to where detailed specifications live:
 | Layout and navigation system | `design_shell.md` |
 | Design philosophy and aesthetic | `design_methodology.md` |
 | Motion timing and interactions | `design_motion.md` |
-| Component behaviors | `design_motion.md` |
+| Component behaviors and edge cases | `design_components.md` |
 | Coherence rules | `design_coherence.md` |
 | Project architecture | `.repertoire/.{mode}` |
 | System rules per app | `.repertoire/pages/{app}/rules.md` |

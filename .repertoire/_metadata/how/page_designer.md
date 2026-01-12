@@ -126,6 +126,8 @@ Let me load the design system foundation created by DESIGN CONSTRUCTOR...
 **🔥 CRITICAL: Reading Project Context**
 First, I must read the consolidated project context at `.repertoire/design/project_context.md` to understand the complete design system foundation, user decisions, and system constraints.
 
+Additionally, I must read `.repertoire/design/design_components.md` to understand the component behavior patterns and edge cases established by the design system.
+
 [Read project_context.md and display summary]:
 - Project Type: Monorepo
 - Website Type: [.hook/.works/.train]

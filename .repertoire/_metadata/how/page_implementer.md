@@ -94,7 +94,11 @@ Features that are **not currently planned** but might be needed in the future:
     - Aesthetic direction
     - Component architecture
     - Build system
-2. Reading `rules.md` for [app-name]...
+2. Reading `design_components.md`...
+    - Component behavior patterns
+    - Edge case handling
+    - Feedback requirements
+3. Reading `rules.md` for [app-name]...
     - Text handling (i18n)
     - Component patterns
     - Styling rules
