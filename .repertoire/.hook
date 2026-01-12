@@ -7,6 +7,27 @@
 
 ---
 
+## ⚠️ CRITICAL DESIGN SYSTEM SYNC REQUIREMENT
+
+**WHENEVER YOU EDIT `design_shell.md` OR `packages/style/globals.css` ENSURE THEY ARE IN SYNC**
+
+These two files must always reflect the same design tokens:
+- `packages/style/globals.css` - Contains the actual CSS variables and implementation
+- `.repertoire/design/design_shell.md` - Contains the documentation and categorization of those variables
+
+**Sync Process:**
+1. When adding new CSS variables to `globals.css`, document them in `design_shell.md`
+2. When updating design decisions in `design_shell.md`, implement them in `globals.css`
+3. Always categorize variables by: Colors, Typography, Spacing, Motion, Premium, Shadows, Utilities
+4. Keep variable names and values identical between both files
+
+**Why This Matters:**
+- Developers need accurate documentation that matches implementation
+- Design system consistency depends on synchronized tokens
+- Premium subscription features rely on coordinated styling variables
+
+---
+
 ## Project Architecture Overview
 
 ### Monorepo Structure
