@@ -64,11 +64,36 @@ Even Forced provides consistent, harmonious feedback across all interaction type
 - **Reasoning**: Seamless navigation builds platform confidence
 
 ### Charts & Data Visualization
-- **Load Animation**: Data points animate in sequentially (0.1s stagger)
-- **Hover**: Smooth tooltip appearance with relevant data
-- **Premium**: Enhanced interactivity with smooth zoom and pan
-- **Updates**: Smooth transitions when data changes (0.5s ease-out)
-- **Reasoning**: Professional data presentation that doesn't distract from analysis
+- **Load Animation**: Data points grow from baseline like financial growth (0.1s stagger)
+- **Hover**: Smooth tooltip with contextual data cards and soft shadow bloom
+- **Premium**: Enhanced interactivity with smooth zoom, pan, and z-axis transitions
+- **Updates**: Smooth transitions when data changes (0.5s ease-out) with brief teal highlights
+- **Time Period Selection**: Sliding highlight moves like liquid mercury across periods
+- **Reasoning**: Professional data presentation that doesn't distract from financial analysis
+
+### Fund Cards (SNDUK-Specific)
+- **Hover**: Reveals data preview strip sliding up from bottom with key metrics
+- **Premium Cards**: Additional geometric border pattern with gentle pulse (3s cycle)
+- **Loading**: Expanding concentric circles mirroring fund's risk level visualization
+- **Data Updates**: Numbers count up from 0 to actual value (0.8s duration) with cascade highlights
+- **Error State**: Gentle shake (0.3s) followed by amber warning border
+- **Comparison Selection**: Smooth checkmark animation with teal accent
+- **Reasoning**: Builds confidence in financial data through sophisticated, trustworthy animations
+
+### Toast System (Financial Platform Specific)
+- **Entrance**: Slide-in with gentle bounce (0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55))
+- **Stacking**: New toasts push existing ones down with elastic easing
+- **Dismissal**: Fade-out with scale-down (0.3s ease-out) for satisfying closure
+- **Priority Handling**: Financial errors take precedence with enhanced visual treatment
+- **Premium Enhancement**: Subtle glow borders on success toasts
+- **Reasoning**: Critical financial notifications need confident, professional presentation
+
+### Comparison System
+- **Add to Compare**: Fund card duplicates and shrinks as it flies to comparison bar
+- **Visual Connection**: Connecting lines show relationships between compared funds
+- **Remove Animation**: Card dissolves into particles forming fund's performance curve
+- **Table Morph**: Sophisticated transition from cards to comparison table
+- **Reasoning**: Makes complex fund comparison feel intuitive and visually connected
 
 ### Premium Features
 - **Badge Animation**: Subtle pulse effect on premium badges (2s interval)
