@@ -350,8 +350,8 @@ Each frontend application has its own `rules.md` file that defines:
 ...
 
 #### Component Usage Flow
-1. **Design System Tokens** → `packages/x/` (Global design tokens)
-2. **Base Primitives** → `packages/ui/y/` (Atomic components)
+1. **Design System Tokens** → `x/y/` (Global design tokens)
+2. **Base Primitives** → `x/y/z/` (Atomic components)
 ...
 
 ### Development Flow
@@ -370,7 +370,7 @@ Each frontend application has its own `rules.md` file that defines:
 
 #### Package Dependencies
 - Apps depend on packages: `@a/b`, `@x/y`, `@y/v`
-- Features depend on shared: `@kit/ui`, `@kit/shared`
+- Features depend on shared: `@a/b`, `@c/d`
 - UI package is foundation for all visual components
 - Style package provides design tokens for entire system
 
@@ -1325,7 +1325,7 @@ This system avoids generic AI aesthetics like [LIST AVOIDED PATTERNS] and commit
 **Multi-App Design Strategy:**
 - **System Coherence**: Consistent design language across all frontend apps
 - **App Differentiation**: Each app can have unique personality within system bounds
-- **Component Reuse**: Maximize sharing of `@kit/ui` components between apps
+- **Component Reuse**: Maximize sharing of `@a/b` components between apps
 - **User Experience**: Consider user journeys that may span multiple apps
 
 **Component Implementation Strategy:**
@@ -1333,21 +1333,33 @@ This system avoids generic AI aesthetics like [LIST AVOIDED PATTERNS] and commit
 - Extend `@a/b/c` for new business components
 
 **Next Step:**
-Individual pages will be designed by PAGE DESIGNER mode, which will:
+The design system foundation is complete. Context Builder mode will now:
+1. Consolidate all design decisions and user reasoning
+2. Create unified project context document
+3. Prepare handoff to Page Designer mode
+
+After Context Builder completes, Page Designer mode will:
 1. Ask which frontend app you want to design pages for
 2. Follow these system guidelines and reference the established component architecture
 3. Create app-specific page designs in `.repertoire/pages/[app-name]/`
 4. Ensure coherence across all frontend applications
 
-Ready to move to page-level design? Which frontend application should we start with?"
+Ready for Context Builder to consolidate the design system foundation?"
 
 **🔥 CRITICAL PHASE 6 COMPLETION - MANDATORY:**
 - **Create all design system files** (design_shell.md, design_methodology.md, design_motion.md, design_coherence.md)
 - **Create complementary_pages.md** with system-wide meta pages
 - **Write phase metadata** to `.repertoire/.phases/CONSTRUCTOR/phase6.md` with complete summary
-- **STOP and confirm handoff** to PAGE DESIGNER mode
+- **STOP and confirm handoff** to CONTEXT BUILDER mode
 
 **⚠️ AI INTERNAL NOTE: This is the FINAL phase completion for CONSTRUCTOR. All design system files must be written before handoff. The phase metadata must include a complete summary of the entire design system created and all user decisions made across all phases.**
+
+**HANDOFF TO CONTEXT BUILDER:**
+Design Constructor hands off to Context Builder mode, which will:
+1. Read all design system files and phase metadata
+2. Consolidate scattered information into unified project context
+3. Create navigation map to detailed specifications
+4. Prepare consolidated context for Page Designer mode
 
 ---
 
