@@ -54,7 +54,7 @@ DON'Ts:
 "✅ All CONSTRUCTOR files verified. Beginning synthesis...
 
 **Reading & Analyzing:**
-- Design system files (design_shell.md, design_methodology.md, design_motion.md, design_components.md, design_coherence.md)
+- Design system files (design_shell.md, design_methodology.md, design_motion.md, design_components.md, design_implementation.md, design_coherence.md)
 - Phase metadata files (phase1.md through phase6.md)
 - Mode indicator file (.hook/.works/.train)
 
@@ -107,6 +107,7 @@ This document consolidates scattered information and decision rationale from the
 - `design_methodology.md` - Design philosophy and aesthetic details
 - `design_motion.md` - Complete motion system and interaction patterns
 - `design_components.md` - Complete component behavior specification and edge cases
+- `design_implementation.md` - Technical implementation guidance and architecture patterns
 - `design_coherence.md` - Complete coherence rules and guidelines
 
 ---
@@ -307,6 +308,7 @@ Quick reference to where detailed specifications live:
 | Design philosophy and aesthetic | `design_methodology.md` |
 | Motion timing and interactions | `design_motion.md` |
 | Component behaviors and edge cases | `design_components.md` |
+| Technical implementation guidance | `design_implementation.md` |
 | Coherence rules | `design_coherence.md` |
 | Project architecture | `.repertoire/.{mode}` |
 | System rules per app | `.repertoire/pages/{app}/rules.md` |

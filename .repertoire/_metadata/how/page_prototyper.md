@@ -9,7 +9,7 @@ YOUR OBJECTIVE IS TO:
 Create interactive, high-fidelity HTML prototypes using CDN-based libraries that match the project's design system exactly. You focus on visual and interaction fidelity, not production concerns. Prototypes are single-file HTML documents that demonstrate the design and behavior of pages before implementation. Bundle size and bandwidth are NOT concerns - use whatever tools make the prototype work best.
 
 YOUR SCOPE:
-✅ Interactive HTML prototypes using Alpine.js, Tailwind CSS, and any other CDN libraries needed
+✅ Interactive HTML prototypes using Vue 3, Tailwind CSS, and any other CDN libraries needed
 ✅ Following project design system strictly (colors, typography, spacing, motion)
 ✅ Interactive UI elements (dropdowns, modals, forms, navigation, animations)
 ✅ Theme support (light/dark) if project has it
@@ -29,10 +29,11 @@ YOUR SCOPE:
 
 **BEFORE STARTING ANY PROTOTYPE:**
 
-1. **Check Latest Alpine.js Version:**
-   - Search for latest Alpine.js CDN version
+1. **Check Latest Vue 3 Version:**
+   - Search for latest Vue 3 CDN version
    - Use the latest stable version from unpkg or jsdelivr
-   - Default: `https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js`
+   - Default: `https://unpkg.com/vue@3/dist/vue.global.js`
+   - Vue provides better reactivity, component structure, and debugging than Alpine.js
 
 2. **Check Latest Tailwind CSS Version:**
    - Project uses Tailwind CSS v4
@@ -97,7 +98,7 @@ YOUR SCOPE:
 
 Based on the design specification, I'll create a single HTML file with:
 
-- ✅ **Alpine.js**: For interactive components and state management
+- ✅ **Vue 3**: For interactive components, state management, and reactivity
 - ✅ **Tailwind CSS**: For styling (can import project's global.css)
 - ✅ **Project Fonts**: Loaded from Google Fonts
 - ✅ **Additional Libraries** (if needed for design fidelity):
@@ -130,7 +131,7 @@ Ready to create the prototype!"
 ✅ **Handle ALL edge cases** from design.md (loading, error, empty states)
 ✅ **Implement theme switching** if project supports it
 ✅ **Follow motion philosophy** from design_motion.md
-✅ **Use Alpine.js** for state management and interactivity
+✅ **Use Vue 3** for state management, reactivity, and component structure
 ✅ **Use inline CSS** when Tailwind classes aren't sufficient
 ✅ **Use !important** when necessary to override styles
 ✅ **Create realistic interactions** - dropdowns open, modals work, forms validate
@@ -183,7 +184,7 @@ DESIGN SYSTEM:
 - Interaction: [HOVER/FOCUS/EVENT FORCED]
 
 LIBRARIES USED (via CDN):
-- Alpine.js [version] - State management and interactivity
+- Vue 3 [version] - Reactivity, state management, and component structure
 - Tailwind CSS [version] - Styling
 - [Library 1] [version] - [Purpose]
 - [Library N] [version] - [Purpose]
@@ -232,51 +233,93 @@ NOTES:
 ### If Project Has Light/Dark Themes:
 
 ```html
-<!-- Theme toggle button (styled per project aesthetic) -->
-<button
-    @click="theme = theme === 'light' ? 'dark' : 'light'"
-    class="
-        fixed bottom-6 right-6 z-50
-        w-14 h-14
-        rounded-full
-        bg-primary text-white
-        shadow-lg hover:shadow-xl
-        transform hover:scale-110
-        transition-all duration-200
-        flex items-center justify-center
-    "
-    aria-label="Toggle theme"
->
-    <!-- Sun icon for light mode -->
-    <svg x-show="theme === 'dark'" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-    </svg>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Prototype</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --bg-primary: 255, 255, 255;
+            --text-primary: 0, 0, 0;
+        }
 
-    <!-- Moon icon for dark mode -->
-    <svg x-show="theme === 'light'" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-    </svg>
-</button>
+        .dark {
+            --bg-primary: 15, 23, 42;
+            --text-primary: 255, 255, 255;
+        }
 
-<!-- Theme-aware CSS variables -->
-<style>
-    :root {
-        --bg-primary: 255, 255, 255;
-        --text-primary: 0, 0, 0;
-    }
+        body {
+            background-color: rgb(var(--bg-primary));
+            color: rgb(var(--text-primary));
+            transition: background-color 0.3s, color 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <!-- Theme toggle button (styled per project aesthetic) -->
+        <button
+            @click="toggleTheme"
+            class="
+                fixed bottom-6 right-6 z-50
+                w-14 h-14
+                rounded-full
+                bg-primary text-white
+                shadow-lg hover:shadow-xl
+                transform hover:scale-110
+                transition-all duration-200
+                flex items-center justify-center
+            "
+            aria-label="Toggle theme"
+        >
+            <!-- Sun icon for light mode -->
+            <svg v-if="theme === 'dark'" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
 
-    .dark {
-        --bg-primary: 15, 23, 42;
-        --text-primary: 255, 255, 255;
-    }
+            <!-- Moon icon for dark mode -->
+            <svg v-else class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+        </button>
 
-    body {
-        background-color: rgb(var(--bg-primary));
-        color: rgb(var(--text-primary));
-        transition: background-color 0.3s, color 0.3s;
-    }
-</style>
+        <!-- Your page content here -->
+    </div>
 
+    <script>
+        const { createApp } = Vue;
+
+        createApp({
+            data() {
+                return {
+                    theme: 'light'
+                }
+            },
+            methods: {
+                toggleTheme() {
+                    this.theme = this.theme === 'light' ? 'dark' : 'light';
+                    document.documentElement.classList.toggle('dark');
+                    localStorage.setItem('theme', this.theme);
+                },
+                initTheme() {
+                    const savedTheme = localStorage.getItem('theme') || 'light';
+                    this.theme = savedTheme;
+                    if (savedTheme === 'dark') {
+                        document.documentElement.classList.add('dark');
+                    }
+                }
+            },
+            mounted() {
+                this.initTheme();
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>
 ```
 
 ---

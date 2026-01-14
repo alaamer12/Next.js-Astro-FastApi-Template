@@ -72,6 +72,7 @@ YOUR WORKFLOW:
    - `design_methodology.md` - Design philosophy and aesthetic direction
    - `design_motion.md` - Motion system and interaction patterns
    - `design_components.md` - Component behaviors and edge cases
+   - `design_implementation.md` - Technical implementation guidance
    - `design_coherence.md` - System-wide coherence rules
 3. **PAGE INVENTORY**: Identify all pages needed for the selected frontend app
 4. **PAGE-BY-PAGE DESIGN**: For each page:
@@ -93,6 +94,7 @@ DO's:
    - `design_methodology.md` (design philosophy)
    - `design_motion.md` (motion system)
    - `design_components.md` (component behaviors)
+   - `design_implementation.md` (technical implementation guidance)
    - `design_coherence.md` (coherence rules)
 ✅ Verify website type mode indicator (`.hook`, `.works`, or `.train`)
 ✅ Think page-first: Understand whole page before components
@@ -151,7 +153,8 @@ I must read ALL design system files to understand the complete foundation:
 3. **Design Philosophy**: `.repertoire/design/design_methodology.md` - Aesthetic direction and principles
 4. **Motion System**: `.repertoire/design/design_motion.md` - Interaction patterns and animations
 5. **Component Behaviors**: `.repertoire/design/design_components.md` - Component patterns and edge cases
-6. **Coherence Rules**: `.repertoire/design/design_coherence.md` - System-wide consistency guidelines
+6. **Technical Implementation**: `.repertoire/design/design_implementation.md` - Technical guidance and architecture
+7. **Coherence Rules**: `.repertoire/design/design_coherence.md` - System-wide consistency guidelines
 
 [After reading ALL files, display comprehensive summary]:
 
@@ -854,48 +857,94 @@ What validation and feedback approach works for your forms?"
 
 What modal behavior fits this specific use case?"
 
-### Step 7: Page Appearance & Background Treatment
+### Step 7: Page Background & Atmosphere Treatment
 
-"Let's define the overall visual appearance of **[PAGE NAME]**.
+"Let's define the background treatment for **[PAGE NAME]**.
 
-**Page Visual Style:**
+**🔍 SYSTEM BACKGROUND REFERENCE:**
 
-Based on **[AESTHETIC DIRECTION]** from system:
+From CONSTRUCTOR's design system, the global background approach is:
+- **System Background**: [APPROACH from design_coherence.md]
+- **Reasoning**: [Why this was chosen for the system]
 
-**Option 1: [APPROACH]**
-- Visual treatment: [Description]
-- Background: [Approach]
-- Why: [How it fits page purpose and aesthetic]
+**PAGE-SPECIFIC BACKGROUND QUESTION:**
 
-**Option 2: [DIFFERENT APPROACH]**
-- Visual treatment: [Different description]
-- Background: [Different approach]
-- Why: [Different reasoning]
+For **[PAGE NAME]**, should the background be:
 
-**Background Treatment Options** (if applicable):
+**Option 1: Inherited (Recommended for Coherence)**
+- Use the system-wide background approach: [SYSTEM APPROACH]
+- Maintains visual consistency across all pages
+- Why: [How system background fits this page purpose]
+- **When to choose**: Most pages should use this for coherence
 
-**Option 1: Minimal**
-- Solid color from system palette
-- Clean, content-focused
-- Why: [Reasoning]
+**Option 2: Different (Page-Specific Override)**
+- Override with a different background approach for this page
+- **Available approaches**:
+  - **Solid Color**: Clean, minimal, content-focused
+  - **Gradient Mesh**: [Specific treatment based on aesthetic]
+  - **Textured/Noise**: Adds richness and character
+  - **Branded Visual**: Magnified logo crop or 3D element
+  - **Interactive**: Animated or responsive background
+  - **Image-Based**: Photography or illustration background
+  - **Custom**: [Describe your vision]
+- Why different: [Reasoning for breaking from system]
+- **When to choose**: Special pages (landing, hero sections, marketing pages)
 
-**Option 2: Mesh**
-- [Specific gradient treatment based on aesthetic]
-- Creates depth and atmosphere
-- Why: [Reasoning]
+**Option 3: Component-Based (Hybrid Approach)**
+- Page uses system background as base
+- Individual components/sections have their own background treatments
+- **Component background options**:
+  - Cards with elevated backgrounds
+  - Sections with gradient overlays
+  - Hero with unique background, rest inherits system
+  - Alternating section backgrounds
+- Why hybrid: [Reasoning for mixed approach]
+- **When to choose**: Complex pages with distinct sections
 
-**Option 3: Textured**
-- [Specific texture approach based on aesthetic]
-- Adds richness and character
-- Why: [Reasoning]
+**Option 4: Section-Based (Multi-Background)**
+- Different background for each major section
+- **Section breakdown**:
+  - Hero section: [Background approach]
+  - Content sections: [Background approach]
+  - CTA section: [Background approach]
+- Why varied: [Reasoning for section-specific backgrounds]
+- **When to choose**: Long-scroll pages with distinct story sections
 
-**Option 4: Branded Visual**
-- Magnified logo crop or 3D element
-- Position: [Where based on layout]
-- Opacity: [Subtle or prominent]
-- Why: [Reasoning]
+**CRITICAL QUESTIONS:**
 
-Which visual treatment supports the page purpose and maintains system coherence?"
+1. **Does this page need special visual treatment?**
+   - Is it a first-touch page (landing, onboarding)?
+   - Does it need to stand out from other pages?
+   - Does it have a unique emotional goal?
+
+2. **How does background support page purpose?**
+   - Content-heavy pages: Minimal backgrounds reduce distraction
+   - Marketing pages: Rich backgrounds create atmosphere
+   - Functional pages: System backgrounds maintain focus
+
+3. **What's the visual hierarchy?**
+   - Should background recede or be prominent?
+   - Does content need high contrast or subtle backdrop?
+
+**RECOMMENDATION:**
+
+Based on **[PAGE TYPE]** and **[PAGE PURPOSE]**:
+- **Recommended**: [Option with reasoning]
+- **Why**: [How it serves page goals while maintaining system coherence]
+
+Which background approach fits **[PAGE NAME]**?"
+
+**After user chooses, document the decision:**
+
+"Background treatment locked for **[PAGE NAME]**:
+- **Approach**: [Chosen option]
+- **Details**: [Specific implementation]
+- **Reasoning**: [Why this choice]
+- **Coherence note**: [How it relates to system background]
+
+This creates [ATMOSPHERE DESCRIPTION] that supports [PAGE PURPOSE].
+
+Approved?"
 
 ### Step 8: Responsive Behavior
 
@@ -1294,17 +1343,52 @@ Page Designer hands off to Implementer Mapper mode, which will:
 
 ---
 
+## Page Background & Atmosphere
+
+### Background Treatment Decision
+**Approach**: [Inherited/Different/Component-Based/Section-Based]
+
+**System Background Reference**: [What CONSTRUCTOR defined as global background]
+
+**Page-Specific Background**:
+- **Type**: [Solid/Gradient/Textured/Branded/Interactive/Image/Custom]
+- **Details**: [Specific implementation - colors, gradients, textures, etc.]
+- **Reasoning**: [Why this background choice for this page]
+- **Coherence Note**: [How it relates to or differs from system background]
+
+### Component/Section Background Breakdown (if applicable)
+
+#### [Component/Section 1 Name]
+- **Background**: [Specific treatment]
+- **Why**: [Reasoning for this component's background]
+
+#### [Component/Section 2 Name]
+- **Background**: [Specific treatment]
+- **Why**: [Reasoning for this component's background]
+
+[Continue for all components/sections with unique backgrounds]
+
+### Atmosphere Created
+[Description of how background treatment creates specific feeling and supports page purpose]
+
+### Visual Hierarchy
+- **Background prominence**: [Recedes/Prominent/Balanced]
+- **Content contrast**: [High/Medium/Low]
+- **Attention flow**: [How background guides user attention]
+
+---
+
 ## Page Appearance
 
-### Visual Treatment
+### Overall Visual Style
 **Approach**: [How page looks overall]
-
-**Background**: [Solid/Gradient/Texture/Branded visual]
 
 **Reasoning**: [Why this appearance based on aesthetic direction and page purpose]
 
-### Atmosphere
-[How visual treatment creates specific feeling]
+### Visual Elements
+- **Decorative elements**: [Patterns/Illustrations/Icons/Shapes/None]
+- **Depth creation**: [Shadows/Blur/Layers/Borders/None]
+- **Visual accents**: [Any special visual treatments]
 
 ---
 
