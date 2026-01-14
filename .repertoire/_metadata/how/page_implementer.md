@@ -206,33 +206,43 @@ Features that are **not currently planned** but might be needed in the future:
 
 **📚 Loading Context:**
 
-1. Reading `project_context.md`...
+1. **CRITICAL FIRST**: Reading `.repertoire/.hook`...
+    - ⚠️ **Project hierarchy and architecture flow**
+    - Frontend applications structure (Web/Admin)
+    - Monorepo organization and package dependencies
+    - Import patterns and workspace structure
+    - Design system sync requirements (design_shell.md ↔ globals.css)
+    - Multi-app design strategy
+    - Build system and development flow
+2. Reading `project_context.md`...
     - Design system foundation
     - Aesthetic direction
     - Component architecture
     - Build system
-2. Reading `design_components.md`...
+3. Reading `design_components.md`...
     - Component behavior patterns
     - Edge case handling
     - Feedback requirements
-3. Reading `rules.md` for [app-name]...
+4. Reading `rules.md` for [app-name]...
     - Text handling (i18n)
     - Component patterns
     - Styling rules
     - Performance requirements
     - **Aesthetic direction and distinctive design requirements**
-4. Reading `design_methodology.md`...
+5. Reading `design_methodology.md`...
     - **What makes this project DISTINCTIVE**
     - **What we're AVOIDING (anti-patterns)**
     - Design philosophy and aesthetic direction
-5. Reading ALL practice files in `.repertoire/practice/`...
+6. Reading ALL practice files in `.repertoire/practice/`...
     - Identified patterns:
         - State management: [pattern]
         - Data fetching: [pattern]
         - Form handling: [pattern]
         - i18n usage: [pattern]
         - Error handling: [pattern]
-4. Reading page specifications:
+        - TypeScript patterns: [pattern]
+        - React patterns: [pattern]
+7. Reading page specifications:
     - `design.md`: [Summary of page design]
     - `implementation.md`: [Summary of mapping decisions]
 

@@ -1649,6 +1649,402 @@ Tell me about your technical approach and which complementary pages you need mos
 
 **After user responds, create complementary_pages.md with their specific requirements and technical approach.**
 
+### design_implementation.md Content:
+
+```markdown
+# Design Implementation - Technical Guidance
+
+**Project Type**: [Monorepo/Single App]
+**Website Mode**: [HOOK/WORKS/TRAIN]
+**Created**: [Date]
+
+---
+
+## Implementation Philosophy
+
+[Project name]'s technical implementation prioritizes **[key priorities based on website type]** while maintaining a clean, maintainable codebase. Every technical decision supports the "[AESTHETIC DIRECTION]" aesthetic and [primary language]-first user experience.
+
+### Core Technical Principles
+1. **Performance First**: [Performance goals for target market]
+2. **Type Safety**: [TypeScript approach]
+3. **Component Reusability**: [Sharing strategy across apps]
+4. **Cultural Awareness**: [i18n architecture approach]
+5. **Premium Architecture**: [Feature differentiation strategy if applicable]
+
+---
+
+## Component Hierarchy & Structure
+
+### Typical Page Component Hierarchy
+
+**Example: Dashboard Page Structure**
+```
+DashboardPage (Container)
+├── DashboardLayout (Layout wrapper)
+│   ├── DashboardHeader (Composed component)
+│   │   ├── PageTitle (Primitive)
+│   │   ├── ActionButtons (Composed)
+│   │   │   ├── Button (Primitive from @kit/ui)
+│   │   │   └── Button (Primitive from @kit/ui)
+│   │   └── UserMenu (Feature component)
+│   ├── DashboardContent (Layout)
+│   │   ├── StatsGrid (Composed component)
+│   │   │   ├── StatCard (Composed)
+│   │   │   │   ├── Card (Primitive from @kit/ui)
+│   │   │   │   ├── Icon (Primitive)
+│   │   │   │   └── Text (Primitive)
+│   │   │   └── [More StatCards...]
+│   │   ├── DataTable (Feature component)
+│   │   │   ├── Table (Primitive from @kit/ui)
+│   │   │   ├── TableRow (Primitive)
+│   │   │   └── TableCell (Primitive)
+│   │   └── ChartSection (Composed component)
+│   │       ├── Card (Primitive from @kit/ui)
+│   │       └── Chart (Third-party component)
+│   └── DashboardFooter (Composed component)
+```
+
+**Component Granularity Guidelines:**
+- **Page Components**: One per route, handles data fetching and page-level state
+- **Layout Components**: Structural wrappers (2-3 levels max)
+- **Composed Components**: Business logic components (3-5 per page typical)
+- **Primitive Components**: Reusable UI elements from design system
+
+### When to Create New Components vs Use Existing
+
+**✅ CREATE NEW COMPONENT when:**
+- Component will be reused 3+ times across the application
+- Component has complex internal state or logic
+- Component represents a distinct business concept
+- Component needs to be tested independently
+- Component has 50+ lines of JSX
+
+**✅ USE EXISTING COMPONENT when:**
+- Design system already has the primitive you need
+- Existing component can be configured via props
+- Component behavior matches your needs (even if styling differs)
+- You can compose existing components to achieve the goal
+
+**❌ DON'T CREATE NEW COMPONENT when:**
+- It's just a wrapper around a single primitive with no logic
+- It's only used once and has no complex logic
+- It's just styling variations (use props or className instead)
+- Existing component can handle it with minor prop changes
+
+**Example Decision Tree:**
+```
+Need a button with icon?
+├─ Does @kit/ui/button support icons? 
+│  ├─ YES → Use <Button icon={...}>
+│  └─ NO → Does it accept children?
+│     ├─ YES → Use <Button><Icon />{text}</Button>
+│     └─ NO → Create IconButton component
+```
+
+### Component Composition Patterns
+
+**Pattern 1: Primitive Composition**
+```typescript
+// ✅ GOOD - Compose primitives for one-off layouts
+function UserProfile() {
+  return (
+    <Card>
+      <CardHeader>
+        <Avatar src={user.avatar} />
+        <Heading>{user.name}</Heading>
+      </CardHeader>
+      <CardContent>
+        <Text>{user.bio}</Text>
+      </CardContent>
+    </Card>
+  );
+}
+```
+
+**Pattern 2: Reusable Composed Component**
+```typescript
+// ✅ GOOD - Create reusable component for repeated patterns
+function UserCard({ user }: UserCardProps) {
+  return (
+    <Card>
+      <CardHeader>
+        <Avatar src={user.avatar} />
+        <Heading>{user.name}</Heading>
+      </CardHeader>
+      <CardContent>
+        <Text>{user.bio}</Text>
+      </CardContent>
+    </Card>
+  );
+}
+
+// Used multiple times
+<UserCard user={user1} />
+<UserCard user={user2} />
+```
+
+**Pattern 3: Container/Presentation Split**
+```typescript
+// ✅ GOOD - Separate data logic from presentation
+// Container (handles data)
+function UserProfileContainer() {
+  const { data: user, isLoading } = useUserQuery();
+  
+  if (isLoading) return <UserProfileSkeleton />;
+  return <UserProfilePresentation user={user} />;
+}
+
+// Presentation (pure UI)
+function UserProfilePresentation({ user }: Props) {
+  return (
+    <Card>
+      {/* UI only, no data fetching */}
+    </Card>
+  );
+}
+```
+
+---
+
+## Import Path Examples
+
+### Actual Package Structure
+
+```typescript
+// ============================================
+// PRIMITIVE UI COMPONENTS (Design System)
+// ============================================
+// Location: packages/ui/src/
+// Package: @kit/ui
+
+// Buttons
+import { Button } from '@kit/ui/button';
+import { IconButton } from '@kit/ui/icon-button';
+
+// Form Elements
+import { Input } from '@kit/ui/input';
+import { Select } from '@kit/ui/select';
+import { Checkbox } from '@kit/ui/checkbox';
+import { Radio } from '@kit/ui/radio';
+import { Textarea } from '@kit/ui/textarea';
+
+// Layout Components
+import { Card, CardHeader, CardContent, CardFooter } from '@kit/ui/card';
+import { Dialog, DialogContent, DialogHeader } from '@kit/ui/dialog';
+import { Sheet, SheetContent, SheetHeader } from '@kit/ui/sheet';
+
+// Data Display
+import { Table, TableHeader, TableBody, TableRow, TableCell } from '@kit/ui/table';
+import { Badge } from '@kit/ui/badge';
+import { Avatar } from '@kit/ui/avatar';
+
+// Feedback
+import { Alert, AlertTitle, AlertDescription } from '@kit/ui/alert';
+import { Toast, useToast } from '@kit/ui/toast';
+import { Skeleton } from '@kit/ui/skeleton';
+
+// Navigation
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '@kit/ui/tabs';
+import { DropdownMenu, DropdownMenuItem } from '@kit/ui/dropdown-menu';
+
+// ============================================
+// FEATURE COMPONENTS (Business Logic)
+// ============================================
+// Location: packages/features/
+// Package: @kit/[feature-name]
+
+// Authentication
+import { AuthProvider, useAuth } from '@kit/auth';
+import { LoginForm } from '@kit/auth/components';
+import { ProtectedRoute } from '@kit/auth/components';
+
+// User Accounts
+import { AccountSettings } from '@kit/accounts/components';
+import { useUserProfile } from '@kit/accounts/hooks';
+
+// [Add your project-specific feature packages]
+
+// ============================================
+// SHARED UTILITIES
+// ============================================
+// Location: packages/shared/
+// Package: @kit/shared
+
+// Utilities
+import { cn } from '@kit/shared/utils';
+import { formatDate, formatCurrency } from '@kit/shared/formatters';
+import { logger } from '@kit/shared/logger';
+
+// API Clients
+import { createSupabaseClient } from '@kit/shared/supabase/browser-client';
+import { createSupabaseServerClient } from '@kit/shared/supabase/server-client';
+
+// ============================================
+// INTERNATIONALIZATION
+// ============================================
+// Location: packages/i18n/
+// Package: @kit/i18n
+
+import { useTranslation } from '@kit/i18n';
+import { I18nProvider } from '@kit/i18n';
+
+// ============================================
+// STYLING & DESIGN TOKENS
+// ============================================
+// Location: packages/style/
+// Package: @snduk/style (or your project name)
+
+import '@snduk/style/globals.css'; // Global styles and design tokens
+
+// ============================================
+// APP-SPECIFIC COMPONENTS
+// ============================================
+// Location: apps/[app-name]/components/
+// Use relative imports within same app
+
+// From same app
+import { DashboardLayout } from '~/components/layouts/DashboardLayout';
+import { FundCard } from '~/components/fund/FundCard';
+import { useFundData } from '~/hooks/useFundData';
+
+// ============================================
+// THIRD-PARTY LIBRARIES
+// ============================================
+
+// Icons
+import { Search, User, Settings } from 'lucide-react';
+
+// Charts (if applicable)
+import { LineChart, BarChart } from 'recharts';
+
+// Forms (if applicable)
+import { useForm } from 'react-hook-form';
+
+// State Management
+import { useQuery, useMutation } from '@tanstack/react-query';
+```
+
+### Import Order Convention
+
+```typescript
+// 1. React and framework imports
+import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+
+// 2. Third-party libraries
+import { useQuery } from '@tanstack/react-query';
+import { Search, User } from 'lucide-react';
+
+// 3. Design system primitives (@kit/ui)
+import { Button } from '@kit/ui/button';
+import { Card, CardHeader, CardContent } from '@kit/ui/card';
+import { Input } from '@kit/ui/input';
+
+// 4. Feature packages (@kit/[feature])
+import { useAuth } from '@kit/auth';
+import { AccountSettings } from '@kit/accounts/components';
+
+// 5. Shared utilities (@kit/shared)
+import { cn } from '@kit/shared/utils';
+import { formatCurrency } from '@kit/shared/formatters';
+
+// 6. Internationalization (@kit/i18n)
+import { useTranslation } from '@kit/i18n';
+
+// 7. Styles
+import '@snduk/style/globals.css';
+
+// 8. App-specific imports (relative paths)
+import { DashboardLayout } from '~/components/layouts/DashboardLayout';
+import { useFundData } from '~/hooks/useFundData';
+
+// 9. Types (last)
+import type { User, Fund } from '~/types';
+```
+
+---
+
+## Component Style System
+
+[Content from Phase 4 Part 3 - Component Style System section]
+
+---
+
+## Icon System
+
+[Content from Phase 4 Part 3 - Icon System section]
+
+---
+
+## State Management Approach
+
+[Content from Phase 4 Part 3 - State Management section]
+
+---
+
+## Development Architecture Pattern
+
+[Content from Phase 4 Part 3 - Architecture Pattern section]
+
+---
+
+## Additional Technical Preferences
+
+[Content from Phase 4 Part 3 - Additional preferences section]
+
+---
+
+## Implementation Checklist
+
+### Phase 1: Foundation Setup
+- [ ] Monorepo structure configured
+- [ ] Shared packages created
+- [ ] Design tokens implemented
+- [ ] TypeScript configuration
+- [ ] i18n setup
+
+### Phase 2: Component Library
+- [ ] Base UI components from design system
+- [ ] Custom project-specific components
+- [ ] Icon system integrated
+- [ ] Premium component variants (if applicable)
+- [ ] RTL-aware styling (if applicable)
+
+### Phase 3: State Management
+- [ ] State management library configured
+- [ ] Custom hooks for data fetching
+- [ ] State patterns documented
+- [ ] Premium status management (if applicable)
+
+### Phase 4: Feature Development
+- [ ] Feature packages created
+- [ ] Business logic separated from UI
+- [ ] Component composition patterns established
+- [ ] Import conventions followed
+
+### Phase 5: Quality & Performance
+- [ ] Accessibility audit
+- [ ] Performance optimization
+- [ ] Test coverage
+- [ ] Bundle size optimization
+- [ ] i18n completeness
+
+---
+
+## Notes
+
+This technical implementation strategy creates a **performant, maintainable, and [culturally-aware if applicable]** codebase that:
+- **Supports [WEBSITE TYPE] Mode**: [How architecture fits website type]
+- **Enables Multi-App Architecture**: [How components are shared if applicable]
+- **Prioritizes Performance**: [Performance strategies]
+- **Ensures Quality**: [Quality measures]
+- **Scales Gracefully**: [Scalability approach]
+
+Every technical decision supports [PROJECT NAME]'s mission of [project mission statement] through a sophisticated, [primary language]-first platform.
+```
+
+---
+
 ### design_shell.md Content:
 
 ```markdown

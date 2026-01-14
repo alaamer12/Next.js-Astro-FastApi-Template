@@ -30,24 +30,222 @@ These two files must always reflect the same design tokens:
 
 ## Project Architecture Overview
 
-### Monorepo Structure
+### Complete Monorepo Structure (ASCII Tree)
 ```
 snduk/
-├── apps/                    # Application layer
-│   ├── web/                 # Next.js user-facing platform (@snduk/web)
-│   ├── admin/               # Astro admin panel (@snduk/admin)
-│   └── backend/             # FastAPI Python backend (@snduk/backend)
-├── packages/                # Shared libraries workspace
-│   ├── features/            # Feature-specific packages workspace
-│   ├── shared/              # Core utilities and configuration (@kit/shared)
-│   ├── ui/                  # Component library (@kit/ui)
-│   ├── i18n/                # Internationalization (@kit/i18n)
-│   └── style/               # Design system and global styles (@snduk/style)
-├── tooling/                 # Development tools
-│   ├── prettier/            # Code formatting configuration
-│   ├── typescript/          # TypeScript configuration
-│   └── supabase-manager/    # Database management utilities
-└── docs/                    # Project documentation
+├── .repertoire/                          # 🎨 DESIGN SYSTEM & FRAMEWORK
+│   ├── .hook                             # ⚠️ READ THIS FIRST - Project hierarchy & flow
+│   ├── _metadata/                        # Framework documentation
+│   │   ├── how/                          # AI mode system prompts
+│   │   │   ├── constructor.md            # Mode 1: Design Constructor
+│   │   │   ├── context_builder.md        # Mode 2: Context Builder
+│   │   │   ├── page_designer.md          # Mode 3: Page Designer
+│   │   │   ├── implementation_mapper.md  # Mode 4: Implementation Mapper
+│   │   │   └── page_implementer.md       # Mode 5: Page Implementer
+│   │   ├── skills/                       # Specialized skills
+│   │   └── templates/                    # Document templates
+│   ├── .phases/                          # Phase tracking (memory)
+│   │   ├── CONSTRUCTOR/                  # Design Constructor phases
+│   │   └── PAGE_DESIGNER/                # Page Designer phases
+│   ├── design/                           # 📐 SYSTEM-LEVEL DESIGN
+│   │   ├── project_context.md            # Consolidated project overview
+│   │   ├── design_shell.md               # ⚠️ SYNC WITH globals.css
+│   │   ├── design_methodology.md         # Design philosophy & aesthetic
+│   │   ├── design_motion.md              # Animation & interaction patterns
+│   │   ├── design_components.md          # Component behavior specs
+│   │   ├── design_coherence.md           # System-wide coherence rules
+│   │   └── design_implementation.md      # Implementation guidance
+│   ├── pages/                            # 📄 APP-SPECIFIC PAGE DESIGNS
+│   │   ├── web/                          # Next.js web app pages
+│   │   │   ├── rules.md                  # Web app system rules
+│   │   │   ├── page_001_[name]/
+│   │   │   │   ├── design.md
+│   │   │   │   └── implementation.md
+│   │   │   └── ...
+│   │   ├── admin/                        # Astro admin panel pages
+│   │   │   ├── rules.md                  # Admin app system rules
+│   │   │   └── ...
+│   │   └── complementary_pages.md        # System-wide meta pages
+│   ├── practice/                         # 💻 IMPLEMENTATION PATTERNS
+│   │   ├── ts_practice.md                # TypeScript patterns & anti-patterns
+│   │   ├── react_patterns.md             # React component patterns
+│   │   ├── data_fetching.md              # Container/Presentation pattern
+│   │   ├── state_patterns.md             # React Query patterns
+│   │   ├── form_patterns.md              # Form validation patterns
+│   │   └── i18n_patterns.md              # Internationalization patterns
+│   └── reference/                        # Technical reference materials
+│
+├── apps/                                 # 🚀 APPLICATION LAYER
+│   ├── web/                              # Next.js 16.1.1 (@snduk/web)
+│   │   ├── app/                          # Next.js App Router pages
+│   │   │   ├── auth/                     # Authentication pages
+│   │   │   ├── home/                     # Dashboard & main content
+│   │   │   └── update-password/          # Password management
+│   │   ├── components/                   # App-specific components
+│   │   ├── config/                       # Application configuration
+│   │   ├── lib/                          # Utilities & helpers
+│   │   ├── public/                       # Static assets
+│   │   ├── styles/                       # Global styles
+│   │   ├── next.config.ts                # Next.js configuration
+│   │   ├── tailwind.config.mjs           # Tailwind configuration
+│   │   └── package.json
+│   │
+│   ├── admin/                            # Astro 5.14.4 (@snduk/admin)
+│   │   ├── src/
+│   │   │   ├── components/               # Admin UI components
+│   │   │   ├── layouts/                  # Page layouts
+│   │   │   ├── lib/                      # Admin utilities
+│   │   │   ├── pages/                    # Astro pages
+│   │   │   └── styles/                   # Admin-specific styles
+│   │   ├── public/                       # Admin static assets
+│   │   ├── astro.config.mjs              # Astro configuration
+│   │   ├── tailwind.config.mjs           # Tailwind configuration
+│   │   └── package.json
+│   │
+│   └── backend/                          # FastAPI Python (@snduk/backend)
+│       ├── app/
+│       │   ├── api/                      # API route handlers
+│       │   ├── core/                     # Core configuration
+│       │   ├── database/                 # Database connection
+│       │   ├── models/                   # SQLAlchemy models
+│       │   ├── repositories/             # Data access layer
+│       │   ├── schemas/                  # Pydantic schemas
+│       │   ├── services/                 # Business logic layer
+│       │   └── templates/                # Email/HTML templates
+│       ├── alembic/                      # Database migrations
+│       ├── scripts/                      # Utility scripts
+│       ├── tests/                        # Test suites
+│       ├── postman/                      # API testing collections
+│       ├── main.py                       # FastAPI entry point
+│       ├── pyproject.toml                # Python dependencies
+│       └── requirements.txt
+│
+├── packages/                             # 📦 SHARED LIBRARIES WORKSPACE
+│   ├── features/                         # Feature-specific packages
+│   │   ├── auth/                         # Authentication (@kit/auth)
+│   │   │   ├── src/
+│   │   │   │   ├── components/           # Auth UI components
+│   │   │   │   ├── schemas/              # Validation schemas
+│   │   │   │   └── captcha/              # Captcha integration
+│   │   │   └── package.json
+│   │   │
+│   │   └── accounts/                     # User accounts (@kit/accounts)
+│   │       ├── src/
+│   │       │   ├── components/           # Account UI components
+│   │       │   ├── hooks/                # Custom hooks
+│   │       │   ├── schema/               # Validation schemas
+│   │       │   └── server/               # Server-side logic
+│   │       └── package.json
+│   │
+│   ├── shared/                           # Core utilities (@kit/shared)
+│   │   ├── src/
+│   │   │   ├── nextjs/                   # Next.js utilities
+│   │   │   │   └── supabase/             # Supabase integration
+│   │   │   │       └── hooks/            # React Query hooks
+│   │   │   ├── logger/                   # Logging utilities
+│   │   │   └── supabase/                 # Supabase clients
+│   │   ├── scripts/                      # Build scripts
+│   │   │   ├── sync-env.js               # Environment sync
+│   │   │   └── validate-env.ts           # Environment validation
+│   │   └── package.json
+│   │
+│   ├── ui/                               # Component library (@kit/ui)
+│   │   ├── src/
+│   │   │   ├── makerkit/                 # Custom components
+│   │   │   │   ├── if.tsx                # If component
+│   │   │   │   └── trans.tsx             # Translation component
+│   │   │   ├── button.tsx                # Button component
+│   │   │   ├── card.tsx                  # Card component
+│   │   │   ├── input.tsx                 # Input component
+│   │   │   └── ...                       # Other UI components
+│   │   ├── components.json               # Shadcn UI config
+│   │   └── package.json
+│   │
+│   ├── i18n/                             # Internationalization (@kit/i18n)
+│   │   ├── src/
+│   │   │   └── locales/                  # Translation files
+│   │   │       ├── ar/                   # Arabic (default)
+│   │   │       │   ├── common.json
+│   │   │       │   ├── auth.json
+│   │   │       │   ├── fund.json
+│   │   │       │   └── ...
+│   │   │       └── en/                   # English
+│   │   │           ├── common.json
+│   │   │           ├── auth.json
+│   │   │           └── ...
+│   │   └── package.json
+│   │
+│   ├── style/                            # Design system (@snduk/style)
+│   │   ├── globals.css                   # ⚠️ SYNC WITH design_shell.md
+│   │   └── package.json                  # CSS variables & tokens
+│   │
+│   └── next/                             # Next.js utilities (@kit/next)
+│       └── package.json
+│
+├── tooling/                              # 🛠️ DEVELOPMENT TOOLS
+│   ├── prettier/                         # Code formatting
+│   │   ├── index.mjs                     # Prettier config
+│   │   └── package.json
+│   ├── typescript/                       # TypeScript config
+│   │   ├── base.json                     # Base TS config
+│   │   └── package.json
+│   └── supabase-manager/                 # Database management
+│       ├── src/                          # Manager utilities
+│       └── package.json
+│
+├── docs/                                 # 📚 PROJECT DOCUMENTATION
+│   ├── Fintable/                         # Reference platform docs
+│   ├── mockups/                          # Design mockups
+│   ├── Data Fetching UI.md               # Data fetching guide
+│   ├── statement.md                      # Project statement
+│   └── system.md                         # System documentation
+│
+├── .kiro/                                # Kiro AI steering files
+│   └── steering/
+│       ├── product.md                    # Product overview
+│       ├── structure.md                  # Project structure
+│       ├── tech.md                       # Technology stack
+│       └── UNDERSTANDING.md              # Framework understanding
+│
+├── package.json                          # Root workspace config
+├── turbo.json                            # Turborepo configuration
+├── bun.toml                              # Bun package manager config
+└── .syncpackrc                           # Package version sync rules
+```
+
+### Key Architecture Flows
+
+**Design Flow:**
+```
+.repertoire/design/design_shell.md (Design Tokens)
+    ↓
+packages/style/globals.css (CSS Implementation)
+    ↓
+packages/ui/src/* (UI Components)
+    ↓
+apps/web/* & apps/admin/* (Applications)
+```
+
+**Implementation Flow:**
+```
+.repertoire/pages/[app]/page_XXX/design.md (Page Design)
+    ↓
+.repertoire/pages/[app]/page_XXX/implementation.md (Implementation Plan)
+    ↓
+.repertoire/practice/* (Read Patterns)
+    ↓
+apps/[app]/* (Write Production Code)
+```
+
+**Data Flow:**
+```
+apps/backend/app/api/* (FastAPI Endpoints)
+    ↓
+packages/shared/src/nextjs/supabase/hooks/* (React Query Hooks)
+    ↓
+apps/web/app/* (Next.js Pages - Container Components)
+    ↓
+packages/ui/src/* (Presentational Components)
 ```
 
 ### Frontend Applications
