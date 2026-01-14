@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SNDUK - منصة مقارنة الصناديق الاستثمارية</title>
+    
+    <!-- Google Fonts: IBM Plex Sans Arabic + Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.15.3/dist/cdn.min.js"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'arabic': ['IBM Plex Sans Arabic', 'sans-serif'],
+                        'sans': ['IBM Plex Sans', 'sans-serif']
+                    },
+                    colors: {
+                        primary: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            900: '#134e4a'
+                        },
+                        secondary: {
+                            100: '#dcfce7',
+                            500: '#22c55e'
+                        }
+                    },
+                    spacing: {
+                        '18': '4.5rem',
+                        '88': '22rem'
+                    },
+                    animation: {
+                        'button-hover': 'button-hover 0.25s cubic-bezier(0.4, 0.0, 0.2, 1)',
+                        'premium-glow': 'premium-glow 0.25s cubic-bezier(0.0, 0.0, 0.2, 1)',
+                        'data-update': 'data-update 0.35s cubic-bezier(0.0, 0.0, 0.2, 1)',
+                        'gentle-bounce': 'gentle-bounce 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55)',
+                        'fund-card-hover': 'fund-card-hover 0.3s cubic-bezier(0.4, 0.0, 0.2, 1)',
+                        'slide-up': 'slide-up 0.3s cubic-bezier(0.4, 0.0, 0.2, 1)',
+                        'fade-in-up': 'fade-in-up 0.5s cubic-bezier(0.4, 0.0, 0.2, 1)'
+                    },
+                    keyframes: {
+                        'button-hover': {
+                            '0%': { transform: 'scale(1)' },
+                            '100%': { transform: 'scale(1.02)' }
+                        },
+                        'premium-glow': {
+                            '0%': { boxShadow: '0 0 0 rgba(20, 184, 166, 0)' },
+                            '100%': { boxShadow: '0 0 20px rgba(20, 184, 166, 0.3)' }
+                        },
+                        'data-update': {
+                            '0%': { opacity: '0.5', transform: 'translateY(4px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        'gentle-bounce': {
+                            '0%': { opacity: '0', transform: 'translateY(10px) scale(0.95)' },
+                            '100%': { opacity: '1', transform: 'translateY(0) scale(1)' }
+                        },
+                        'fund-card-hover': {
+                            '0%': { transform: 'translateY(0) scale(1)', boxShadow: '0 1px 3px rgba(0, 0, 0, 0.1)' },
+                            '100%': { transform: 'translateY(-4px) scale(1.02)', boxShadow: '0 10px 25px rgba(0, 0, 0, 0.15)' }
+                        },
+                        'slide-up': {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        'fade-in-up': {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        :root {
+            /* Motion timing variables from design_motion.md */
+            --motion-duration-fast: 0.15s;
+            --motion-duration-normal: 0.25s;
+            --motion-duration-slow: 0.35s;
+            
+            /* Easing functions */
+            --motion-ease-standard: cubic-bezier(0.4, 0.0, 0.2, 1);
+            --motion-ease-out: cubic-bezier(0.0, 0.0, 0.2, 1);
+            --motion-ease-in: cubic-bezier(0.4, 0.0, 1, 1);
+            
+            /* Premium enhancements */
+            --motion-premium-glow: 0 0 20px rgba(20, 184, 166, 0.3);
+            --motion-premium-scale: 1.02;
+            
+            /* Theme colors */
+            --bg-primary: 255, 255, 255;
+            --text-primary: 0, 0, 0;
+            --bg-secondary: 249, 250, 251;
+        }
+        
+        .dark {
+            --bg-primary: 15, 23, 42;
+            --text-primary: 255, 255, 255;
+            --bg-secondary: 30, 41, 59;
+        }
+        
+        body {
+            background-color: rgb(var(--bg-primary));
+            color: rgb(var(--text-primary));
+            transition: background-color 0.3s var(--motion-ease-standard), color 0.3s var(--motion-ease-standard);
+        }
+        
+        /* Professional button animations */
+        .animate-button-hover {
+            transition: all var(--motion-duration-normal) var(--motion-ease-standard);
+        }
+        
+        .animate-button-hover:hover {
+            transform: scale(var(--motion-premium-scale));
+            box-shadow: var(--motion-premium-glow);
+        }
+        
+        .animate-button-hover:active {
+            transform: scale(0.95);
+            transition-duration: var(--motion-duration-fast);
+        }
+        
+        /* Fund card hover effects */
+        .fund-card {
+            transition: all var(--motion-duration-slow) var(--motion-ease-out);
+        }
+        
+        .fund-card:hover {
+            transform: translateY(-4px) scale(1.01);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Form input focus states */
+        .form-input {
+            transition: border-color var(--motion-duration-normal) var(--motion-ease-out);
+        }
+        
+        .form-input:focus {
+            border-color: #0d9488;
+            box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.2);
+        }
+        
+        /* Navigation scroll effects */
+        .nav-scroll {
+            transition: all var(--motion-duration-normal) var(--motion-ease-standard);
+        }
+        
+        /* Reduced motion support */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<!--
+PAGE PROTOTYPE: Landing Page
+Created: January 13, 2026
+Design Source: .repertoire/pages/web/page_001_landing/design.md
+App: web
+Framework: Next.js 16.1.1
+
+DESIGN SYSTEM:
+- Aesthetic: Transparent Clarity
+- Fonts: IBM Plex Sans Arabic, IBM Plex Sans
+- Color Scheme: Sophisticated blue-teal palette
+- Motion: Professional Confidence
+- Interaction: Even Forced (consistent feedback)
+
+LIBRARIES USED (via CDN):
+- Alpine.js 3.15.3 - State management and interactivity
+- Tailwind CSS - Styling with custom design tokens
+- Lucide Icons - Consistent iconography
+- Google Fonts - IBM Plex typography
+
+FEATURES IMPLEMENTED:
+✅ Responsive design (mobile, tablet, desktop)
+✅ Interactive calculator widget with typing UX
+✅ Multi-currency support simulation
+✅ Scroll-aware navigation
+✅ Featured funds cards with hover effects
+✅ Arabic-first RTL layout
+✅ Professional animations and transitions
+✅ Accessibility (keyboard navigation, ARIA labels)
+
+NOTES:
+- All interactions are mocked (no real API calls)
+- Data is hardcoded for demonstration
+- Translation keys shown as Arabic placeholders
+- Multi-currency switching simulated via dropdown
+-->
+
+<body class="font-arabic overflow-x-hidden" 
+      x-data="landingPage()" 
+      x-init="init()"
+      :class="theme === 'dark' ? 'dark' : ''">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 nav-scroll"
+         :class="scrolled ? 'bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm shadow-sm' : 'bg-transparent'">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <div class="text-2xl font-bold text-primary-600">SNDUK</div>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:block">
+                    <div class="flex items-center space-x-8 rtl:space-x-reverse">
+                        <a href="#" class="text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-200 cursor-pointer">الصناديق</a>
+                        <a href="#" class="text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-200 cursor-pointer">المقارنة</a>
+                        <a href="#" class="text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-200 cursor-pointer">التوصيات</a>
+                        <a href="#" class="text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-200 cursor-pointer">حولنا</a>
+                    </div>
+                </div>
+                
+                <!-- Auth Buttons -->
+                <div class="hidden md:flex items-center space-x-4 rtl:space-x-reverse">
+                    <select x-model="currency" 
+                            @change="updateCurrency()"
+                            class="text-sm border border-gray-300 dark:border-gray-600 dark:bg-slate-800 dark:text-white rounded-md px-2 py-1 cursor-pointer transition-colors duration-200">
+                        <option value="EGP">ج.م</option>
+                        <option value="SAR">ر.س</option>
+                        <option value="AED">د.إ</option>
+                        <option value="KWD">د.ك</option>
+                    </select>
+                    <button class="text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-200 cursor-pointer">تسجيل الدخول</button>
+                    <button class="bg-primary-600 text-white px-4 py-2 rounded-lg hover:bg-primary-700 animate-button-hover cursor-pointer">
+                        إنشاء حساب
+                    </button>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button @click="mobileMenuOpen = !mobileMenuOpen" 
+                            class="text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 cursor-pointer transition-colors duration-200">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Navigation -->
+        <div x-show="mobileMenuOpen" 
+             x-transition:enter="transition ease-out duration-300"
+             x-transition:enter-start="opacity-0 transform -translate-y-2"
+             x-transition:enter-end="opacity-100 transform translate-y-0"
+             x-transition:leave="transition ease-in duration-200"
+             x-transition:leave-start="opacity-100 transform translate-y-0"
+             x-transition:leave-end="opacity-0 transform -translate-y-2"
+             class="md:hidden bg-white dark:bg-slate-900 border-t border-gray-200 dark:border-gray-700">
+            <div class="px-4 py-2 space-y-2">
+                <a href="#" class="block py-2 text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 cursor-pointer transition-colors duration-200">الصناديق</a>
+                <a href="#" class="block py-2 text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 cursor-pointer transition-colors duration-200">المقارنة</a>
+                <a href="#" class="block py-2 text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 cursor-pointer transition-colors duration-200">التوصيات</a>
+                <a href="#" class="block py-2 text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 cursor-pointer transition-colors duration-200">حولنا</a>
+                <div class="pt-2 border-t border-gray-200 dark:border-gray-700">
+                    <button class="block w-full text-right py-2 text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 cursor-pointer transition-colors duration-200">تسجيل الدخول</button>
+                    <button class="block w-full mt-2 bg-primary-600 text-white px-4 py-2 rounded-lg hover:bg-primary-700 animate-button-hover cursor-pointer">
+                        إنشاء حساب
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Floating Theme Toggle Button -->
+    <button @click="toggleTheme()" 
+            class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-primary-600 text-white shadow-lg hover:shadow-xl animate-button-hover flex items-center justify-center cursor-pointer"
+            :class="theme === 'dark' ? 'bg-primary-500' : 'bg-primary-600'"
+            aria-label="Toggle theme">
+        <!-- Sun icon for light mode -->
+        <svg x-show="theme === 'dark'" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+        </svg>
+        <!-- Moon icon for dark mode -->
+        <svg x-show="theme === 'light'" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+        </svg>
+    </button>
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-16 overflow-hidden">
+        <!-- Background Gradient Mesh -->
+        <div class="absolute inset-0 opacity-5">
+            <div class="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-primary-500 to-primary-700 rounded-full blur-3xl transform translate-x-1/2 -translate-y-1/2"></div>
+            <div class="absolute bottom-1/4 left-1/4 w-64 h-64 bg-gradient-to-tr from-secondary-500 to-primary-500 rounded-full blur-2xl"></div>
+        </div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <!-- Hero Headline with Typing Effect -->
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-6 leading-tight">
+                ماذا لو استثمرت 
+                <span class="text-primary-600 dark:text-primary-400 relative">
+                    <span x-text="displayAmount"></span>
+                    <span x-show="showCursor" class="animate-pulse">|</span>
+                </span>
+                في الصندوق المناسب؟
+            </h1>
+            
+            <p class="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-12 max-w-3xl mx-auto">
+                اكتشف كيف يغير الاختيار الذكي للصناديق كل شيء
+            </p>
+            
+            <!-- Interactive Calculator Widget -->
+            <div class="max-w-2xl mx-auto mb-12">
+                <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-700 p-8 md:p-10 transition-colors duration-300">
+                    <!-- Input Section -->
+                    <div class="mb-8">
+                        <label class="block text-lg font-semibold text-gray-700 dark:text-gray-300 mb-4">
+                            مبلغ الاستثمار:
+                        </label>
+                        <div class="relative">
+                            <input type="text" 
+                                   x-model="investmentAmount"
+                                   @input="formatAmount()"
+                                   @focus="inputFocused = true; showCursor = false"
+                                   @blur="inputFocused = false; startTypingAnimation()"
+                                   :placeholder="inputFocused ? '' : typingPlaceholder"
+                                   class="w-full text-2xl md:text-3xl font-bold text-center py-4 px-6 border-2 border-gray-200 dark:border-gray-600 dark:bg-slate-700 dark:text-white rounded-xl form-input cursor-text">
+                            <div class="absolute left-4 top-1/2 transform -translate-y-1/2 text-xl font-semibold text-gray-500 dark:text-gray-400"
+                                 x-text="currencySymbol"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Time Period Selector -->
+                    <div class="mb-8">
+                        <label class="block text-lg font-semibold text-gray-700 dark:text-gray-300 mb-4">
+                            فترة الاستثمار:
+                        </label>
+                        <select x-model="timePeriod" 
+                                @change="calculateResults()"
+                                class="w-full text-lg py-3 px-4 border-2 border-gray-200 dark:border-gray-600 dark:bg-slate-700 dark:text-white rounded-xl form-input cursor-pointer">
+                            <option value="6">6 أشهر</option>
+                            <option value="12">سنة واحدة</option>
+                            <option value="24">سنتان</option>
+                            <option value="36">3 سنوات</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Results Section -->
+                    <div x-show="showResults" 
+                         x-transition:enter="transition ease-out duration-500"
+                         x-transition:enter-start="opacity-0 transform translate-y-4"
+                         x-transition:enter-end="opacity-100 transform translate-y-0"
+                         class="space-y-4">
+                        
+                        <div x-show="calculating" class="text-center py-8">
+                            <div class="inline-flex items-center space-x-2 rtl:space-x-reverse">
+                                <div class="animate-spin rounded-full h-6 w-6 border-b-2 border-primary-600"></div>
+                                <span class="text-lg text-gray-600 dark:text-gray-300">جاري حساب إمكاناتك...</span>
+                            </div>
+                        </div>
+                        
+                        <div x-show="!calculating" class="space-y-4">
+                            <!-- Smart Fund Result -->
+                            <div class="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-xl p-4 animate-data-update hover:scale-105 transition-transform duration-300 cursor-pointer">
+                                <div class="flex justify-between items-center">
+                                    <span class="font-semibold text-green-800 dark:text-green-300">الصندوق الذكي:</span>
+                                    <span class="text-xl font-bold text-green-600 dark:text-green-400">
+                                        +12.5% → <span x-text="smartFundResult"></span> <span x-text="currencySymbol"></span>
+                                    </span>
+                                </div>
+                            </div>
+                            
+                            <!-- Average Fund Result -->
+                            <div class="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-xl p-4 animate-data-update">
+                                <div class="flex justify-between items-center">
+                                    <span class="font-semibold text-yellow-800 dark:text-yellow-300">الصندوق العادي:</span>
+                                    <span class="text-xl font-bold text-yellow-600 dark:text-yellow-400">
+                                        +3.2% → <span x-text="averageFundResult"></span> <span x-text="currencySymbol"></span>
+                                    </span>
+                                </div>
+                            </div>
+                            
+                            <!-- Bank Savings Result -->
+                            <div class="bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-4 animate-data-update">
+                                <div class="flex justify-between items-center">
+                                    <span class="font-semibold text-gray-800 dark:text-gray-300">الودائع البنكية:</span>
+                                    <span class="text-xl font-bold text-gray-600 dark:text-gray-400">
+                                        +0.8% → <span x-text="bankSavingsResult"></span> <span x-text="currencySymbol"></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <button class="bg-primary-600 text-white px-8 py-4 rounded-xl text-lg font-semibold animate-button-hover cursor-pointer shadow-lg">
+                    استكشف الصناديق
+                </button>
+                <button class="border-2 border-primary-600 text-primary-600 dark:text-primary-400 dark:border-primary-400 px-8 py-4 rounded-xl text-lg font-semibold hover:bg-primary-50 dark:hover:bg-primary-900/20 animate-button-hover cursor-pointer">
+                    احصل على التوصيات
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- Problem Section -->
+    <section class="py-20 bg-gray-50 dark:bg-slate-800/50 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" 
+                 x-intersect="$el.classList.add('animate-fade-in-up')">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-6">
+                    لماذا اختيار الصناديق معقد جداً؟
+                </h2>
+                <p class="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+                    مئات الصناديق، آلاف الأرقام، ولا توجد طريقة واضحة لمعرفة أيها الأفضل لك
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center p-6" 
+                     x-intersect="setTimeout(() => $el.classList.add('animate-slide-up'), 100)">
+                    <div class="w-16 h-16 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center mx-auto mb-4 transition-colors duration-300">
+                        <i data-lucide="alert-triangle" class="w-8 h-8 text-red-600 dark:text-red-400"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">معلومات مبعثرة</h3>
+                    <p class="text-gray-600 dark:text-gray-300">البيانات موزعة على مواقع مختلفة بتنسيقات متضاربة</p>
+                </div>
+                
+                <div class="text-center p-6" 
+                     x-intersect="setTimeout(() => $el.classList.add('animate-slide-up'), 200)">
+                    <div class="w-16 h-16 bg-orange-100 dark:bg-orange-900/30 rounded-full flex items-center justify-center mx-auto mb-4 transition-colors duration-300">
+                        <i data-lucide="trending-down" class="w-8 h-8 text-orange-600 dark:text-orange-400"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">أرقام مضللة</h3>
+                    <p class="text-gray-600 dark:text-gray-300">العوائد الماضية لا تعكس المخاطر الحقيقية أو التكاليف المخفية</p>
+                </div>
+                
+                <div class="text-center p-6" 
+                     x-intersect="setTimeout(() => $el.classList.add('animate-slide-up'), 300)">
+                    <div class="w-16 h-16 bg-yellow-100 dark:bg-yellow-900/30 rounded-full flex items-center justify-center mx-auto mb-4 transition-colors duration-300">
+                        <i data-lucide="clock" class="w-8 h-8 text-yellow-600 dark:text-yellow-400"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">وقت ضائع</h3>
+                    <p class="text-gray-600 dark:text-gray-300">ساعات من البحث والمقارنة دون الوصول لقرار واضح</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Solution Section -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+                    كيف يجعل SNDUK الأمر أسهل؟
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    نظام تقييم خماسي الأبعاد يحول البيانات المعقدة إلى قرارات واضحة
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-5 gap-6">
+                <div class="text-center p-6 bg-white rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow duration-300">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="trending-up" class="w-8 h-8 text-blue-600"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">الأداء</h3>
+                    <p class="text-sm text-gray-600">العوائد التاريخية والاستمرارية</p>
+                </div>
+                
+                <div class="text-center p-6 bg-white rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow duration-300">
+                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="shield" class="w-8 h-8 text-red-600"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">المخاطر</h3>
+                    <p class="text-sm text-gray-600">التقلبات وأقصى انخفاض</p>
+                </div>
+                
+                <div class="text-center p-6 bg-white rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow duration-300">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="dollar-sign" class="w-8 h-8 text-green-600"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">التكلفة</h3>
+                    <p class="text-sm text-gray-600">الرسوم ونسب المصروفات</p>
+                </div>
+                
+                <div class="text-center p-6 bg-white rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow duration-300">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="activity" class="w-8 h-8 text-purple-600"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">الاستقرار</h3>
+                    <p class="text-sm text-gray-600">السلوك في الأزمات</p>
+                </div>
+                
+                <div class="text-center p-6 bg-white rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow duration-300">
+                    <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="pie-chart" class="w-8 h-8 text-indigo-600"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">التنويع</h3>
+                    <p class="text-sm text-gray-600">توزيع المحفظة والقطاعات</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Featured Funds Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+                    الصناديق المميزة
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    أمثلة حقيقية على كيف تبدو النتائج الفعلية
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Fund Card 1 -->
+                <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6 fund-card cursor-pointer transition-colors duration-300"
+                     x-intersect="setTimeout(() => $el.classList.add('animate-gentle-bounce'), 100)">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center ml-3">
+                            <span class="text-blue-600 dark:text-blue-400 font-bold text-lg">أ</span>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-900 dark:text-white">صندوق الأهلي للأسهم</h3>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">صندوق أسهم محلية</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3 mb-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-600 dark:text-gray-400">النتيجة الإجمالية</span>
+                            <span class="font-bold text-lg text-green-600 dark:text-green-400">85/100</span>
+                        </div>
+                        
+                        <div class="grid grid-cols-5 gap-2 text-xs">
+                            <div class="text-center">
+                                <div class="w-8 h-8 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center mx-auto mb-1">
+                                    <span class="font-bold text-blue-600 dark:text-blue-400">92</span>
+                                </div>
+                                <span class="text-gray-600 dark:text-gray-400">أداء</span>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-8 h-8 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center mx-auto mb-1">
+                                    <span class="font-bold text-red-600 dark:text-red-400">78</span>
+                                </div>
+                                <span class="text-gray-600 dark:text-gray-400">مخاطر</span>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-8 h-8 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mx-auto mb-1">
+                                    <span class="font-bold text-green-600 dark:text-green-400">88</span>
+                                </div>
+                                <span class="text-gray-600 dark:text-gray-400">تكلفة</span>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-8 h-8 bg-purple-100 dark:bg-purple-900/30 rounded-full flex items-center justify-center mx-auto mb-1">
+                                    <span class="font-bold text-purple-600 dark:text-purple-400">82</span>
+                                </div>
+                                <span class="text-gray-600 dark:text-gray-400">استقرار</span>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-8 h-8 bg-indigo-100 dark:bg-indigo-900/30 rounded-full flex items-center justify-center mx-auto mb-1">
+                                    <span class="font-bold text-indigo-600 dark:text-indigo-400">85</span>
+                                </div>
+                                <span class="text-gray-600 dark:text-gray-400">تنويع</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-sm text-gray-600 dark:text-gray-400 mb-4">
+                        العائد السنوي: <span class="font-semibold text-green-600 dark:text-green-400">+15.2%</span>
+                    </div>
+                    
+                    <button class="w-full bg-primary-50 dark:bg-primary-900/20 text-primary-600 dark:text-primary-400 py-2 rounded-lg hover:bg-primary-100 dark:hover:bg-primary-900/40 animate-button-hover cursor-pointer">
+                        عرض التفاصيل
+                    </button>
+                </div>
+                
+                <!-- Fund Card 2 -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 hover:shadow-lg transform hover:-translate-y-1 transition-all duration-300 cursor-pointer">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center ml-3">
+                            <span class="text-green-600 font-bold text-lg">م</span>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-900">صندوق مصر للدخل الثابت</h3>
+                            <p class="text-sm text-gray-600">صندوق سندات حكومية</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3 mb-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-600">النتيجة الإجمالية</span>
+                            <span class="font-bold text-lg text-green-600">78/100</span>
+                        </div>
+                        
+                        <div class="grid grid-cols-5 gap-2 text-xs">
+                            <div class="text-center">
+                                <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-1">
+                                    <span class="font-bold text-blue-600">72</span>
+                                </div>
+                                <span class="text-gray-600">أداء</span>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-1">
+                                    <span class="font-bold text-red-600">95</span>
+                                </div>
+                                <span class="text-gray-600">مخاطر</span>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-1">
+                                    <span class="font-bold text-green-600">85</span>
+                                </div>
+                                <span class="text-gray-600">تكلفة</span>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-1">
+                                    <span class="font-bold text-purple-600">88</span>
+                                </div>
+                                <span class="text-gray-600">استقرار</span>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-8 h-8 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-1">
+                                    <span class="font-bold text-indigo-600">70</span>
+                                </div>
+                                <span class="text-gray-600">تنويع</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-sm text-gray-600 mb-4">
+                        العائد السنوي: <span class="font-semibold text-green-600">+8.7%</span>
+                    </div>
+                    
+                    <button class="w-full bg-primary-50 text-primary-600 py-2 rounded-lg hover:bg-primary-100 transition-colors cursor-pointer">
+                        عرض التفاصيل
+                    </button>
+                </div>
+                
+                <!-- Fund Card 3 -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 hover:shadow-lg transform hover:-translate-y-1 transition-all duration-300 cursor-pointer">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center ml-3">
+                            <span class="text-purple-600 font-bold text-lg">ت</span>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-900">صندوق التجاري المتوازن</h3>
+                            <p class="text-sm text-gray-600">صندوق متوازن</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3 mb-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-600">النتيجة الإجمالية</span>
+                            <span class="font-bold text-lg text-green-600">82/100</span>
+                        </div>
+                        
+                        <div class="grid grid-cols-5 gap-2 text-xs">
+                            <div class="text-center">
+                                <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-1">
+                                    <span class="font-bold text-blue-600">85</span>
+                                </div>
+                                <span class="text-gray-600">أداء</span>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-1">
+                                    <span class="font-bold text-red-600">82</span>
+                                </div>
+                                <span class="text-gray-600">مخاطر</span>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-1">
+                                    <span class="font-bold text-green-600">78</span>
+                                </div>
+                                <span class="text-gray-600">تكلفة</span>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-1">
+                                    <span class="font-bold text-purple-600">85</span>
+                                </div>
+                                <span class="text-gray-600">استقرار</span>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-8 h-8 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-1">
+                                    <span class="font-bold text-indigo-600">80</span>
+                                </div>
+                                <span class="text-gray-600">تنويع</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-sm text-gray-600 mb-4">
+                        العائد السنوي: <span class="font-semibold text-green-600">+11.8%</span>
+                    </div>
+                    
+                    <button class="w-full bg-primary-50 text-primary-600 py-2 rounded-lg hover:bg-primary-100 transition-colors cursor-pointer">
+                        عرض التفاصيل
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Trust Building Section -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+                    لماذا تثق في SNDUK؟
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    شفافية كاملة في المنهجية ولا توجد تضارب في المصالح
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center p-8 bg-white rounded-xl shadow-sm border border-gray-100">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i data-lucide="eye" class="w-8 h-8 text-blue-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">شفافية كاملة</h3>
+                    <p class="text-gray-600">
+                        جميع خوارزميات التقييم والأوزان مكشوفة ومفهومة. 
+                        لا توجد صناديق سوداء أو حسابات مخفية.
+                    </p>
+                </div>
+                
+                <div class="text-center p-8 bg-white rounded-xl shadow-sm border border-gray-100">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i data-lucide="shield-check" class="w-8 h-8 text-green-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">لا تضارب مصالح</h3>
+                    <p class="text-gray-600">
+                        لا نبيع صناديق ولا نحصل على عمولات. 
+                        هدفنا الوحيد هو مساعدتك في اتخاذ القرار الصحيح.
+                    </p>
+                </div>
+                
+                <div class="text-center p-8 bg-white rounded-xl shadow-sm border border-gray-100">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i data-lucide="database" class="w-8 h-8 text-purple-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">بيانات موثوقة</h3>
+                    <p class="text-gray-600">
+                        جميع البيانات من مصادر رسمية: البورصة المصرية، 
+                        الهيئة العامة للرقابة المالية، وشركات إدارة الأصول.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Final CTA Section -->
+    <section class="py-20 bg-primary-600">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
+                ابدأ رحلتك الاستثمارية الذكية اليوم
+            </h2>
+            <p class="text-xl text-primary-100 mb-10 max-w-2xl mx-auto">
+                انضم لآلاف المستثمرين الذين يتخذون قرارات أفضل مع SNDUK
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <button class="bg-white text-primary-600 px-8 py-4 rounded-xl text-lg font-semibold hover:bg-gray-50 transform hover:scale-105 transition-all duration-300 cursor-pointer shadow-lg">
+                    استكشف الصناديق مجاناً
+                </button>
+                <button class="border-2 border-white text-white px-8 py-4 rounded-xl text-lg font-semibold hover:bg-white hover:text-primary-600 transform hover:scale-105 transition-all duration-300 cursor-pointer">
+                    احصل على توصيات شخصية
+                </button>
+            </div>
+            
+            <p class="text-primary-200 text-sm mt-6">
+                مجاني تماماً • لا حاجة لبطاقة ائتمان • ابدأ في دقائق
+            </p>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="text-2xl font-bold text-primary-400 mb-4">SNDUK</div>
+                    <p class="text-gray-400 mb-4">
+                        منصة مقارنة الصناديق الاستثمارية الأولى في مصر
+                    </p>
+                    <div class="flex space-x-4 rtl:space-x-reverse">
+                        <a href="#" class="text-gray-400 hover:text-white cursor-pointer">
+                            <i data-lucide="twitter" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white cursor-pointer">
+                            <i data-lucide="linkedin" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white cursor-pointer">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold mb-4">المنتج</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white cursor-pointer">مقارنة الصناديق</a></li>
+                        <li><a href="#" class="hover:text-white cursor-pointer">التوصيات الشخصية</a></li>
+                        <li><a href="#" class="hover:text-white cursor-pointer">تحليل الأداء</a></li>
+                        <li><a href="#" class="hover:text-white cursor-pointer">الأسعار</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold mb-4">الشركة</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white cursor-pointer">من نحن</a></li>
+                        <li><a href="#" class="hover:text-white cursor-pointer">المنهجية</a></li>
+                        <li><a href="#" class="hover:text-white cursor-pointer">الأخبار</a></li>
+                        <li><a href="#" class="hover:text-white cursor-pointer">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold mb-4">الدعم</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white cursor-pointer">مركز المساعدة</a></li>
+                        <li><a href="#" class="hover:text-white cursor-pointer">الأسئلة الشائعة</a></li>
+                        <li><a href="#" class="hover:text-white cursor-pointer">سياسة الخصوصية</a></li>
+                        <li><a href="#" class="hover:text-white cursor-pointer">شروط الاستخدام</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2026 SNDUK. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        function landingPage() {
+            return {
+                // Theme state
+                theme: localStorage.getItem('theme') || 'light',
+                
+                // Navigation state
+                scrolled: false,
+                mobileMenuOpen: false,
+                
+                // Currency and localization
+                currency: 'EGP',
+                currencySymbol: 'ج.م',
+                
+                // Calculator state
+                investmentAmount: '',
+                timePeriod: '12',
+                inputFocused: false,
+                showCursor: true,
+                typingPlaceholder: '1000',
+                displayAmount: '1000',
+                
+                // Results state
+                showResults: false,
+                calculating: false,
+                smartFundResult: '1,125',
+                averageFundResult: '1,032',
+                bankSavingsResult: '1,008',
+                
+                // Typing animation
+                typingIndex: 0,
+                typingAmounts: ['1000', '5000', '10000', '25000'],
+                typingInterval: null,
+                
+                init() {
+                    // Apply theme
+                    this.applyTheme();
+                    
+                    // Initialize Lucide icons
+                    if (typeof lucide !== 'undefined') {
+                        lucide.createIcons();
+                    }
+                    
+                    // Start typing animation
+                    this.startTypingAnimation();
+                    
+                    // Handle scroll events with Professional Confidence timing
+                    window.addEventListener('scroll', () => {
+                        this.scrolled = window.scrollY > 100;
+                    });
+                    
+                    // Handle keyboard input for calculator (Even Forced interaction)
+                    document.addEventListener('keydown', (e) => {
+                        if (!this.inputFocused && /^[0-9]$/.test(e.key)) {
+                            this.investmentAmount = e.key;
+                            this.showCursor = false;
+                            this.calculateResults();
+                            // Focus the input with smooth transition
+                            const input = document.querySelector('input[x-model="investmentAmount"]');
+                            if (input) {
+                                input.focus();
+                            }
+                        }
+                    });
+                    
+                    // Intersection Observer for scroll animations
+                    this.setupScrollAnimations();
+                },
+                
+                applyTheme() {
+                    if (this.theme === 'dark') {
+                        document.documentElement.classList.add('dark');
+                    } else {
+                        document.documentElement.classList.remove('dark');
+                    }
+                },
+                
+                toggleTheme() {
+                    this.theme = this.theme === 'light' ? 'dark' : 'light';
+                    localStorage.setItem('theme', this.theme);
+                    this.applyTheme();
+                },
+                
+                setupScrollAnimations() {
+                    // Professional scroll-based animations following design_motion.md
+                    const observerOptions = {
+                        threshold: 0.2,
+                        rootMargin: '0px 0px -50px 0px'
+                    };
+                    
+                    const observer = new IntersectionObserver((entries) => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting) {
+                                // Staggered animations for fund cards (150ms delay as specified)
+                                if (entry.target.classList.contains('fund-card')) {
+                                    const cards = document.querySelectorAll('.fund-card');
+                                    const index = Array.from(cards).indexOf(entry.target);
+                                    setTimeout(() => {
+                                        entry.target.style.opacity = '1';
+                                        entry.target.style.transform = 'translateY(0) scale(1)';
+                                    }, index * 150);
+                                }
+                            }
+                        });
+                    }, observerOptions);
+                    
+                    // Observe fund cards for staggered animation
+                    setTimeout(() => {
+                        document.querySelectorAll('.fund-card').forEach(card => {
+                            card.style.opacity = '0';
+                            card.style.transform = 'translateY(30px) scale(0.95)';
+                            card.style.transition = 'all 0.5s cubic-bezier(0.4, 0.0, 0.2, 1)';
+                            observer.observe(card);
+                        });
+                    }, 100);
+                },
+                
+                startTypingAnimation() {
+                    if (this.inputFocused) return;
+                    
+                    // Professional Confidence timing for typing animation
+                    this.typingInterval = setInterval(() => {
+                        if (!this.inputFocused) {
+                            this.displayAmount = this.typingAmounts[this.typingIndex];
+                            this.typingPlaceholder = this.typingAmounts[this.typingIndex];
+                            this.typingIndex = (this.typingIndex + 1) % this.typingAmounts.length;
+                        }
+                    }, 2000);
+                },
+                
+                stopTypingAnimation() {
+                    if (this.typingInterval) {
+                        clearInterval(this.typingInterval);
+                        this.typingInterval = null;
+                    }
+                },
+                
+                updateCurrency() {
+                    // Multi-currency support with market-appropriate amounts
+                    const currencyMap = {
+                        'EGP': { symbol: 'ج.م', amounts: ['1000', '5000', '10000', '25000'] },
+                        'SAR': { symbol: 'ر.س', amounts: ['250', '1250', '2500', '6250'] },
+                        'AED': { symbol: 'د.إ', amounts: ['920', '4600', '9200', '23000'] },
+                        'KWD': { symbol: 'د.ك', amounts: ['75', '375', '750', '1875'] }
+                    };
+                    
+                    const currencyData = currencyMap[this.currency];
+                    this.currencySymbol = currencyData.symbol;
+                    this.typingAmounts = currencyData.amounts;
+                    
+                    // Reset typing animation with new amounts
+                    this.typingIndex = 0;
+                    if (!this.inputFocused) {
+                        this.displayAmount = this.typingAmounts[0];
+                        this.typingPlaceholder = this.typingAmounts[0];
+                    }
+                    
+                    // Recalculate results if there's an amount
+                    if (this.investmentAmount) {
+                        this.calculateResults();
+                    }
+                },
+                
+                formatAmount() {
+                    // Remove non-numeric characters
+                    let value = this.investmentAmount.replace(/[^\d]/g, '');
+                    
+                    // Format with thousands separator (Arabic locale)
+                    if (value) {
+                        value = parseInt(value).toLocaleString('ar-EG');
+                        this.investmentAmount = value;
+                        this.displayAmount = value;
+                        this.calculateResults();
+                    }
+                },
+                
+                calculateResults() {
+                    if (!this.investmentAmount) return;
+                    
+                    this.calculating = true;
+                    this.showResults = true;
+                    
+                    // Professional loading animation (1s as per design_motion.md data animations)
+                    setTimeout(() => {
+                        const amount = parseInt(this.investmentAmount.replace(/[^\d]/g, ''));
+                        const months = parseInt(this.timePeriod);
+                        
+                        // Mock calculation based on time period
+                        const smartReturn = months <= 12 ? 0.125 : 0.18;
+                        const averageReturn = months <= 12 ? 0.032 : 0.065;
+                        const bankReturn = months <= 12 ? 0.008 : 0.015;
+                        
+                        // Number count-up animation (0.8s duration as specified)
+                        this.animateNumbers(amount, smartReturn, averageReturn, bankReturn);
+                        
+                        this.calculating = false;
+                    }, 1000);
+                },
+                
+                animateNumbers(amount, smartReturn, averageReturn, bankReturn) {
+                    // Animate numbers counting up from 0 to actual value (0.8s duration)
+                    const duration = 800;
+                    const steps = 20;
+                    const stepDuration = duration / steps;
+                    
+                    const finalSmart = Math.round(amount * (1 + smartReturn));
+                    const finalAverage = Math.round(amount * (1 + averageReturn));
+                    const finalBank = Math.round(amount * (1 + bankReturn));
+                    
+                    let currentStep = 0;
+                    
+                    const animate = () => {
+                        const progress = currentStep / steps;
+                        const easeOut = 1 - Math.pow(1 - progress, 3); // Cubic ease-out
+                        
+                        this.smartFundResult = Math.round(finalSmart * easeOut).toLocaleString('ar-EG');
+                        this.averageFundResult = Math.round(finalAverage * easeOut).toLocaleString('ar-EG');
+                        this.bankSavingsResult = Math.round(finalBank * easeOut).toLocaleString('ar-EG');
+                        
+                        currentStep++;
+                        
+                        if (currentStep <= steps) {
+                            setTimeout(animate, stepDuration);
+                        }
+                    };
+                    
+                    animate();
+                }
+            }
+        }
+    </script>
+</body>
+</html>

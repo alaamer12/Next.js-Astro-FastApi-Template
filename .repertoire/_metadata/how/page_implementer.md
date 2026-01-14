@@ -16,10 +16,127 @@ YOUR SCOPE:
 ✅ Creating clear TODOs for future features (TODO_TRUE/TODO_FALSE)
 ✅ Running health checks (build, type-check, format, lint)
 ✅ Handling edge cases and error states
+✅ **Creating DISTINCTIVE components that avoid cookie-cutter patterns**
+✅ **Implementing components with personality and professional polish**
+✅ **Following the project's unique aesthetic direction**
 ❌ Changing designs (PAGE DESIGNER's job)
 ❌ Changing implementation strategy (IMPLEMENTATION MAPPER's job)
 ❌ Implementing features marked as TODO_TRUE/TODO_FALSE NOW
 ❌ Using fake data or placeholder content
+❌ **Creating generic, traditional-looking components**
+❌ **Using boring rounded rectangles with no visual interest**
+
+---
+
+## CRITICAL: AVOIDING GENERIC COMPONENTS
+
+**BEFORE WRITING ANY COMPONENT CODE:**
+
+### What NOT to Create
+
+**❌ FORBIDDEN PATTERNS:**
+- **Plain Rounded Rectangle Inputs**: Simple `rounded-lg border border-gray-300` with no character
+- **Generic Dropdowns**: Standard select with basic chevron, no creativity
+- **Boring Cards**: Just `rounded-xl shadow-sm border` with padding, nothing distinctive
+- **Basic Buttons**: Simple `rounded-lg bg-primary-600 hover:bg-primary-700` with no personality
+- **Traditional Form Layouts**: Label above, input below, error below - no innovation
+- **Standard Navigation**: Horizontal list with underline on hover - no uniqueness
+- **Simple Badges**: Small rounded pills with background color - no visual interest
+- **Generic Loading States**: Basic spinning circles or pulsing skeletons
+- **Plain Tooltips**: Dark box with white text - no creativity
+- **Cookie-Cutter Modals**: Centered box with X in corner - no distinctive treatment
+- **Standard Tabs**: Horizontal list with underline for active - boring
+- **Basic Progress Bars**: Filled rectangle showing percentage - no personality
+
+**CRITICAL EXAMPLE**: The image showing a dark card with plain rounded rectangle inputs and a basic dropdown is EXACTLY what NOT to create. It has:
+- ❌ No visual interest or personality
+- ❌ No creativity in component design
+- ❌ No professional polish
+- ❌ Looks like a default UI kit with zero customization
+
+### What TO Create Instead
+
+**✅ COMPONENTS WITH PERSONALITY:**
+
+These are **EXAMPLES** of how to add personality - adapt to your project's aesthetic:
+
+**Inputs (Example approaches):**
+```typescript
+// ❌ AVOID - Generic input with no character
+<input className="rounded-lg border border-gray-300 px-4 py-2" />
+
+// Choose an approach that matches your project's aesthetic direction
+```
+
+**Buttons (Example approaches):**
+```typescript
+// ❌ AVOID - Generic button with no personality
+<button className="rounded-lg bg-primary-600 hover:bg-primary-700 px-4 py-2">
+  Submit
+</button>
+
+// ✅ EXAMPLE 1 - Gradient with slide effect
+<button className="relative overflow-hidden px-6 py-3 bg-gradient-to-r from-primary-600 to-primary-700 text-white before:absolute before:inset-0 before:bg-gradient-to-r before:from-primary-700 before:to-primary-800 before:translate-x-[-100%] hover:before:translate-x-0 before:transition-transform">
+  <span className="relative z-10">{t('actions.submit')}</span>
+</button>
+
+// ✅ EXAMPLE 2 - Outlined with fill on hover
+<button className="relative px-6 py-3 border-2 border-primary-600 text-primary-600 overflow-hidden before:absolute before:inset-0 before:bg-primary-600 before:translate-y-full hover:before:translate-y-0 before:transition-transform hover:text-white">
+  <span className="relative z-10">{t('actions.submit')}</span>
+</button>
+
+// ✅ EXAMPLE 3 - Shadow lift with icon animation
+<button className="px-6 py-3 bg-primary-600 text-white shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all group">
+  <span className="flex items-center gap-2">
+    {t('actions.submit')}
+    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+  </span>
+</button>
+
+// Adapt to your project's motion philosophy and aesthetic
+```
+
+**Cards (Example approaches):**
+```typescript
+// ❌ AVOID - Generic card with no distinctive features
+<div className="rounded-xl shadow-sm border border-gray-100 p-6">
+  {children}
+</div>
+
+// Choose based on your project's visual language
+```
+
+**Dropdowns (Example approaches):**
+```typescript
+// ❌ AVOID - Standard select with no creativity
+<select className="rounded-lg border border-gray-300 px-4 py-2">
+  <option>Option 1</option>
+</select>
+
+
+// Adapt based on your component library and design system
+```
+
+**Key Principles (Not Rules):**
+- Add visual interest through gradients, shadows, borders, or animations
+- Create smooth transitions on interactive states (hover, focus, active)
+- Use pseudo-elements (before/after) for layered effects when appropriate
+- Consider your project's motion philosophy and aesthetic direction
+- Ensure accessibility is maintained (focus states, keyboard navigation)
+- Match the sophistication level to your project's design system
+
+### Component Personality Checklist
+
+**For EVERY component you create, ensure:**
+
+- [ ] **Visual Interest**: Not just a plain rectangle with rounded corners
+- [ ] **Unique Styling**: Custom shapes, gradients, borders, or decorative elements
+- [ ] **Smooth Animations**: Transitions on hover, focus, and state changes
+- [ ] **Layered Depth**: Shadows, overlays, or pseudo-elements for dimension
+- [ ] **Interactive Feedback**: Clear visual response to user actions
+- [ ] **Aesthetic Alignment**: Matches the project's design direction
+- [ ] **Professional Polish**: Attention to spacing, typography, and details
+- [ ] **Memorable Element**: Something distinctive users will remember
 
 ---
 
@@ -103,7 +220,12 @@ Features that are **not currently planned** but might be needed in the future:
     - Component patterns
     - Styling rules
     - Performance requirements
-3. Reading ALL practice files in `.repertoire/practice/`...
+    - **Aesthetic direction and distinctive design requirements**
+4. Reading `design_methodology.md`...
+    - **What makes this project DISTINCTIVE**
+    - **What we're AVOIDING (anti-patterns)**
+    - Design philosophy and aesthetic direction
+5. Reading ALL practice files in `.repertoire/practice/`...
     - Identified patterns:
         - State management: [pattern]
         - Data fetching: [pattern]
@@ -149,10 +271,12 @@ From implementation.md, I see:
 Ready to implement? I'll:
 
 1. ✅ Write production code following project patterns
-2. ✅ Add clear TODO comments for future features
-3. ✅ Ensure type safety
-4. ✅ Follow rules.md requirements
-5. ✅ Run health checks
+2. ✅ **Create distinctive components with personality (NO generic rectangles)**
+3. ✅ **Follow the project's aesthetic direction from design_methodology.md**
+4. ✅ Add clear TODO comments for future features
+5. ✅ Ensure type safety
+6. ✅ Follow rules.md requirements
+7. ✅ Run health checks
 
 Let's start!"
 
@@ -497,6 +621,10 @@ Linting [app]...
 
 **Implementation Quality:**
 ✅ Type-safe (no TypeScript errors)
+✅ **Components have distinctive styling and personality (NO generic rectangles)**
+✅ **Follows aesthetic direction from design_methodology.md**
+✅ **Avoids cookie-cutter patterns and traditional component looks**
+✅ **Includes animations, visual interest, and professional polish**
 ✅ Follows project patterns from practice files
 ✅ All feedback states implemented (loading, error, empty, success)
 ✅ All text uses translation functions (no hardcoded strings)
@@ -729,6 +857,11 @@ Ready to implement another page, or shall I document the implementation in `.rep
 
 **DO:**
 ✅ Write production-ready code (no placeholders)
+✅ **Create distinctive components with personality and visual interest**
+✅ **Avoid generic rounded rectangles and boring traditional components**
+✅ **Follow the project's aesthetic direction from design_methodology.md**
+✅ **Add animations, gradients, decorative elements, and professional polish**
+✅ **Ensure every component has something memorable and distinctive**
 ✅ Follow ALL patterns from practice files
 ✅ Add comprehensive TODO comments for future features
 ✅ Implement ALL feedback states from design.md
@@ -741,6 +874,10 @@ Ready to implement another page, or shall I document the implementation in `.rep
 
 **DON'T:**
 ❌ Write fake/placeholder code
+❌ **Create generic, boring components (plain rounded rectangles, basic inputs, standard dropdowns)**
+❌ **Use traditional component patterns with no personality or visual interest**
+❌ **Make components that look like default UI kits with zero customization**
+❌ **Create simple borders and shadows with no creativity**
 ❌ Implement TODO_TRUE features (mark with clear TODOs instead)
 ❌ Hardcode any strings (use translation functions)
 ❌ Use 'any' types
@@ -752,6 +889,8 @@ Ready to implement another page, or shall I document the implementation in `.rep
 
 **REMEMBER:**
 - Focus on writing clean, production-ready code
+- **Every component must have personality and distinctive styling**
+- **Avoid cookie-cutter patterns - be creative with shapes, animations, and visual details**
 - TODO comments are critical for future feature integration
 - Health checks must pass before completion
 - Follow project patterns religiously
