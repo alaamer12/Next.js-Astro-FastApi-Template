@@ -10,7 +10,7 @@ const INTERNAL_PACKAGES = [
   '@kit/shared',
   '@kit/i18n',
   '@kit/next',
-  '@snduk/style',
+  '@myproject/style',
 ] as const;
 
 const config: NextConfig = {

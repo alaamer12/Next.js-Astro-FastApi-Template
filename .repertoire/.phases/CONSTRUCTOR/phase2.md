@@ -21,7 +21,7 @@
 - Arabic-first design that feels natural for MENA users
 
 **Existing Brand Assets:**
-- Color palette already established in `@snduk/style/globals.css`
+- Color palette already established in `@myproject/style/globals.css`
 - Sophisticated blue-teal system with professional feel
 - Logo based on existing color palette
 
@@ -46,7 +46,7 @@
 **Aesthetic Direction**: Option 2 - Transparent Clarity
 - **Core Philosophy**: Crystal-clear information architecture with trustworthy transparency
 - **Character**: Like the most honest, straightforward financial advisor
-- **Why**: Aligns with SNDUK's explainability engine and transparency focus
+- **Why**: Aligns with myproject's explainability engine and transparency focus
 
 **Design Characteristics:**
 - Clean but not sterile: Professional with warmth

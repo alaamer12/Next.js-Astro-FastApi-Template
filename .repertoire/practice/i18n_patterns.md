@@ -45,7 +45,7 @@ function WelcomeMessage() {
 // packages/i18n/locales/ar/common.json
 {
   "welcome": {
-    "title": "مرحباً بك في SNDUK",
+    "title": "مرحباً بك في myproject",
     "description": "منصة تحليل الصناديق الاستثمارية"
   }
 }
@@ -53,7 +53,7 @@ function WelcomeMessage() {
 // packages/i18n/locales/en/common.json
 {
   "welcome": {
-    "title": "Welcome to SNDUK",
+    "title": "Welcome to myproject",
     "description": "Investment Fund Analysis Platform"
   }
 }

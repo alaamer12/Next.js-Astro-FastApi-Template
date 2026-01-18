@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-    // site: 'https://snduk.com',
+    // site: 'https://myproject.com',
     integrations: [
         sitemap({
             // Filter out pages that shouldn't be in sitemap

@@ -1,4 +1,4 @@
-// Database types for SNDUK MVP
+// Database types for myproject MVP
 export type Json =
   | string
   | number

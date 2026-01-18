@@ -1,8 +1,8 @@
 {
-  "name": "snduk",
+  "name": "myproject",
   "version": "0.1.0",
   "private": true,
-  "description": "SNDUK - Unified development platform",
+  "description": "myproject - Unified development platform",
   "type": "module",
   "workspaces": [
     "apps/*",
@@ -58,6 +58,6 @@
     "turbo": "2.7.3",
     "typescript": "^5.9.3"
   },
-  "author": "SNDUK",
+  "author": "myproject",
   "license": "PROPRIETARY"
 }

@@ -1,6 +1,6 @@
 import React from 'react';
 
-// Stub for captcha functionality - not needed for SNDUK MVP
+// Stub for captcha functionality - not needed for myproject MVP
 export function useCaptchaToken() {
   return {
     captchaToken: null,

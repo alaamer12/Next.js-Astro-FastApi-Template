@@ -49,7 +49,7 @@
 - **@kit/shared**: Environment configuration, Supabase clients, logging
 - **@kit/ui**: Shared component library with Tailwind
 - **@kit/i18n**: Internationalization support (English/Arabic)
-- **@snduk/style**: Global CSS and design tokens
+- **@myproject/style**: Global CSS and design tokens
 
 ## Development Tools
 

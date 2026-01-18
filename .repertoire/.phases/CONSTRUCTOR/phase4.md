@@ -15,7 +15,7 @@
 - Create comprehensive `design_components.md` file with all Phase 4 details
 - Update `design_motion.md` with new animation specifications
 - Document edge cases thoroughly (toast stacking, form validation, etc.)
-- Focus on SNDUK-specific, culturally-aware behaviors
+- Focus on myproject-specific, culturally-aware behaviors
 
 ## User Context
 
@@ -96,7 +96,7 @@ Ready for Phase 5: Visual Coherence Guidelines
 
 **Files Created:**
 - `.repertoire/design/design_components.md` - Comprehensive component behavior documentation
-- Updated `.repertoire/design/design_motion.md` - Enhanced with SNDUK-specific animations
+- Updated `.repertoire/design/design_motion.md` - Enhanced with myproject-specific animations
 
 **Key Achievements:**
 - **Distinctive Interaction Vocabulary** avoiding generic patterns

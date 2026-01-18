@@ -5,7 +5,7 @@
 The project follows a domain-driven monorepo structure with clear separation between applications, shared packages, and tooling.
 
 ```
-snduk/
+myproject/
 ├── apps/                    # Application layer
 │   ├── web/                 # Next.js user-facing platform
 │   ├── admin/               # Astro admin panel
@@ -111,9 +111,9 @@ apps/backend/
 ## Naming Conventions
 
 ### Packages
-- **Apps**: `@snduk/[app-name]` (e.g., `@snduk/web`, `@snduk/admin`)
+- **Apps**: `@myproject/[app-name]` (e.g., `@myproject/web`, `@myproject/admin`)
 - **Shared**: `@kit/[package-name]` (e.g., `@kit/ui`, `@kit/shared`)
-- **Style**: `@snduk/style` for design system
+- **Style**: `@myproject/style` for design system
 
 ### Files and Directories
 - **Components**: PascalCase (e.g., `UserProfile.tsx`)

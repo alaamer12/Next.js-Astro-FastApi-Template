@@ -1,5 +1,5 @@
 {
-  "name": "@snduk/admin",
+  "name": "@myproject/admin",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -20,7 +20,7 @@
     "@astrojs/check": "^0.9.4",
     "@astrojs/sitemap": "^3.2.1",
     "@kit/shared": "workspace:*",
-    "@snduk/style": "workspace:*",
+    "@myproject/style": "workspace:*",
     "@supabase/supabase-js": "2.75.0",
     "astro": "^5.14.4",
     "astro-capo": "^0.0.1",

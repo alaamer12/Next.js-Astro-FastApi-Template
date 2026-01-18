@@ -1,6 +1,6 @@
 # React Component Patterns
 
-**Purpose**: Real component composition examples from the SNDUK codebase
+**Purpose**: Real component composition examples from the myproject codebase
 **Last Updated**: [Date]
 
 ---
@@ -326,7 +326,7 @@ feature/
 
 ## Notes
 
-These patterns are extracted from the actual SNDUK codebase in `packages/features/`. When implementing new features:
+These patterns are extracted from the actual myproject codebase in `packages/features/`. When implementing new features:
 
 1. **Always split Container/Presentation**
 2. **Use `If` component for conditionals**
@@ -487,7 +487,7 @@ function UserProfile({ user }: Props) {
 function WelcomeMessage() {
   return (
     <div>
-      <h1>Welcome to SNDUK</h1>
+      <h1>Welcome to myproject</h1>
       <p>Compare investment funds</p>
       <Button>Get Started</Button>
     </div>

@@ -1,6 +1,6 @@
 # Supabase Manager
 
-A comprehensive command-line tool for managing and inspecting your Supabase database across the SNDUK monorepo.
+A comprehensive command-line tool for managing and inspecting your Supabase database across the myproject monorepo.
 
 ## Features
 
@@ -249,7 +249,7 @@ bun run dev [command]
 
 ## Integration with Monorepo
 
-This tool is designed to work with both the admin and web applications in the SNDUK monorepo. It automatically detects and uses the same Supabase configuration as your applications.
+This tool is designed to work with both the admin and web applications in the myproject monorepo. It automatically detects and uses the same Supabase configuration as your applications.
 
 ### Usage in CI/CD
 

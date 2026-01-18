@@ -28,7 +28,7 @@
 - **Motion Character**: Professional Confidence - smooth, purposeful animations
 - **Component Patterns**: Financial Confidence behaviors with Arabic-first cultural sensitivity
 
-**Frontend App Selected**: Web App (@snduk/web)
+**Frontend App Selected**: Web App (@myproject/web)
 - **Framework**: Next.js 16.1.1 with App Router
 - **Purpose**: User-facing platform for fund discovery, comparison, and recommendations
 - **Target Users**: Cautious and data-driven investors seeking fund analysis
@@ -46,4 +46,4 @@
 
 ## Next Phase
 
-Ready for Phase 2: Page Inventory and Prioritization for Web App (@snduk/web)
+Ready for Phase 2: Page Inventory and Prioritization for Web App (@myproject/web)

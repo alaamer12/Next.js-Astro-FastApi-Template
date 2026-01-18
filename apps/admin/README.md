@@ -60,7 +60,7 @@ cp .env.example .env
 
 ```env
 # Admin app specific configuration
-PUBLIC_APP_NAME=SNDUK Admin
+PUBLIC_APP_NAME=myproject Admin
 ```
 
 **Note:** Supabase configuration is now managed by the `@kit/shared` package. No need to set Supabase environment variables in the admin app.

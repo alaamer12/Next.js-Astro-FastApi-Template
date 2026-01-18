@@ -1,4 +1,4 @@
-// Stub hook for SNDUK MVP - simplified account data
+// Stub hook for myproject MVP - simplified account data
 export function usePersonalAccountData(userId: string, account?: any) {
   return {
     data: {

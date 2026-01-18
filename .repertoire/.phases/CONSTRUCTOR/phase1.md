@@ -29,9 +29,9 @@
 - **Focus**: Visual impact, fast engagement, content clarity, mobile-first
 
 **Frontend Applications Architecture:**
-- **Web App** (@snduk/web): Next.js 16.1.1 primary user-facing platform
-- **Admin Panel** (@snduk/admin): Astro 5.14.4 admin interface
-- **Shared Design System**: @kit/ui and @snduk/style packages
+- **Web App** (@myproject/web): Next.js 16.1.1 primary user-facing platform
+- **Admin Panel** (@myproject/admin): Astro 5.14.4 admin interface
+- **Shared Design System**: @kit/ui and @myproject/style packages
 
 **Page Organization:**
 - `.repertoire/pages/web/` - Web App pages

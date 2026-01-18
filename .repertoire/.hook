@@ -2,7 +2,7 @@
 
 **Project Type**: Monorepo
 **Website Mode**: HOOK
-**Frontend Applications**: Web App <Nextjs> (@snduk/web), Admin Panel <Astro> (@snduk/admin)
+**Frontend Applications**: Web App <Nextjs> (@myproject/web), Admin Panel <Astro> (@myproject/admin)
 **Created**: January 12, 2026
 
 ---
@@ -32,7 +32,7 @@ These two files must always reflect the same design tokens:
 
 ### Complete Monorepo Structure (ASCII Tree)
 ```
-snduk/
+myproject/
 ├── .repertoire/                          # 🎨 DESIGN SYSTEM & FRAMEWORK
 │   ├── .hook                             # ⚠️ READ THIS FIRST - Project hierarchy & flow
 │   ├── _metadata/                        # Framework documentation
@@ -76,7 +76,7 @@ snduk/
 │   └── reference/                        # Technical reference materials
 │
 ├── apps/                                 # 🚀 APPLICATION LAYER
-│   ├── web/                              # Next.js 16.1.1 (@snduk/web)
+│   ├── web/                              # Next.js 16.1.1 (@myproject/web)
 │   │   ├── app/                          # Next.js App Router pages
 │   │   │   ├── auth/                     # Authentication pages
 │   │   │   ├── home/                     # Dashboard & main content
@@ -90,7 +90,7 @@ snduk/
 │   │   ├── tailwind.config.mjs           # Tailwind configuration
 │   │   └── package.json
 │   │
-│   ├── admin/                            # Astro 5.14.4 (@snduk/admin)
+│   ├── admin/                            # Astro 5.14.4 (@myproject/admin)
 │   │   ├── src/
 │   │   │   ├── components/               # Admin UI components
 │   │   │   ├── layouts/                  # Page layouts
@@ -102,7 +102,7 @@ snduk/
 │   │   ├── tailwind.config.mjs           # Tailwind configuration
 │   │   └── package.json
 │   │
-│   └── backend/                          # FastAPI Python (@snduk/backend)
+│   └── backend/                          # FastAPI Python (@myproject/backend)
 │       ├── app/
 │       │   ├── api/                      # API route handlers
 │       │   ├── core/                     # Core configuration
@@ -175,7 +175,7 @@ snduk/
 │   │   │           └── ...
 │   │   └── package.json
 │   │
-│   ├── style/                            # Design system (@snduk/style)
+│   ├── style/                            # Design system (@myproject/style)
 │   │   ├── globals.css                   # ⚠️ SYNC WITH design_shell.md
 │   │   └── package.json                  # CSS variables & tokens
 │   │
@@ -253,7 +253,7 @@ packages/ui/src/* (Presentational Components)
 #### Identified Frontend Apps
 
 **Web App**: Next.js 16.1.1 user-facing platform for fund discovery and analysis
-- **Purpose**: Primary user interface for SNDUK financial platform
+- **Purpose**: Primary user interface for myproject financial platform
 - **Technology**: Next.js with App Router, React 19.2.3
 - **Focus**: SEO optimization, professional UX, Arabic-first design
 - **Users**: Cautious investors (35-55) seeking fund comparison and analysis
@@ -265,7 +265,7 @@ packages/ui/src/* (Presentational Components)
 - **Users**: Internal staff managing fund data and platform content
 
 #### Multi-App Design Strategy
-- **Shared Design System**: All frontend apps use `@kit/ui` and `@snduk/style`
+- **Shared Design System**: All frontend apps use `@kit/ui` and `@myproject/style`
 - **App-Specific Adaptations**: Each app can have unique page layouts while maintaining system coherence
 - **Cross-App Consistency**: Core components and design tokens remain consistent
 - **App-Specific Components**: Each app can extend the design system for specific needs
@@ -307,7 +307,7 @@ Each frontend application has its own `rules.md` file that defines:
 - **Styling Rules**: CSS conventions, responsive patterns
 - **Asset Management**: Image optimization, icon usage
 
-**Example Rules (SNDUK Project):**
+**Example Rules (myproject Project):**
 - All text must use `t()` function for i18n support
 - Web app prioritizes SEO with Server Components by default
 - Admin panel uses Astro + vanilla JS for maximum performance
@@ -317,7 +317,7 @@ Each frontend application has its own `rules.md` file that defines:
 ### Development Flow
 
 #### Design Implementation Process
-1. **System Design** → Design tokens in `@snduk/style`
+1. **System Design** → Design tokens in `@myproject/style`
 2. **Component Design** → Specifications reference `@kit/ui` components
 3. **Feature Implementation** → Use existing components or extend in `packages/features/`
 4. **App Integration** → Compose features in respective frontend apps
@@ -329,7 +329,7 @@ Each frontend application has its own `rules.md` file that defines:
 - **Navigation Patterns**: Each app may have different navigation needs
 
 #### Package Dependencies
-- Apps depend on packages: `@kit/ui`, `@kit/shared`, `@snduk/style`
+- Apps depend on packages: `@kit/ui`, `@kit/shared`, `@myproject/style`
 - Features depend on shared: `@kit/shared`, `@kit/ui`
 - UI package is foundation for all visual components
 - Style package provides design tokens for entire system
@@ -369,11 +369,11 @@ import { Sidebar, Navigation } from '@kit/features/navigation'
 import { FundCard, ComparisonTable } from '@kit/features/funds'
 
 // Styling and design tokens
-import '@snduk/style/globals.css'
+import '@myproject/style/globals.css'
 ```
 
 ### Design Token Usage
-- Colors, typography, spacing defined in `@snduk/style`
+- Colors, typography, spacing defined in `@myproject/style`
 - Tailwind classes automatically available across all packages
 - CSS variables for dynamic theming support
 - Consistent design language across all frontend apps

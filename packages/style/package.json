@@ -1,5 +1,5 @@
 {
-  "name": "@snduk/style",
+  "name": "@myproject/style",
   "version": "0.1.0",
   "private": true,
   "description": "Unified styling system with Tailwind CSS v4 theme and global styles",

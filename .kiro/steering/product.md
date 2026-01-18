@@ -1,6 +1,6 @@
 # Product Overview
 
-SNDUK is a unified investment fund comparison and analysis platform targeting the Egyptian market. The platform serves as a "Decision Support System" that transforms complex financial data into actionable insights for individual investors.
+myproject is a unified investment fund comparison and analysis platform targeting the Egyptian market. The platform serves as a "Decision Support System" that transforms complex financial data into actionable insights for individual investors.
 
 ## Core Value Proposition
 

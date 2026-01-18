@@ -1,7 +1,7 @@
-# SNDUK Platform - Combined Documentation
+# myproject Platform - Combined Documentation
 
 **Generated:** 2026-01-12 16:06:54  
-**Directory:** E:\Freelance\Projects\Snduk\Snduk
+**Directory:** E:\Freelance\Projects\myproject\myproject
 
 ---
 
@@ -279,7 +279,7 @@ From dashboard I should be able to:
 
 ---
 
-## 02 - SNDUK – Conversion & Monetization Logic Plan.pdf
+## 02 - myproject – Conversion & Monetization Logic Plan.pdf
 
 ### الهدف (Goal)
 
@@ -401,7 +401,7 @@ All these pages must have ability to edit and update their content from editor i
 
 **الصفحات التعريفية (Informational Pages):**
 - About Us
-- Why SNDUK
+- Why myproject
 - How We Work
 
 **الصفحات القانونية (Legal Pages):**

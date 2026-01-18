@@ -25,7 +25,7 @@ const program = new Command();
 
 program
   .name('supabase-manager')
-  .description('Global Supabase management utility for SNDUK monorepo')
+  .description('Global Supabase management utility for myproject monorepo')
   .version('0.1.0');
 
 // Connection testing command

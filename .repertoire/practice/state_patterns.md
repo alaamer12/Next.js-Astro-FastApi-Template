@@ -14,7 +14,7 @@
 
 ## State Management Overview
 
-The SNDUK codebase uses **React Query (TanStack Query)** for server state management with Supabase as the backend.
+The myproject codebase uses **React Query (TanStack Query)** for server state management with Supabase as the backend.
 
 ### Architecture
 - **Server State**: React Query (`@tanstack/react-query`)

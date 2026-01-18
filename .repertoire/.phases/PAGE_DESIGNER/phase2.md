@@ -7,9 +7,9 @@
 
 **Initial Request**: "yes we need those, i will send you images of Fintable pages, those pages are likely we will have them in our website [alongside your things you just said]"
 
-**Documentation Direction**: User provided path to Fintables documentation: "f:\Projects\Languages\Python\WorkingOnIt\snduk\docs\Fintable" and confirmed full understanding was needed
+**Documentation Direction**: User provided path to Fintables documentation: "f:\Projects\Languages\Python\WorkingOnIt\myproject\docs\Fintable" and confirmed full understanding was needed
 
-**Comprehensive Analysis Confirmation**: User provided additional documentation paths and confirmed: "now read more the file f:\Projects\Languages\Python\WorkingOnIt\snduk\docs\details.txt, f:\Projects\Languages\Python\WorkingOnIt\snduk\docs\level0.md, f:\Projects\Languages\Python\WorkingOnIt\snduk\docs\system.md to understand US more, then tell now what are the page inventory we will have"
+**Comprehensive Analysis Confirmation**: User provided additional documentation paths and confirmed: "now read more the file f:\Projects\Languages\Python\WorkingOnIt\myproject\docs\details.txt, f:\Projects\Languages\Python\WorkingOnIt\myproject\docs\level0.md, f:\Projects\Languages\Python\WorkingOnIt\myproject\docs\system.md to understand US more, then tell now what are the page inventory we will have"
 
 ## User Context
 
@@ -94,7 +94,7 @@
 
 #### From docs/details.txt - Core Business Logic Understanding:
 
-**SNDUK Platform Identity**:
+**myproject Platform Identity**:
 - **NOT a news website** - explicitly a "Decision Support System"
 - **Core Mission**: Transform complex financial data into actionable insights
 - **Golden Rule**: "No absolute number, no single judgment, no decision without explanation"
@@ -184,7 +184,7 @@ Suitability_Score =
 
 ## Decisions Made
 
-**Complete Page Inventory for Web App (@snduk/web)**: 34 pages total
+**Complete Page Inventory for Web App (@myproject/web)**: 34 pages total
 
 ### Core Fund Pages (Primary)
 1. **Landing Page** - Primary entry point with "What if you invested 1000 EGP?" widget
@@ -215,7 +215,7 @@ Suitability_Score =
 ### Content & Educational Pages
 17. **About Us** - Platform mission and methodology
 18. **How It Works** - Educational content about fund analysis
-19. **Why SNDUK** - Value proposition and differentiation
+19. **Why myproject** - Value proposition and differentiation
 20. **Help/FAQ** - Support content for Egyptian investors
 
 ### News & Alerts Pages (Feature Flag Controlled)
@@ -243,16 +243,16 @@ Suitability_Score =
 **Page Prioritization Reasoning**:
 - **Landing Page** selected as starting point because it's the primary entry point in HOOK mode
 - Sets foundation for entire user experience
-- Establishes "What if you invested 1000 EGP?" value proposition central to SNDUK differentiation
+- Establishes "What if you invested 1000 EGP?" value proposition central to myproject differentiation
 - Critical for conversion funnel and first impressions
 
 **Competitive Analysis Integration**:
-- Fintables provides solid foundation but SNDUK will be more sophisticated through:
+- Fintables provides solid foundation but myproject will be more sophisticated through:
   - Enhanced visual hierarchy for complex information
   - Stronger explainability with visual storytelling
   - Premium experience design with tiered value
   - Arabic-native design (not just RTL support)
-- SNDUK pages incorporate Fintables' successful patterns while adding unique value propositions
+- myproject pages incorporate Fintables' successful patterns while adding unique value propositions
 
 ## Next Phase
 
@@ -260,7 +260,7 @@ Ready for Phase 3: Page-by-Page Design starting with **Landing Page** (page_001_
 
 ## Decisions Made
 
-### Strategic Understanding: SNDUK vs Fintables Differentiation
+### Strategic Understanding: myproject vs Fintables Differentiation
 
 **Fintables Strengths (Baseline to Exceed)**:
 - Comprehensive data coverage (617 stocks, 962 mutual funds, 300 pension funds)
@@ -270,7 +270,7 @@ Ready for Phase 3: Page-by-Page Design starting with **Landing Page** (page_001_
 - Premium feature differentiation through locked content
 - Educational content mixed with analytical tools
 
-**SNDUK Unique Value Propositions**:
+**myproject Unique Value Propositions**:
 - **Explainability-First**: Every recommendation comes with clear "why" reasoning
 - **Decision Support Focus**: Not just data presentation, but actionable insights
 - **Arabic-First Design**: True RTL thinking, not just translation
@@ -278,7 +278,7 @@ Ready for Phase 3: Page-by-Page Design starting with **Landing Page** (page_001_
 - **Egyptian Market Specialization**: Deep focus vs broad Turkish market coverage
 - **"What if you invested 1000 EGP?" Widget**: Concrete value demonstration
 
-### Revised Page Inventory for Web App (@snduk/web): 17 Page Groups
+### Revised Page Inventory for Web App (@myproject/web): 17 Page Groups
 
 #### **Tier 1: Core Fund Intelligence Pages (MVP Critical)**
 
@@ -286,7 +286,7 @@ Ready for Phase 3: Page-by-Page Design starting with **Landing Page** (page_001_
 - **Purpose**: First impression, value proposition, conversion funnel entry
 - **Key Features**: "What if you invested 1000 EGP?" widget, featured funds, search bar
 - **Fintables Inspiration**: Today/Dashboard approach but more conversion-focused
-- **SNDUK Differentiation**: Explainability preview, Egyptian market focus
+- **myproject Differentiation**: Explainability preview, Egyptian market focus
 
 **2. Funds** - Comprehensive fund discovery (CONSOLIDATED)
 - **Purpose**: All fund browsing, filtering, and discovery in one powerful page
@@ -297,7 +297,7 @@ Ready for Phase 3: Page-by-Page Design starting with **Landing Page** (page_001_
   - **Advanced Filters**: Risk level, manager, performance, fees
 - **Key Features**: Multi-filter search, sorting options, fund cards grid, category tabs
 - **Fintables Inspiration**: Mutual Funds page structure but more comprehensive
-- **SNDUK Differentiation**: Scoring-based sorting, explainability previews, unified discovery
+- **myproject Differentiation**: Scoring-based sorting, explainability previews, unified discovery
 
 **3. Individual Fund Profile** - Detailed fund analysis
 - **Purpose**: Complete fund analysis with 3-tab structure
@@ -306,25 +306,25 @@ Ready for Phase 3: Page-by-Page Design starting with **Landing Page** (page_001_
   - Tab 2 (Competing Funds): Same-category comparison table
   - Tab 3 (Historical Data): Date/price/change table with pagination
 - **Fintables Inspiration**: Professional data presentation and chart integration
-- **SNDUK Differentiation**: 5-dimensional scoring, explainability engine, "What if invested" calculator
+- **myproject Differentiation**: 5-dimensional scoring, explainability engine, "What if invested" calculator
 
 **4. Fund Comparison** - Side-by-side analysis
 - **Purpose**: Compare up to 5 funds with visual aids (kept dedicated for complexity)
 - **Key Features**: Unified data table, performance charts, score radar charts, smart analysis
 - **Fintables Inspiration**: Comparison matrix structure
-- **SNDUK Differentiation**: Explainability engine recommendations, usage limits for conversion
+- **myproject Differentiation**: Explainability engine recommendations, usage limits for conversion
 
 #### **Tier 2: User Intelligence & Journey Pages (MVP Critical)**
 
 **5. Investment Questionnaire** - 8-question profiling
 - **Purpose**: Capture user investment profile for personalized recommendations
 - **Key Features**: Multi-step form, progress bar, validation
-- **SNDUK Innovation**: Rule-based matching with explainability
+- **myproject Innovation**: Rule-based matching with explainability
 
 **6. Recommendations Results** - Personalized suggestions
 - **Purpose**: Display top 10 recommended funds with reasoning
 - **Key Features**: Suitability scores, 3-5 reason bullets per fund, "Add to Compare"
-- **SNDUK Innovation**: Transparent explainability engine output
+- **myproject Innovation**: Transparent explainability engine output
 
 **7. User Dashboard/Account** - Profile and history
 - **Purpose**: Account management, saved comparisons, recommendation history
@@ -353,12 +353,12 @@ Ready for Phase 3: Page-by-Page Design starting with **Landing Page** (page_001_
   - **Performance Section**: Market-wide performance analysis
 - **Key Features**: Market stats, fund distribution analysis, performance trends
 - **Fintables Inspiration**: Today page structure with more depth
-- **SNDUK Adaptation**: Egyptian market focus, fund-centric analysis
+- **myproject Adaptation**: Egyptian market focus, fund-centric analysis
 
 **10. All Asset Managers** - Fund management companies
 - **Purpose**: Browse investment managers
 - **Fintables Inspiration**: Brokerage Firms structure
-- **SNDUK Adaptation**: Focus on fund managers vs trading firms
+- **myproject Adaptation**: Focus on fund managers vs trading firms
 
 **11. Individual Asset Manager** - Company profile
 - **Purpose**: Show all funds managed by specific company
@@ -366,11 +366,11 @@ Ready for Phase 3: Page-by-Page Design starting with **Landing Page** (page_001_
 
 #### **Tier 5: Content & Educational Pages (Consolidated)**
 
-**12. About SNDUK** - Comprehensive platform information (CONSOLIDATED)
+**12. About myproject** - Comprehensive platform information (CONSOLIDATED)
 - **Purpose**: Complete platform explanation in one comprehensive page
 - **Consolidated Features**:
-  - **Section 1**: What is SNDUK (was About Us)
-  - **Section 2**: Why choose us (was Why SNDUK)
+  - **Section 1**: What is myproject (was About Us)
+  - **Section 2**: Why choose us (was Why myproject)
   - **Section 3**: How our analysis works (was How It Works)
   - **Section 4**: Our methodology and transparency
 - **Key Features**: Mission, value proposition, methodology explanation, team info
@@ -429,7 +429,7 @@ Ready for Phase 3: Page-by-Page Design starting with **Landing Page** (page_001_
 ├── page_009_market_dashboard/     # Market overview + statistics (consolidated)
 ├── page_010_asset_managers_all/   # Asset manager listing
 ├── page_011_asset_manager_single/ # Individual manager profile
-├── page_012_about_snduk/          # Mission + why us + how it works (consolidated)
+├── page_012_about_myproject/          # Mission + why us + how it works (consolidated)
 ├── page_013_help_support/         # FAQ + contact + support
 ├── page_014_news/                 # News system (FF controlled)
 ├── page_015_alerts_dashboard/     # Personalized alerts (FF controlled)
@@ -448,7 +448,7 @@ Ready for Phase 3: Page-by-Page Design starting with **Landing Page** (page_001_
 **Smart Consolidation Strategy**:
 - **Funds Page**: All fund discovery, categories, and top performers in one powerful interface
 - **Market Dashboard**: Complete market intelligence in one comprehensive view  
-- **About SNDUK**: Full platform story and methodology in one scrollable page
+- **About myproject**: Full platform story and methodology in one scrollable page
 - **Asset Managers**: Kept separate (as requested) for focused company analysis
 - **Authentication System**: Grouped for consistent user experience
 - **Legal & System**: Templated approach for efficiency
@@ -456,7 +456,7 @@ Ready for Phase 3: Page-by-Page Design starting with **Landing Page** (page_001_
 ### Page Prioritization Reasoning
 
 **Start with Landing Page because**:
-1. **Primary Entry Point**: Most users' first interaction with SNDUK
+1. **Primary Entry Point**: Most users' first interaction with myproject
 2. **HOOK Mode Alignment**: Quick engagement (5-10 minutes) starts here
 3. **Value Proposition Establishment**: "What if you invested 1000 EGP?" widget is central differentiator
 4. **Conversion Funnel Foundation**: Sets up user journey toward registration and recommendations
@@ -486,7 +486,7 @@ Ready for Phase 3: Page-by-Page Design starting with **Landing Page** (page_001_
 - **Arabic-Native Design**: True RTL thinking vs adaptation
 - **Decision Support Focus**: Actionable insights vs just data presentation
 
-**SNDUK Unique Innovations**:
+**myproject Unique Innovations**:
 - **Transparent Methodology**: Open about how scores are calculated
 - **Explainability Engine**: Human-readable reasons for every decision
 - **Egyptian Market Specialization**: Deep local knowledge vs broad coverage

@@ -48,7 +48,7 @@
 - **Hierarchy**: Clear visual separation between content sections
 
 **Color System Integration:**
-- **Existing Palette**: Sophisticated teal-blue system from `@snduk/style/globals.css`
+- **Existing Palette**: Sophisticated teal-blue system from `@myproject/style/globals.css`
 - **Primary**: Trustworthy teal-blue for main actions and branding
 - **Secondary**: Calming mint green for supporting elements
 - **Accent**: Light teal for highlights and premium indicators

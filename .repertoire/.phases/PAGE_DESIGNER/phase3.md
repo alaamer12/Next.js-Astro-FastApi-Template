@@ -138,14 +138,14 @@
 ✅ Spacing: Generous Clarity (8px base) for Arabic text needs
 ✅ Motion: Professional Confidence timing throughout
 ✅ Aesthetic: Transparent Clarity direction with crystal-clear information architecture
-✅ Components: @kit/ui components with @snduk/style tokens
+✅ Components: @kit/ui components with @myproject/style tokens
 ✅ Cultural: Arabic-first design with respectful messaging
 
 ### Technical Architecture
 **Component Sources**:
 - **Shared Components**: @kit/ui Button, Card, Input components
 - **App-Specific**: Calculator widget, featured funds logic, search interface
-- **Styling**: @snduk/style design tokens with Tailwind CSS
+- **Styling**: @myproject/style design tokens with Tailwind CSS
 - **State Management**: Authentication awareness, form state, loading states
 
 **Performance Considerations**:

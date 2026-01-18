@@ -1,5 +1,5 @@
 /**
- * Centralized environment configuration for SNDUK
+ * Centralized environment configuration for myproject
  * This module manages all environment variables across all apps
  * Supports both new Supabase key naming (publishable, secret) and legacy keys (anon, service_role)
  *
@@ -15,7 +15,7 @@ export { baseEnv as env, getSupabaseKeys } from '../env';
 // App environment schema
 const appEnvSchema = z.object({
   nodeEnv: z.enum(['development', 'production', 'test']).default('development'),
-  appName: z.string().default('SNDUK'),
+  appName: z.string().default('myproject'),
 });
 
 // Legacy functions for backward compatibility

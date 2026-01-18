@@ -1,4 +1,4 @@
-// Basic sidebar config type for SNDUK
+// Basic sidebar config type for myproject
 export interface SidebarConfig {
   style?: string;
   sidebarCollapsed?: boolean;

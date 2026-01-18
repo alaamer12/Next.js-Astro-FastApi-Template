@@ -231,7 +231,7 @@ YOUR SCOPE:
 
 ### Examples of Distinctive Approaches
 
-**For a "Transparent Clarity" Aesthetic (like SNDUK):**
+**For a "Transparent Clarity" Aesthetic (like myproject):**
 - ✅ Use data visualization as primary visual language, not decorative icons
 - ✅ Create information-dense layouts that are still breathable
 - ✅ Design explainability-first components with visual reasoning
